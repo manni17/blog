@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhanad Abdelrahim — Agentic Founder · Product Strategist</title>
+<title>Muhanad Mukashfi — Agentic Founder · Product Strategist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,37 @@ p.dark-p strong{color:#C4B8A8}
 .ec-tag.partner{border-color:#e4c36a;background:#FBF6E8;color:#6a4a08}
 .ec-read{font-family:var(--mono);font-size:0.58rem;color:var(--rust);letter-spacing:0.08em}
 .series-follow{margin-top:2.75rem}
+.essay-grid.case-feature{margin-bottom:1px}
+.essay-grid.case-feature .ec-tag,.essay-grid.case-feature .ec-read{white-space:nowrap}
+@media(max-width:420px){.essay-grid.case-feature .ec-foot{flex-wrap:wrap;gap:0.75rem}}
+
+/* ── PROOF OF WORK ── */
+.pow{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--white)}
+.pow-inner{max-width:1100px;margin:0 auto;padding:1.15rem 2.5rem;display:flex;align-items:center;gap:1rem 2.25rem;flex-wrap:wrap}
+.pow-label{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--rust);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.pow-label::before{content:'';width:24px;height:1px;background:var(--rust)}
+.pow-links{display:flex;gap:0.6rem 2rem;flex-wrap:wrap;list-style:none}
+.pow-links a{font-family:var(--sans);font-size:0.82rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;overflow-wrap:anywhere}
+.pow-links a:hover{color:var(--rust);border-color:var(--rust)}
+.pow-links a span{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-right:0.55rem}
+
+/* ── LEADERSHIP PATH ── */
+.lead-path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.5rem 3rem;border:1px solid var(--rule);border-left:3px solid var(--rust);background:var(--white);padding:2rem 2.25rem;margin-top:1px}
+.lp-k{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--rust);margin-bottom:0.75rem}
+.lp-title{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.15;letter-spacing:-0.01em;color:var(--ink)}
+.lp-title em{font-style:italic;color:var(--rust)}
+.lp-body{font-size:0.86rem;color:var(--dust);line-height:1.7;margin:0 0 1rem}
+.lp-body strong{color:var(--ink);font-weight:500}
+.lp-list{list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 0.6rem;margin:0 0 1rem;padding:0}
+.lp-list li{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dust);border:1px solid var(--rule);padding:4px 9px}
+.lp-link{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.08em;color:var(--rust);text-decoration:none}
+
+/* ── CREDENTIALS ── */
+.cred{margin-top:2.5rem;border:1px solid var(--rule);background:var(--white);padding:1.5rem 2rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0.75rem 2rem;align-items:baseline}
+.cred-label{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--rust);white-space:nowrap}
+.cred-items{list-style:none;display:flex;flex-wrap:wrap;gap:0.35rem 0;margin:0;padding:0}
+.cred-items li{font-family:var(--serif);font-size:1.08rem;font-weight:500;color:var(--ink);line-height:1.5}
+.cred-items li:not(:last-child)::after{content:'·';color:var(--rust);margin:0 0.7rem;font-family:var(--sans)}
 
 /* ── METHODOLOGY ── */
 .meth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2a2520;border:1px solid #2a2520;margin-top:3rem}
@@ -165,6 +196,9 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
   .bg-split{grid-template-columns:1fr}
   .bg-col:last-child{border-left:1px solid var(--rule);border-top:none}
   .contact-grid{grid-template-columns:1fr}
+  .lead-path{grid-template-columns:1fr}
+  .cred{grid-template-columns:1fr}
+  .pow-inner{padding:1.15rem 1.5rem}
   nav{padding:1rem 1.5rem}
   .nav-links{gap:1rem}
   .section{padding:3.5rem 1.5rem}
@@ -181,6 +215,11 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
   .career-grid{grid-template-columns:1fr}
   .hero-actions{flex-direction:column}
   .btn-primary,.btn-secondary{text-align:center}
+  .pow-inner{padding:1.1rem 1.15rem;gap:0.85rem}
+  .pow-links{gap:0.55rem 1.25rem}
+  .lead-path{padding:1.5rem 1.25rem}
+  .cred{padding:1.25rem 1.15rem}
+  .cred-label{white-space:normal}
 }
 </style>
 </head>
@@ -188,10 +227,12 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
 
 <!-- NAV -->
 <nav>
-  <span class="nav-logo">Muhanad Abdelrahim</span>
+  <span class="nav-logo">Muhanad Mukashfi</span>
   <ul class="nav-links">
     <li><a href="#writing">Writing</a></li>
     <li><a href="/blog">Blog</a></li>
+    <li><a href="/case-study/ai-governance">Case Study</a></li>
+    <li><a href="#about">Background</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#methodology">Methodology</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -240,6 +281,18 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
   </div>
 </div>
 
+<!-- ══ PROOF OF WORK ══ -->
+<div class="pow" aria-label="Proof of work">
+  <div class="pow-inner">
+    <div class="pow-label">Proof of work</div>
+    <ul class="pow-links">
+      <li><a href="/case-study/ai-governance"><span>Case study</span>AI Governance &amp; Delivery System →</a></li>
+      <li><a href="https://developers.steler.org"><span>Product</span>developers.steler.org →</a></li>
+      <li><a href="https://github.com/manni17"><span>Code</span>github.com/manni17 →</a></li>
+    </ul>
+  </div>
+</div>
+
 <!-- ══ WHO I HELP ══ -->
 <div class="section" id="work">
 <div class="section-inner">
@@ -269,6 +322,22 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
       <div class="hc-out">Outcome: faster TTV, lower churn, more confident partners</div>
     </div>
   </div>
+  <div class="lead-path r">
+    <div>
+      <div class="lp-k">For · Hiring leaders &amp; VPs</div>
+      <div class="lp-title">Leadership, Product<br>&amp; <em>Partnerships</em></div>
+    </div>
+    <div>
+      <p class="lp-body">Alongside founder advisory, I am open to leadership roles where product, partnerships, and delivery meet. My background sits at the technical-commercial boundary: telecom engineering, quality and process work, and industrial B2B business development, followed by building and operating <strong>Steller</strong> with AI agents. I scale through systems: define the go-to-market and a repeatable process, then delegate.</p>
+      <ul class="lp-list">
+        <li>Product leadership</li>
+        <li>Partnerships &amp; business development</li>
+        <li>Quality &amp; process systems</li>
+        <li>AI delivery governance</li>
+      </ul>
+      <a class="lp-link" href="#contact">Talk about a leadership role →</a>
+    </div>
+  </div>
 </div>
 </div>
 
@@ -278,6 +347,17 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
   <div class="sec-label r sage-l">The essay series</div>
   <h2 class="r">Writing that comes from<br><em>building, not theorising.</em></h2>
   <p class="r" style="max-width:600px;color:var(--dust)">Every essay is grounded in something that actually happened — a decision made under pressure, a system that broke, an insight that only exists because we tried and failed first.</p>
+  <div class="essay-grid case-feature">
+    <a class="essay-card span r" href="/case-study/ai-governance">
+      <div class="ec-issue">Featured · Case study</div>
+      <div class="ec-title">Practical AI Governance <em>&amp; Delivery System</em></div>
+      <div class="ec-dek">A three-role, air-gapped operating model for building Steller with AI agents: an isolated Builder, an Independent Reviewer, and Owner-run guarded scripts — plus 10 production process controls and 5 adopted V2 upgrades.</div>
+      <div class="ec-foot">
+        <span class="ec-tag agentic">AI governance · Delivery</span>
+        <span class="ec-read">Read the case study →</span>
+      </div>
+    </a>
+  </div>
   <div class="essay-grid">
     <a class="essay-card r" href="/blog/microservices-to-fat-controllers-agentic-pivot">
       <div class="ec-issue">Issue 01 · The Steller Story</div>
@@ -338,7 +418,7 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
       <a class="essay-card r" href="/blog/why-explicit-jobs-beat-invisible-events-for-ai">
         <div class="ec-issue">Note 05 · Operating notes</div>
         <div class="ec-title">Why Explicit Jobs Beat <em>Invisible Events</em> for AI</div>
-        <div class="ec-dek">Named Hangfire work, and the Bamboo locks around it.</div>
+        <div class="ec-dek">Named Hangfire work, and the supplier locks around it.</div>
         <div class="ec-foot"><span class="ec-tag agentic">Agentic</span><span class="ec-read">Read →</span></div>
       </a>
       <a class="essay-card r r2" href="/blog/the-failure-first-onboarding">
@@ -467,6 +547,17 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
       </div>
     </div>
   </div>
+  <div class="cred r">
+    <div class="cred-label">Credentials &amp; Community</div>
+    <ul class="cred-items">
+      <li>B.Eng Electronics &amp; Communications</li>
+      <li>MBA Business Excellence (Abu Dhabi)</li>
+      <li>ISO 9001 Lead Auditor</li>
+      <li>EFQM Certified Assessor</li>
+      <li>Scrum Master</li>
+      <li>VP of IT &amp; Content, MSCCA (Mississauga)</li>
+    </ul>
+  </div>
   <div class="sudan r">
     <blockquote>"In Sudan, you learn to win contracts by doing the customer's internal work for them — navigating their politics, training their teams, removing every reason to say no. We didn't know we were inventing a product philosophy. We were just trying to close deals."</blockquote>
     <cite>On the business instinct that became PLG 2.0</cite>
@@ -489,9 +580,9 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
     </div>
     <div class="cg">
       <div class="cg-label">Work with me directly</div>
-      <div class="cg-value">Muhanad Abdelrahim</div>
+      <div class="cg-value">Muhanad Mukashfi</div>
       <div class="cg-desc">Advisory, consulting, fractional product. Agentic architecture audits. PLG onboarding design. Emerging market strategy.</div>
-      <a class="cg-link" href="mailto:hello@steler.org">hello@steler.org →</a>
+      <a class="cg-link" href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com →</a>
       <a class="cg-link" href="https://linkedin.com/in/muhanad-mukashfi" style="margin-left:1rem">LinkedIn →</a>
     </div>
   </div>
@@ -499,7 +590,7 @@ footer{border-top:1px solid var(--rule);padding:2rem 2.5rem;display:flex;justify
 </div>
 
 <footer>
-  <span>© 2026 Muhanad Abdelrahim</span>
+  <span>© 2026 Muhanad Mukashfi</span>
   <span>Founder, Steller · Mississauga, Ontario</span>
   <span>developers.steler.org</span>
 </footer>

@@ -5,18 +5,21 @@ import SiteChrome from "@/components/SiteChrome";
 const NotFound = () => (
   <SiteChrome>
     <Seo
-      title="Page not found — Muhanad Abdelrahim"
+      title="Page not found — Muhanad Mukashfi"
       description="That address is not a page on this site."
       path="/"
       noindex
     />
     <div className="not-found">
-      <h1>Page not found</h1>
-      <p>That address is not a page on this site.</p>
-      <p>
-        <Link to="/">Home</Link>
-        {" · "}
-        <Link to="/blog">Blog</Link>
+      <p className="blog-eyebrow">404 · Not found</p>
+      <h1 className="blog-title">
+        Page <em>not found</em>
+      </h1>
+      <p className="blog-dek">That address is not a page on this site.</p>
+      <p className="not-found-links">
+        <Link to="/">← Home</Link>
+        <Link to="/blog">All writing →</Link>
+        <Link to="/case-study/ai-governance">Case study →</Link>
       </p>
     </div>
   </SiteChrome>

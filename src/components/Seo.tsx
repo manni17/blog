@@ -10,6 +10,8 @@ interface SeoProps {
   published?: string;
 }
 
+const OG_IMAGE = "https://muhanad.steler.org/og-image.png";
+
 function upsertMeta(attribute: "name" | "property", key: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
   if (!element) {
@@ -59,7 +61,11 @@ const Seo = ({ title, description, path, type = "website", noindex = false, publ
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:url", url);
-    upsertMeta("name", "twitter:card", "summary");
+    upsertMeta("property", "og:image", OG_IMAGE);
+    upsertMeta("property", "og:image:width", "1200");
+    upsertMeta("property", "og:image:height", "630");
+    upsertMeta("name", "twitter:card", "summary_large_image");
+    upsertMeta("name", "twitter:image", OG_IMAGE);
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
     upsertMeta("name", "twitter:url", url);
@@ -77,13 +83,30 @@ const Seo = ({ title, description, path, type = "website", noindex = false, publ
           datePublished: published,
           dateModified: published,
           mainEntityOfPage: url,
-          author: { "@type": "Person", name: "Muhanad Abdelrahim" },
+          author: { "@type": "Person", name: "Muhanad Mukashfi" },
         }),
       );
     } else {
       removeMeta("property", "article:published_time");
       removeMeta("property", "article:modified_time");
       upsertJsonLd(null);
+    }
+
+    if (path === "/") {
+      upsertJsonLd(
+        JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Muhanad Mukashfi",
+          url: "https://muhanad.steler.org/",
+          jobTitle: "Agentic Founder · Product Strategist",
+          description,
+          email: "mailto:mmikashfi@gmail.com",
+          image: OG_IMAGE,
+          address: { "@type": "PostalAddress", addressLocality: "Mississauga", addressRegion: "Ontario", addressCountry: "CA" },
+          sameAs: ["https://linkedin.com/in/muhanad-mukashfi", "https://github.com/manni17"],
+        }),
+      );
     }
 
     if (noindex) {

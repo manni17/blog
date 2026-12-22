@@ -39,7 +39,7 @@
     "title": "Why Explicit Jobs Beat Invisible Events for AI",
     "slug": "why-explicit-jobs-beat-invisible-events-for-ai",
     "date": "2026-06-19",
-    "excerpt": "RabbitMQ hid the next file. PlaceBambooOrderJob is a named job with a no-retry and refund lock.",
+    "excerpt": "RabbitMQ hid the next file. PlaceSupplierOrderJob is a named job with a no-retry and refund lock.",
     "tags": ["Agentic", "Hangfire", "essay"],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
@@ -66,7 +66,7 @@
     "title": "Idempotency for Gift Card APIs",
     "slug": "idempotency-for-gift-card-apis",
     "date": "2026-08-06",
-    "excerpt": "referenceId is the partner replay field. Bamboo’s Idempotency-Key is a separate operator lock.",
+    "excerpt": "referenceId is the partner replay field. The supplier’s Idempotency-Key is a separate operator lock.",
     "tags": ["Partnership / PLG", "API", "essay"],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"

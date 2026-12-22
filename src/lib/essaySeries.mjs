@@ -1,6 +1,6 @@
 const CONTACT_HEADING = "Partnerships, business development, and growth.";
 const CONTACT_BODY =
-  "Muhanad Abdelrahim is the founder of Steller Technology. He is based in Mississauga, Ontario, and is currently available for partnerships, business development, and growth roles in fintech, SaaS, and telecom.";
+  "Muhanad Mukashfi is the founder of Steller Technology. He is based in Mississauga, Ontario, and is currently available for partnerships, business development, and growth roles in fintech, SaaS, and telecom.";
 
 /** The Steller Story. This loop is only these three essays. */
 export const ESSAY_SERIES = [
@@ -72,7 +72,7 @@ export const OPERATING_NOTES = [
     path: "/blog/why-explicit-jobs-beat-invisible-events-for-ai",
     issue: "Note 05 · Operating notes",
     title: "Why Explicit Jobs Beat Invisible Events for AI",
-    dek: "Named Hangfire work, and the Bamboo locks around it.",
+    dek: "Named Hangfire work, and the supplier locks around it.",
     lane: "Agentic",
   },
   {
@@ -198,7 +198,7 @@ export function renderEssayEnd(id) {
   <h3>${escapeHtml(CONTACT_HEADING)}</h3>
   <p>${escapeHtml(CONTACT_BODY)}</p>
   <div class="end-work-links">
-    <a href="mailto:hello@steler.org">hello@steler.org</a>
+    <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
     <a href="https://linkedin.com/in/muhanad-mukashfi" rel="noopener noreferrer">linkedin.com/in/muhanad-mukashfi</a>
   </div>
 </aside>`;

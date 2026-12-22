@@ -33,8 +33,8 @@
 <div class="chapter-inner">
   <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">Context window</div></div>
   <h2 class="r">They were a design<br><em>for the window, not the org chart.</em></h2>
-  <p class="r">The unit of architecture in <a href="/blog/microservices-to-fat-controllers-agentic-pivot">Built From the Rubble</a> is the context window, not the service boundary. Steller’s earlier shape split the order flow across services an agent could not hold at once. The order service published an event. The wallet service subscribed. A fix in the file on screen left the consumer, the wallet debit, the Bamboo call, and the webhook invisible.</p>
-  <p class="r">Fat controllers were the repair for that specific failure. The golden flow — wallet debit, Bamboo vendor call, PIN return, webhook dispatch — lives in one controller, readable top to bottom. Hangfire carries background work as a named class. <code>PlaceBambooOrderJob</code> can be grepped, opened, and read, including the wallet rollback when Bamboo fails. One repo. One <code>docker compose up -d</code>, which the rubble essay treats as the deploy. The backend AGENTS.md adds the limit on that command: do not treat compose success as application readiness. Its where-to-look table names <code>OrderService.cs</code> for order financial logic, <code>BambooApiClient.cs</code> for the vendor, and <code>Steller.Infrastructure/Jobs/</code> for background jobs. The rubble essay’s line remains that AGENTS.md says which file to open first.</p>
+  <p class="r">The unit of architecture in <a href="/blog/microservices-to-fat-controllers-agentic-pivot">Built From the Rubble</a> is the context window, not the service boundary. Steller’s earlier shape split the order flow across services an agent could not hold at once. The order service published an event. The wallet service subscribed. A fix in the file on screen left the consumer, the wallet debit, the supplier call, and the webhook invisible.</p>
+  <p class="r">Fat controllers were the repair for that specific failure. The golden flow — wallet debit, the supplier call, PIN return, webhook dispatch — lives in one controller, readable top to bottom. Hangfire carries background work as a named class. <code>PlaceSupplierOrderJob</code> can be grepped, opened, and read, including the wallet rollback when the supplier fails. One repo. One <code>docker compose up -d</code>, which the rubble essay treats as the deploy. The backend AGENTS.md adds the limit on that command: do not treat compose success as application readiness. Its where-to-look table names <code>OrderService.cs</code> for order financial logic, <code>SupplierApiClient.cs</code> for the vendor, and <code>Steller.Infrastructure/Jobs/</code> for background jobs. The rubble essay’s line remains that AGENTS.md says which file to open first.</p>
   <p class="r">The front end moved with the same motive: two Vue.js 2.6 dashboards became React 18, TypeScript, and Vite. A mandatory API response envelope and flattened permission tables removed shapes the agent had to rediscover. None of that is a claim that a fat controller is elegant. It is a claim that an agent can trace the path that moves the order.</p>
   <div class="pq r">
     <blockquote>“Every time I asked the agent to fix an order flow bug, it changed the right service — <strong>but broke two others it couldn’t see.</strong>”</blockquote>
@@ -61,7 +61,7 @@
   <p class="r">The limits chapter does not wait for a sequel. It states when fat controllers stop working.</p>
   <div class="insight-grid r">
     <div class="ic"><div class="ic-n">01</div><div class="ic-t">The team grows</div><div class="ic-b">Past a handful of engineers, several people editing the same controller create the merge conflicts microservices were designed to avoid. The context-window argument fades when humans can hold the context themselves.</div></div>
-    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Paths must scale apart</div><div class="ic-b">If the Bamboo integration needs many times the resources of catalog sync, one controller cannot scale those paths apart. Independent scaling becomes impossible.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Paths must scale apart</div><div class="ic-b">If the supplier integration needs many times the resources of catalog sync, one controller cannot scale those paths apart. Independent scaling becomes impossible.</div></div>
     <div class="ic"><div class="ic-n">03</div><div class="ic-t">The domain gets large</div><div class="ic-b">A controller that handles dozens of flows is not readable to a human or an agent. The essay’s line for Steller is specific: one golden flow, not forty.</div></div>
   </div>
   <p class="r">I am not announcing that any of those three has arrived. Steller’s published position is the opposite of an exit: one golden flow, zero full-time developers, a team of one human and several AI agents. Writing “we outgrew fat controllers” would contradict the essay that defined the pattern. The exit conditions are constraints to watch, not a migration I have dated.</p>
@@ -75,7 +75,7 @@
   <h2 class="r">Microservices were<br><em>not the villain.</em></h2>
   <p class="r">The lesson, as published, is that microservices are wrong for a team of one human and several AI agents. For a large human team, the essay calls that shape a feature. Separate services, a queue as the contract, a saga for rollback: those are ordinary designs. They became hostile when the only engineer in the session could not see past the file it had loaded.</p>
   <p class="r">The replacement the limits chapter offers, if the system grows, is not “more RabbitMQ.” It is domain-bounded services with explicit, synchronous interfaces. Not event-driven, and not invisible. The agent still has to hold the relevant flow. The boundary is allowed to return when a human team can hold it, or when one file would hide dozens of flows. The boundary is not allowed to return as a hidden consumer.</p>
-  <p class="r">Greppable jobs stay on the near side of that line. <code>PlaceBambooOrderJob</code> is a name. An event with no type an agent can search is not. Even a future split should keep the forward path and the compensating path readable together. The scorecard’s rollback row is the requirement: explicit rollback in the same file as the forward path, for as long as that file is the design. A synchronous call across a domain boundary can be read. A binding in a broker cannot, not by the agent that only opened the publisher.</p>
+  <p class="r">Greppable jobs stay on the near side of that line. <code>PlaceSupplierOrderJob</code> is a name. An event with no type an agent can search is not. Even a future split should keep the forward path and the compensating path readable together. The scorecard’s rollback row is the requirement: explicit rollback in the same file as the forward path, for as long as that file is the design. A synchronous call across a domain boundary can be read. A binding in a broker cannot, not by the agent that only opened the publisher.</p>
   <div class="note r"><strong>Decision rule, from the essay.</strong> Design the architecture so an AI agent can hold the entire relevant flow in a single context window. For Steller at the published stage, that meant fat controllers. For a larger system, it might mean domain-bounded services with explicit, synchronous interfaces.</div>
 </div>
 </div>
@@ -92,8 +92,8 @@
 </div>
 
 <footer>
-  <span>© 2026 Muhanad Abdelrahim · Steller · Note 04 · Operating notes</span>
-  <span>Mississauga · hello@steler.org</span>
+  <span>© 2026 Muhanad Mukashfi · Steller · Note 04 · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
 </footer>
 <script>
 const prog=document.getElementById('progress');

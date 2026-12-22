@@ -46,7 +46,7 @@
   <h2 class="r">202 is also<br><em>what a repeat looks like.</em></h2>
   <p class="r">The developer hub is more specific than the essays about which responses are 202. Create order returns HTTP 202 Accepted for new orders and for idempotent replays. The wallet is debited at creation and refunded on failure. <code>referenceId</code> is the partner field for that replay behavior: optional, and strongly recommended. The next note is about that field. Here, the product fact is that a replay is not a different success code. The partner who retries does not have to learn a second status to know the order was already accepted.</p>
   <p class="r">That choice teaches async by repetition. The first 202 says the work is in progress. The second 202, on the same reference, says the work was not started again. If replays returned a fresh code, or a body that looked like a second card, the status would stop being a signal and start being a trap. The hub’s rule is the one I will cite: 202 for both.</p>
-  <p class="r">Debit-at-accept is the other half of the decision. The partner’s balance moves when the order is accepted, not when the PIN appears. The Complete Story’s wallet step exists so that balance is visible before this post — color-coded green, amber, or red. The PLG essay shows the balance, including a zero, before the order so the rejection never has to be the teacher. Refund on failure is how a 202 that later fails does not keep the money. The backend lock on <code>PlaceBambooOrderJob</code> says the job itself does not retry, refunds on failure, and swallows a refund throw. I am not publishing a queue diagram that stitches those sentences into one function. I am saying the partner-visible rule and the operator lock agree that failure returns the debit, and that the job must not “help” by trying the vendor again.</p>
+  <p class="r">Debit-at-accept is the other half of the decision. The partner’s balance moves when the order is accepted, not when the PIN appears. The Complete Story’s wallet step exists so that balance is visible before this post — color-coded green, amber, or red. The PLG essay shows the balance, including a zero, before the order so the rejection never has to be the teacher. Refund on failure is how a 202 that later fails does not keep the money. The backend lock on <code>PlaceSupplierOrderJob</code> says the job itself does not retry, refunds on failure, and swallows a refund throw. I am not publishing a queue diagram that stitches those sentences into one function. I am saying the partner-visible rule and the operator lock agree that failure returns the debit, and that the job must not “help” by trying the vendor again.</p>
   <div class="pq r">
     <blockquote>“The 202 is the value signal, <strong>not the PIN.</strong>”</blockquote>
     <cite>PLG 2.0 essay · taught by showing the lifecycle</cite>
@@ -93,7 +93,7 @@
     <li>Accepted again: HTTP 202 for an idempotent replay, not a second order, on the hub’s account.</li>
     <li>In flight: poll. Every three seconds on the essay path, or every 2–5 seconds per the hub, until the state is terminal.</li>
     <li>Completed: the hub’s success terminal. The Complete Story then shows decrypted card codes.</li>
-    <li>Failed: the hub’s other terminal. The wallet is refunded on failure. The Bamboo job does not retry.</li>
+    <li>Failed: the hub’s other terminal. The wallet is refunded on failure. The supplier job does not retry.</li>
     <li>Optional listen: <code>order.completed</code> or <code>order.failed</code>, signed, not instead of understanding 202.</li>
   </ul>
   <p class="r">Rate limits can interrupt the poll. One hundred requests per minute per API key, and ten requests per second on orders, are the hub’s published guards. A 429 may be plain text. Use Retry-After. Retry the order with the same <code>referenceId</code> so the retry stays inside the 202-for-replay rule. None of that is a reason to treat 202 as a soft error. It is a reason to keep polling like a client that believes the status.</p>
@@ -103,8 +103,8 @@
 </div>
 
 <footer>
-  <span>© 2026 Muhanad Abdelrahim · Steller · Note 07 · Operating notes</span>
-  <span>Mississauga · hello@steler.org</span>
+  <span>© 2026 Muhanad Mukashfi · Steller · Note 07 · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
 </footer>
 <script>
 const prog=document.getElementById('progress');

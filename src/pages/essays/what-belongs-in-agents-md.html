@@ -64,7 +64,7 @@
     </div>
     <div class="ct-row"><div class="ct-c lbl">Transferable engineering knowledge — outcome-based testing, resilience, skills playbook, single file</div><div class="ct-c new"><code>docs/STELLER_TRANSFERABLE_KNOWLEDGE.md</code></div></div>
     <div class="ct-row"><div class="ct-c lbl">Product leadership coach — PM, interview, and strategy persona, separate from engineering</div><div class="ct-c new"><code>docs/PRODUCT_LEADERSHIP_COACH_OS.md</code></div></div>
-    <div class="ct-row"><div class="ct-c lbl">Backend code, API, jobs, migrations, onboarding flow, Bamboo integration</div><div class="ct-c new"><code>backend/AGENTS.md</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Backend code, API, jobs, migrations, onboarding flow, supplier integration</div><div class="ct-c new"><code>backend/AGENTS.md</code></div></div>
     <div class="ct-row"><div class="ct-c lbl">Copilot global behavior and repo-wide non-code policy</div><div class="ct-c new"><code>.github/copilot-instructions.md</code></div></div>
     <div class="ct-row"><div class="ct-c lbl">Environment model and runtime identity</div><div class="ct-c new"><code>docs/ENVIRONMENTS.md</code></div></div>
     <div class="ct-row"><div class="ct-c lbl">DB isolation and staging DB boundaries</div><div class="ct-c new"><code>docs/ONE_DB_PER_ENVIRONMENT.md</code></div></div>
@@ -91,9 +91,9 @@
       <div class="ct-hc new">Backend AGENTS.md</div>
     </div>
     <div class="ct-row"><div class="ct-c lbl">CORS</div><div class="ct-c new">Only explicit origins. Never a wildcard in production.</div></div>
-    <div class="ct-row"><div class="ct-c lbl">Hangfire workers</div><div class="ct-c new">WorkerCount must be 2 for Bamboo. Never increase it.</div></div>
-    <div class="ct-row"><div class="ct-c lbl">PlaceBambooOrderJob</div><div class="ct-c new">No retry. Refund on failure. Swallow a refund throw.</div></div>
-    <div class="ct-row"><div class="ct-c lbl">Bamboo calls</div><div class="ct-c new">Always send an Idempotency-Key on vendor calls.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Hangfire workers</div><div class="ct-c new">WorkerCount must be 2 for the supplier. Never increase it.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">PlaceSupplierOrderJob</div><div class="ct-c new">No retry. Refund on failure. Swallow a refund throw.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Supplier calls</div><div class="ct-c new">Always send an Idempotency-Key on vendor calls.</div></div>
     <div class="ct-row"><div class="ct-c lbl">JWT_KEY</div><div class="ct-c new">Never hardcode it in source. Always read it from the environment.</div></div>
     <div class="ct-row"><div class="ct-c lbl">Catalog validation</div><div class="ct-c new">Never coalesce nulls. Keep a strict schema.</div></div>
     <div class="ct-row"><div class="ct-c lbl">Business claims</div><div class="ct-c new">Never bypass RequireBusinessClaimsMiddleware.</div></div>
@@ -110,7 +110,7 @@
   <h2 class="r">Done means a run,<br><em>not a reassurance.</em></h2>
   <p class="r">When the ask is to run until green, the root file requires a closed loop instead of waiting for pasted logs. Trigger the relevant GitHub Actions workflow. Poll until it completes. Pull the failed-step logs and classify the failure as an infra artifact, a readiness or timing problem, an endpoint or contract problem, an auth or secret problem, or an app regression. Apply the smallest fix in code, docs, or scripts. Re-run the same workflow. Stop only when the run is green, or when missing access genuinely blocks it. The default tooling is <code>gh workflow run</code>, <code>gh run list</code>, <code>gh run view --log-failed</code>, and edits that travel through a pull request. If that loop is repetitive — trigger, poll, fetch logs, patch, re-run — the root file says to make it automation, not another request that a person paste the log.</p>
   <p class="r">The backend file states the same loop for a deploy that must go green, and it separates smoke from “the process is up.” After an environment change, a config update, or a service restart, run <code>./scripts/smoke-staging.sh</code>. For partner onboarding the file names four calls: <code>POST /api/public/signup</code> must return a partnerId; <code>GET /api/wallet/me</code> must show available balance equal to the trial credit, not 0; <code>POST /api/orders</code> must return 202; <code>GET /api/orders/{id}</code> is polled until Completed. Do not start that smoke when compose returns. Wait for API readiness first. The file’s example probe is <code>http://127.0.0.1:6091/api/health</code>, with a bounded wait, and on timeout print recent API logs and fail fast. Its sentence is the one to keep: do not treat <code>docker compose up -d</code> success as application readiness. Smoke scripts must follow routes verified from current controllers, not inferred legacy paths. When a smoke run rotates a partner API key, do not reuse a cached <code>.env</code> key from the prior run; generate a fresh key if generation revokes the old one.</p>
-  <p class="r">Integration failures are fixed only in test files: <code>Tests.Integration/CustomWebApplicationFactory.cs</code>, <code>Tests.Integration/TestDataFactory.cs</code>, and the failing test class. Never modify <code>Program.cs</code>, services, or controllers to make a test pass. Before adding a configuration, endpoint, variable, or service, search <code>docker-compose.yml</code> and <code>Program.cs</code> and copy the existing format. The file also says where to look, which is an index, not a second copy of the code: <code>Steller.Api/Program.cs</code> for the API entry, <code>OrderService.cs</code> for order financial logic, <code>BambooApiClient.cs</code> for the vendor, and <code>Steller.Infrastructure/Jobs/</code> for background jobs. The rubble essay’s orientation line remains “read AGENTS.md, open the controller.” The file itself names these paths.</p>
+  <p class="r">Integration failures are fixed only in test files: <code>Tests.Integration/CustomWebApplicationFactory.cs</code>, <code>Tests.Integration/TestDataFactory.cs</code>, and the failing test class. Never modify <code>Program.cs</code>, services, or controllers to make a test pass. Before adding a configuration, endpoint, variable, or service, search <code>docker-compose.yml</code> and <code>Program.cs</code> and copy the existing format. The file also says where to look, which is an index, not a second copy of the code: <code>Steller.Api/Program.cs</code> for the API entry, <code>OrderService.cs</code> for order financial logic, <code>SupplierApiClient.cs</code> for the vendor, and <code>Steller.Infrastructure/Jobs/</code> for background jobs. The rubble essay’s orientation line remains “read AGENTS.md, open the controller.” The file itself names these paths.</p>
   <p class="r">What still does not belong is a transcript of the last run, a production secret, or a protocol body this record does not have. <code>JWT_KEY</code> is named only as a value from the environment. <code>QWEN_PROTOCOL.md</code>, <code>HANDOVER_TO_QWEN.md</code>, and <code>CHANGELOG_AI.md</code> stay names. Their text is not in either AGENTS file, and it is not invented here.</p>
 </div>
 </div>
@@ -131,8 +131,8 @@
 </div>
 
 <footer>
-  <span>© 2026 Muhanad Abdelrahim · Steller · Note 01 · Operating notes</span>
-  <span>Mississauga · hello@steler.org</span>
+  <span>© 2026 Muhanad Mukashfi · Steller · Note 01 · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
 </footer>
 <script>
 const prog=document.getElementById('progress');

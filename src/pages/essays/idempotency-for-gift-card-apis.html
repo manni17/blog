@@ -45,7 +45,7 @@
   <h2 class="r">Optional, and<br><em>strongly recommended.</em></h2>
   <p class="r"><a href="https://developers.steler.org/">developers.steler.org</a> is the source for the partner rule. Idempotency is via <code>referenceId</code>. The field is optional and strongly recommended. Create order returns HTTP 202 Accepted for a new order and for an idempotent replay. The wallet is debited at creation and refunded on failure. The example write is <code>POST /api/orders</code>. The example read is <code>GET /api/orders/{id}</code>.</p>
   <p class="r">“Optional” and “strongly recommended” are both the published wording. I will not upgrade optional to required, and I will not shrug off the recommendation. A partner can call the API without the field. A partner who retries without it does not get the replay behavior the hub describes. The 60-second path’s pre-constructed payload, in the PLG essay and in the Complete Story, is the onboarding’s way of not leaving that field to chance on the first order. I am not quoting a sample JSON body. The hub’s collection is claimed; the file was not part of the record used here, so no sample payload is invented.</p>
-  <p class="r">A replay that still returns 202 is the product decision from the previous note, applied to duplicates. The partner does not learn a second success code. They learn that the same reference is the same order. Terminal states remain Completed and Failed. Failure refunds the debit. <code>PlaceBambooOrderJob</code> does not retry the vendor job on its own. Partner retries and job retries are different levers, and only the partner lever is <code>referenceId</code>.</p>
+  <p class="r">A replay that still returns 202 is the product decision from the previous note, applied to duplicates. The partner does not learn a second success code. They learn that the same reference is the same order. Terminal states remain Completed and Failed. Failure refunds the debit. <code>PlaceSupplierOrderJob</code> does not retry the vendor job on its own. Partner retries and job retries are different levers, and only the partner lever is <code>referenceId</code>.</p>
   <div class="pq r">
     <blockquote>The same reference returns <strong>202 again</strong>. It does not start a second order.</blockquote>
     <cite>developers.steler.org · create and idempotent replay</cite>
@@ -68,15 +68,15 @@
 <div class="chapter-inner">
   <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Two keys</div></div>
   <h2 class="r">The vendor key<br><em>is a separate lock.</em></h2>
-  <p class="r">Steller’s backend AGENTS.md contains a second idempotency rule, and it is not a synonym for <code>referenceId</code>. Bamboo vendor calls always send an Idempotency-Key. The job that places those calls, <code>PlaceBambooOrderJob</code>, does not retry, refunds on failure, and swallows a refund throw. Hangfire <code>WorkerCount</code> stays at 2 for Bamboo and is not increased. Those locks are operator rules. They stop an agent from “simplifying” the vendor client or speeding the queue into duplicate provider orders.</p>
-  <p class="r">Nothing in the published essays or the hub says that the partner’s <code>referenceId</code> is forwarded as Bamboo’s Idempotency-Key. I will not say that. A partner integrates one field. The platform’s vendor call carries another. Both exist because a gift card request can be repeated. They are documented in different places, for different callers.</p>
+  <p class="r">Steller’s backend AGENTS.md contains a second idempotency rule, and it is not a synonym for <code>referenceId</code>. Supplier calls always send an Idempotency-Key. The job that places those calls, <code>PlaceSupplierOrderJob</code>, does not retry, refunds on failure, and swallows a refund throw. Hangfire <code>WorkerCount</code> stays at 2 for the supplier and is not increased. Those locks are operator rules. They stop an agent from “simplifying” the vendor client or speeding the queue into duplicate provider orders.</p>
+  <p class="r">Nothing in the published essays or the hub says that the partner’s <code>referenceId</code> is forwarded as the supplier’s Idempotency-Key. I will not say that. A partner integrates one field. The platform’s vendor call carries another. Both exist because a gift card request can be repeated. They are documented in different places, for different callers.</p>
   <div class="ctable two r">
     <div class="ct-head">
       <div class="ct-hc">Caller</div>
       <div class="ct-hc new">Published idempotency rule</div>
     </div>
     <div class="ct-row"><div class="ct-c lbl">Partner</div><div class="ct-c new"><code>referenceId</code> on POST /api/orders. Optional, strongly recommended. Replay returns 202. On 429, retry with the same value.</div></div>
-    <div class="ct-row"><div class="ct-c lbl">Vendor call</div><div class="ct-c new">Bamboo Idempotency-Key is always sent. The placing job does not retry. This is an AGENTS.md lock, not a partner parameter.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Vendor call</div><div class="ct-c new">The supplier Idempotency-Key is always sent. The placing job does not retry. This is an AGENTS.md lock, not a partner parameter.</div></div>
   </div>
   <p class="r">Wallet safety is the outcome both rows are about. Debit once at creation. Refund if the order fails. Do not let a retry, a worker-count “improvement,” or a missing vendor key create a second fulfillment. The Complete Story adds one mechanism on the accept path: the wallet row is locked against race conditions when the order is posted. That is a published phrase, not a locking algorithm. I am leaving it as a phrase.</p>
 </div>
@@ -94,8 +94,8 @@
 </div>
 
 <footer>
-  <span>© 2026 Muhanad Abdelrahim · Steller · Note 08 · Operating notes</span>
-  <span>Mississauga · hello@steler.org</span>
+  <span>© 2026 Muhanad Mukashfi · Steller · Note 08 · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
 </footer>
 <script>
 const prog=document.getElementById('progress');
