@@ -40,7 +40,12 @@ function seoBlock(meta, { noindex = false } = {}) {
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(url)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image" content="${escapeHtml(origin)}/og-image.png" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(siteName)} — Agentic Founder · Product Strategist" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:image" content="${escapeHtml(origin)}/og-image.png" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:url" content="${escapeHtml(url)}" />`,
@@ -57,9 +62,24 @@ function seoBlock(meta, { noindex = false } = {}) {
       datePublished: meta.published,
       dateModified: meta.published,
       mainEntityOfPage: url,
-      author: { "@type": "Person", name: "Muhanad Abdelrahim" },
+      author: { "@type": "Person", name: "Muhanad Mukashfi" },
     };
     lines.push(`<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>`);
+  }
+  if (meta.path === "/") {
+    const person = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Muhanad Mukashfi",
+      url: "https://muhanad.steler.org/",
+      jobTitle: "Agentic Founder · Product Strategist",
+      description: meta.description,
+      email: "mailto:mmikashfi@gmail.com",
+      image: `${origin}/og-image.png`,
+      address: { "@type": "PostalAddress", addressLocality: "Mississauga", addressRegion: "Ontario", addressCountry: "CA" },
+      sameAs: ["https://linkedin.com/in/muhanad-mukashfi", "https://github.com/manni17"],
+    };
+    lines.push(`<script type="application/ld+json">${JSON.stringify(person).replaceAll("<", "\\u003c")}</script>`);
   }
   if (noindex) {
     lines.push(`<meta name="robots" content="noindex, nofollow" />`);
@@ -203,37 +223,52 @@ function blogIndex(posts) {
       const tags = post.tags
         .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
         .join("");
-      return `<article>
-            <div>${tags}</div>
-            <h2 style="font-size:1.25rem;font-weight:600;margin:0.75rem 0 0"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h2>
+      return `<article class="post-card">
+            <div class="post-tags">${tags}</div>
+            <h2 class="post-title"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h2>
             <p class="post-meta">${escapeHtml(formatPostDate(post.date))} · ${post.readingTimeMinutes} min read</p>
             <p class="post-excerpt">${escapeHtml(post.excerpt)}</p>
-            <a href="/blog/${escapeHtml(post.slug)}">Read post →</a>
+            <a class="post-read" href="/blog/${escapeHtml(post.slug)}">Read post →</a>
           </article>`;
     })
-    .join("\n");
+    .join("\\n");
 
   return `<div class="layout">
       <header class="site-header">
-        <a class="site-brand" href="/blog">Steller Blog</a>
-        <nav class="site-nav">
+        <a class="site-brand" href="/">Muhanad Mukashfi</a>
+        <nav class="site-nav" aria-label="Site">
           <a href="/">Home</a>
-          <a href="/blog">All posts</a>
+          <a href="/blog">All writing</a>
+          <a href="/case-study/ai-governance">Case Study</a>
+          <a href="/#about">Background</a>
           <a href="https://developers.steler.org">Developers</a>
         </nav>
       </header>
       <main class="site-main">
-        <p style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)">Steller</p>
-        <h1 style="font-size:clamp(1.75rem, 4vw, 2.5rem);font-weight:700;margin:0.25rem 0 0.5rem">Essays &amp; field notes</h1>
-        <p class="post-excerpt" style="max-width:36rem;margin-bottom:2rem">The Steller Story, and operating notes on agents, jobs, onboarding, and cost.</p>
+        <div class="blog-hero">
+          <p class="blog-eyebrow">Writing · Steller</p>
+          <h1 class="blog-title">Essays &amp; <em>field notes</em></h1>
+          <p class="blog-dek">The Steller Story, and operating notes on agents, jobs, onboarding, and cost.</p>
+        </div>
+        <div class="post-list post-list-feature">
+          <article class="post-card post-card-feature">
+            <div class="post-tags"><span class="tag tag-case">Case study</span></div>
+            <h2 class="post-title"><a href="/case-study/ai-governance">Practical AI Governance &amp; Delivery System</a></h2>
+            <p class="post-excerpt">A three-role, air-gapped operating model for building Steller with AI agents, 10 production process controls, and 5 adopted V2 upgrades.</p>
+            <a class="post-read" href="/case-study/ai-governance">Read the case study →</a>
+          </article>
+        </div>
         <div class="post-list">
           ${articles}
         </div>
       </main>
       <footer class="site-footer">
-        <a href="https://github.com/manni17/blog">Source on GitHub</a>
-        ·
-        <a href="https://developers.steler.org">developers.steler.org</a>
+        <span>© 2026 Muhanad Mukashfi · Founder, Steller · Mississauga, Ontario</span>
+        <span class="site-footer-links">
+          <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
+          <a href="https://github.com/manni17">github.com/manni17</a>
+          <a href="https://developers.steler.org">developers.steler.org</a>
+        </span>
       </footer>
     </div>`;
 }
@@ -241,23 +276,28 @@ function blogIndex(posts) {
 function markdownArticle(post) {
   return `<div class="layout">
       <header class="site-header">
-        <a class="site-brand" href="/blog">Steller Blog</a>
-        <nav class="site-nav">
+        <a class="site-brand" href="/">Muhanad Mukashfi</a>
+        <nav class="site-nav" aria-label="Site">
           <a href="/">Home</a>
-          <a href="/blog">All posts</a>
+          <a href="/blog">All writing</a>
+          <a href="/case-study/ai-governance">Case Study</a>
+          <a href="/#about">Background</a>
           <a href="https://developers.steler.org">Developers</a>
         </nav>
       </header>
       <main class="site-main">
-        <a href="/blog" style="font-size:0.875rem;color:var(--muted)">← Back to blog</a>
-        <h1 style="font-size:clamp(1.75rem, 4vw, 2.5rem);font-weight:700;margin:1rem 0 0.5rem">${escapeHtml(post.title)}</h1>
+        <a class="post-read" href="/blog">← Back to blog</a>
+        <h1 class="blog-title" style="margin-top:1rem">${escapeHtml(post.title)}</h1>
         <p class="post-meta">${escapeHtml(formatPostDate(post.date))} · ${post.readingTimeMinutes} min read</p>
         <div class="post-body">${post.html}</div>
       </main>
       <footer class="site-footer">
-        <a href="https://github.com/manni17/blog">Source on GitHub</a>
-        ·
-        <a href="https://developers.steler.org">developers.steler.org</a>
+        <span>© 2026 Muhanad Mukashfi · Founder, Steller · Mississauga, Ontario</span>
+        <span class="site-footer-links">
+          <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
+          <a href="https://github.com/manni17">github.com/manni17</a>
+          <a href="https://developers.steler.org">developers.steler.org</a>
+        </span>
       </footer>
     </div>`;
 }
@@ -265,20 +305,31 @@ function markdownArticle(post) {
 function notFoundDocument() {
   return `<div class="layout">
       <header class="site-header">
-        <a class="site-brand" href="/blog">Steller Blog</a>
-        <nav class="site-nav">
+        <a class="site-brand" href="/">Muhanad Mukashfi</a>
+        <nav class="site-nav" aria-label="Site">
           <a href="/">Home</a>
-          <a href="/blog">All posts</a>
+          <a href="/blog">All writing</a>
+          <a href="/case-study/ai-governance">Case Study</a>
+          <a href="/#about">Background</a>
           <a href="https://developers.steler.org">Developers</a>
         </nav>
       </header>
       <main class="site-main">
         <div class="not-found">
-          <h1>Page not found</h1>
-          <p>That address is not a page on this site.</p>
-          <p><a href="/">Home</a> · <a href="/blog">Blog</a></p>
+          <p class="blog-eyebrow">404 · Not found</p>
+          <h1 class="blog-title">Page <em>not found</em></h1>
+          <p class="blog-dek">That address is not a page on this site.</p>
+          <p class="not-found-links"><a href="/">← Home</a> <a href="/blog">All writing →</a> <a href="/case-study/ai-governance">Case study →</a></p>
         </div>
       </main>
+      <footer class="site-footer">
+        <span>© 2026 Muhanad Mukashfi · Founder, Steller · Mississauga, Ontario</span>
+        <span class="site-footer-links">
+          <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
+          <a href="https://github.com/manni17">github.com/manni17</a>
+          <a href="https://developers.steler.org">developers.steler.org</a>
+        </span>
+      </footer>
     </div>`;
 }
 
@@ -323,7 +374,7 @@ for (const post of posts) {
 
 const notFoundMeta = {
   path: "/404",
-  title: "Page not found — Muhanad Abdelrahim",
+  title: "Page not found — Muhanad Mukashfi",
   description: "That address is not a page on this site.",
   type: "website",
 };
@@ -364,7 +415,7 @@ assertFile("index.html", [
   "Zain Sudan",
   "Emirates Driving Company",
   "Rittal Technology",
-  "hello@steler.org",
+  "mmikashfi@gmail.com",
   "linkedin.com/in/muhanad-mukashfi",
   "<main>",
   'rel="canonical" href="https://muhanad.steler.org/"',
@@ -384,7 +435,7 @@ assertFile("blog/the-complete-story/index.html", [
   "Zain Sudan",
   "Emirates Driving Company",
   "Rittal Technology",
-  "hello@steler.org",
+  "mmikashfi@gmail.com",
   "linkedin.com/in/muhanad-mukashfi",
   "<main>",
   'rel="canonical" href="https://muhanad.steler.org/blog/the-complete-story"',
@@ -431,7 +482,7 @@ function assertEssayEnd(relative, essayId) {
       throw new Error(`${relative} is missing a series link to ${other.path}.`);
     }
   }
-  if (!block.includes("mailto:hello@steler.org") || !block.includes("https://linkedin.com/in/muhanad-mukashfi")) {
+  if (!block.includes("mailto:mmikashfi@gmail.com") || !block.includes("https://linkedin.com/in/muhanad-mukashfi")) {
     throw new Error(`${relative} end block is missing contact links.`);
   }
 }
@@ -447,7 +498,7 @@ for (const note of OPERATING_NOTES) {
     "<main>",
     `rel="canonical" href="https://muhanad.steler.org${note.path}"`,
     note.lane,
-    "hello@steler.org",
+    "mmikashfi@gmail.com",
     "linkedin.com/in/muhanad-mukashfi",
     "Next in the series",
   ]);

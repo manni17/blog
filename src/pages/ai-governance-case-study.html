@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical AI Governance &amp; Delivery System — Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>
+/* ── CASE STUDY ── */
+.cs-toc{display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;margin-top:2.25rem}
+.cs-toc a{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--rust);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.cs-toc a:hover{border-color:var(--rust)}
+
+.cs-props{border-top:1px solid var(--rule);margin:2.25rem 0 0}
+.cs-prop{display:grid;grid-template-columns:190px 1fr;gap:1.25rem;padding:0.95rem 0;border-bottom:1px solid var(--rule)}
+.cs-k{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--rust);padding-top:0.25rem}
+.cs-v{font-size:0.92rem;line-height:1.65;color:#2E2B26}
+.cs-caption{font-size:0.86rem;color:var(--dust);line-height:1.65;margin-bottom:0.5rem}
+
+/* flow diagram */
+.flow{margin:2.5rem 0 0;border:1px solid var(--rule);background:var(--white);padding:2rem 2rem 1.5rem}
+.flow-list{list-style:none;margin:0;padding:0}
+.flow-step{display:grid;grid-template-columns:44px 1fr;gap:1.1rem;align-items:stretch}
+.flow-rail{display:flex;flex-direction:column;align-items:center}
+.flow-n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.25rem;font-weight:600;border:1px solid var(--ink);color:var(--ink);background:var(--bg);flex:0 0 auto}
+.flow-line{width:1px;flex:1 1 auto;min-height:22px;background:var(--rule);position:relative}
+.flow-line::after{content:'';position:absolute;bottom:0;left:-3px;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:6px solid var(--dust)}
+.flow-card{border:1px solid var(--rule);border-left:3px solid var(--dust);background:var(--bg);padding:0.95rem 1.2rem;margin-bottom:0}
+.flow-role{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem}
+.flow-name{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.15;color:var(--ink)}
+.flow-detail{font-size:0.84rem;color:var(--dust);line-height:1.6;margin-top:0.3rem}
+.flow-edge{display:flex;align-items:center;min-height:44px;padding:0.35rem 0}
+.flow-edge span{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink)}
+.flow-edge span::before{content:'↓ ';color:var(--rust)}
+.flow-step.owner .flow-n{background:var(--ink);color:#F2EDE4;border-color:var(--ink)}
+.flow-step.owner .flow-card{border-left-color:var(--ink)}
+.flow-step.builder .flow-card{border-left-color:var(--amber)}
+.flow-step.builder .flow-n{border-color:var(--amber);color:#8a5e06}
+.flow-step.reviewer .flow-card{border-left-color:var(--sage)}
+.flow-step.reviewer .flow-n{border-color:var(--sage);color:var(--sage)}
+.flow-step.script .flow-card{border-left-color:var(--rust)}
+.flow-step.script .flow-n{border-color:var(--rust);color:var(--rust)}
+.flow-step.prod .flow-card{background:var(--dark);border-color:var(--dark);border-left-color:var(--amber)}
+.flow-step.prod .flow-name{color:#E8E0D4}
+.flow-step.prod .flow-detail,.flow-step.prod .flow-role{color:#8a7a6a}
+.flow-step.prod .flow-n{background:var(--dark);border-color:var(--dark);color:var(--amber)}
+.flow-return{margin:1.25rem 0 0 0;display:grid;grid-template-columns:44px 1fr;gap:1.1rem}
+.flow-return .ret-arrow{font-family:var(--mono);font-size:1.1rem;color:var(--sage);text-align:center;line-height:1.2}
+.flow-return .ret-body{border:1px dashed var(--sage);padding:0.8rem 1.1rem;background:#EDF4EF}
+.flow-return .ret-k{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--sage);margin-bottom:0.25rem}
+.flow-return .ret-t{font-size:0.86rem;line-height:1.6;color:#2E2B26}
+.flow-legend{display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.flow-legend span{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dust);display:flex;align-items:center;gap:6px}
+.flow-legend i{width:10px;height:10px;display:inline-block;border:1px solid currentColor}
+.lg-owner i{background:var(--ink);border-color:var(--ink)}
+.lg-builder i{background:var(--amber);border-color:var(--amber)}
+.lg-review i{background:var(--sage);border-color:var(--sage)}
+.lg-script i{background:var(--rust);border-color:var(--rust)}
+
+/* controls */
+.ctrl-legend{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1.75rem 0 0}
+.pill{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--rule);color:var(--dust);white-space:nowrap}
+.pill.security{border-color:#e0a898;background:#FBEEEA;color:#8a2a14}
+.pill.delivery{border-color:#e4c36a;background:#FBF6E8;color:#6a4a08}
+.pill.governance{border-color:#9AC4A8;background:#EDF4EF;color:#2a5a3a}
+.ctrl{display:grid;grid-template-columns:64px 1fr;gap:1.25rem;padding:1.9rem 0;border-top:1px solid var(--rule)}
+.ctrl:last-child{border-bottom:1px solid var(--rule)}
+.ctrl-list{margin-top:2rem}
+.ctrl-n{font-family:var(--serif);font-size:2.6rem;font-weight:300;color:var(--rule);line-height:1;letter-spacing:-0.03em}
+.ctrl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 0.9rem;margin-bottom:0.9rem}
+.ctrl-head h3{margin:0;font-size:1.4rem}
+.ctrl-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.ctrl-ref{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dust);padding:3px 0}
+.ctrl-grid{display:grid;grid-template-columns:1fr;gap:0.7rem}
+.ctrl-row{display:grid;grid-template-columns:92px 1fr;gap:1rem}
+.ctrl-lbl{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--dust);padding-top:0.3rem}
+.ctrl-row.problem .ctrl-lbl{color:var(--rust)}
+.ctrl-row.result .ctrl-lbl{color:var(--sage)}
+.ctrl-txt{font-size:0.9rem;line-height:1.7;color:#2E2B26}
+.ctrl-row.problem .ctrl-txt{color:var(--dust)}
+
+/* v2 */
+.v2-status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;border:1px solid #8a6a30;color:var(--amber);padding:0.4rem 0.75rem;margin:0 0 1.5rem}
+.v2{border:1px solid #2a2520;margin-top:2.25rem}
+.v2-item{padding:1.6rem 1.75rem;border-bottom:1px solid #2a2520;background:#14110e}
+.v2-item:last-child{border-bottom:none}
+.v2-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem 1rem;margin-bottom:1rem}
+.v2-title{font-family:var(--serif);font-size:1.4rem;font-weight:600;line-height:1.2;color:#E8E0D4}
+.v2-badge{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 8px;border:1px solid #8a6a30;color:var(--amber);white-space:nowrap}
+.v2-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:1.25rem}
+.v2-lbl{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:#6a5a4a;margin-bottom:0.3rem}
+.v2-txt{font-size:0.86rem;line-height:1.65;color:#a8988a}
+.v2-col.new .v2-lbl{color:#9aba8a}
+.v2-col.new .v2-txt{color:#cfc4b6}
+
+.cs-sources{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #2a2520}
+.cs-sources .v2-lbl{margin-bottom:0.5rem}
+.cs-sources ul{list-style:none;margin:0;padding:0}
+.cs-sources li{font-family:var(--mono);font-size:0.66rem;color:#8a7a6a;line-height:1.8;overflow-wrap:anywhere}
+
+@media(max-width:860px){
+  .flow{padding:1.25rem 1rem 1rem}
+  .ctrl{grid-template-columns:1fr;gap:0.4rem}
+  .ctrl-n{font-size:2rem}
+  .v2-grid{grid-template-columns:1fr;gap:0.9rem}
+  .v2-item{padding:1.35rem 1.15rem}
+}
+@media(max-width:600px){
+  .cs-prop{grid-template-columns:1fr;gap:0.3rem}
+  .ctrl-row{grid-template-columns:1fr;gap:0.15rem}
+  .flow-step,.flow-return{grid-template-columns:34px 1fr;gap:0.75rem}
+  .flow-n{width:32px;height:32px;font-size:1.05rem}
+  .flow-card{padding:0.85rem 0.95rem}
+  .flow-name{font-size:1.3rem}
+}
+
+/* ── END-OF-PAGE NAV ── */
+.cs-endnav{max-width:1100px;margin:0 auto;padding:2.25rem 2.5rem;border-top:1px solid var(--rule);display:flex;gap:1rem 2.25rem;flex-wrap:wrap;align-items:center}
+.cs-endnav a{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--dust);text-decoration:none}
+.cs-endnav a:hover{color:var(--rust)}
+.cs-endnav a.cs-endnav-contact{margin-left:auto;color:var(--rust)}
+footer a{color:var(--dust);text-decoration:none;border-bottom:1px solid var(--rule)}
+footer a:hover{color:var(--rust);border-color:var(--rust)}
+@media(max-width:600px){.cs-endnav{padding:1.75rem 1.5rem}.cs-endnav a.cs-endnav-contact{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">Overview</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Case study · AI governance &amp; delivery</div>
+    <div class="o-series">Steller operating system</div>
+    <div class="lane">Agentic governance</div>
+    <h1 class="o-title">Practical AI governance<br>&amp; <em>delivery system</em></h1>
+    <p class="o-sub">How Muhanad turned ad-hoc AI coding into a repeatable, air-gapped, ISO-grade software delivery operating model for Steller.</p>
+    <div class="o-scroll">↓ The operating model</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="Overview" id="overview">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">Executive overview</div></div>
+  <h2 class="r">Safe enough to trust.<br><em>Fast enough to ship.</em></h2>
+  <p class="r">Building production payment and partner-integration software with AI assistants creates a classic tension: move too loosely and a single mistake can leak secrets, corrupt production, or drift out of control; add blind bureaucracy and speed disappears.</p>
+  <p class="r">Applying quality-management and systems-engineering principles (ISO 9001, EFQM, risk-based controls), Muhanad designed a three-role, air-gapped AI operating model for Steller. Every control solved a real operational failure mode, kept human decision time inside focused 30-minute windows, and made the entire rulebook portable across AI platforms (Grok, Claude, or future models).</p>
+  <div class="cs-props r">
+    <div class="cs-prop"><div class="cs-k">Owner &amp; architect</div><div class="cs-v">Muhanad (Steller)</div></div>
+    <div class="cs-prop"><div class="cs-k">Core challenge</div><div class="cs-v">Ship production financial/API software safely with AI agents while maintaining solo-founder leverage</div></div>
+    <div class="cs-prop"><div class="cs-k">Architecture</div><div class="cs-v">Air-gapped Builder + Independent Reviewer + Owner-executed Guarded Scripts + Versioned Governance Repo</div></div>
+    <div class="cs-prop"><div class="cs-k">Quality alignment</div><div class="cs-v">ISO 9001 (document control, verification, risk-based thinking) &amp; EFQM process discipline</div></div>
+  </div>
+  <div class="cs-toc r">
+    <a href="#model">02 · Operating model</a>
+    <a href="#controls">03 · 10 process controls</a>
+    <a href="#v2">04 · V2 upgrades</a>
+    <a href="#leadership">05 · Why it matters</a>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Operating model" id="model">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">Operating model architecture</div></div>
+  <h2 class="r">No AI agent can both<br><em>author and ship</em> a change.</h2>
+  <p class="cs-caption r">Separation of duties ensures no AI agent can both author and ship a change, while keeping owner effort to one verified command.</p>
+
+  <div class="flow r" role="img" aria-label="Operating model flow: Owner gives a prioritized task to the Isolated Builder; the Builder hands code and Docker proof to the Independent Reviewer; the Reviewer returns PASS and a Founder Brief to the Owner; the Owner runs the Guarded Operator Script locally; the script performs the verified push or deploy to GitHub main and production.">
+    <ol class="flow-list">
+      <li class="flow-step owner">
+        <div class="flow-rail"><div class="flow-n">1</div><div class="flow-line"></div></div>
+        <div>
+          <div class="flow-card"><div class="flow-role">Human authority</div><div class="flow-name">Owner (Muhanad)</div><div class="flow-detail">Approves Decision Cards; sole push, merge &amp; deploy</div></div>
+          <div class="flow-edge"><span>Prioritized task</span></div>
+        </div>
+      </li>
+      <li class="flow-step builder">
+        <div class="flow-rail"><div class="flow-n">2</div><div class="flow-line"></div></div>
+        <div>
+          <div class="flow-card"><div class="flow-role">Isolated · non-admin Docker</div><div class="flow-name">Isolated Builder</div><div class="flow-detail">Docker on non-admin profile; no secrets or push access</div></div>
+          <div class="flow-edge"><span>Code + Docker proof</span></div>
+        </div>
+      </li>
+      <li class="flow-step reviewer">
+        <div class="flow-rail"><div class="flow-n">3</div><div class="flow-line"></div></div>
+        <div>
+          <div class="flow-card"><div class="flow-role">Independent verification</div><div class="flow-name">Independent Reviewer</div><div class="flow-detail">Verifies actual files, tests &amp; policy compliance</div></div>
+          <div class="flow-edge"><span>PASS + Founder Brief → back to Owner</span></div>
+        </div>
+      </li>
+      <li class="flow-step owner">
+        <div class="flow-rail"><div class="flow-n">4</div><div class="flow-line"></div></div>
+        <div>
+          <div class="flow-card"><div class="flow-role">Human authority</div><div class="flow-name">Owner (Muhanad)</div><div class="flow-detail">Approves Decision Cards; sole push, merge &amp; deploy</div></div>
+          <div class="flow-edge"><span>Runs locally</span></div>
+        </div>
+      </li>
+      <li class="flow-step script">
+        <div class="flow-rail"><div class="flow-n">5</div><div class="flow-line"></div></div>
+        <div>
+          <div class="flow-card"><div class="flow-role">Guarded execution</div><div class="flow-name">Guarded Operator Script</div><div class="flow-detail">One self-checking .ps1 per action (SHA256 + guards)</div></div>
+          <div class="flow-edge"><span>Verified push / deploy</span></div>
+        </div>
+      </li>
+      <li class="flow-step prod">
+        <div class="flow-rail"><div class="flow-n">6</div></div>
+        <div>
+          <div class="flow-card"><div class="flow-role">Release</div><div class="flow-name">GitHub Main &amp; Production</div><div class="flow-detail">Batched releases with verified rollback path</div></div>
+        </div>
+      </li>
+    </ol>
+    <div class="flow-return">
+      <div class="ret-arrow">↩</div>
+      <div class="ret-body"><div class="ret-k">Review loop</div><div class="ret-t">The Independent Reviewer sends <strong>PASS + Founder Brief</strong> back to the Owner. Nothing reaches the Guarded Operator Script without that review and the Owner’s decision.</div></div>
+    </div>
+    <div class="flow-legend">
+      <span class="lg-owner"><i></i>Owner</span>
+      <span class="lg-builder"><i></i>Builder</span>
+      <span class="lg-review"><i></i>Reviewer</span>
+      <span class="lg-script"><i></i>Guarded script</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Process controls" id="controls">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">10 core process controls built in production</div></div>
+  <h2 class="r">Each control answers<br><em>a real failure mode.</em></h2>
+  <p class="cs-caption r">Ten controls across three pillars: security, delivery velocity, and governance and portability.</p>
+  <div class="ctrl-legend r"><span class="pill security">Security</span><span class="pill delivery">Delivery</span><span class="pill governance">Governance</span></div>
+
+  <div class="ctrl-list">
+    <div class="ctrl r">
+      <div class="ctrl-n">01</div>
+      <div>
+        <div class="ctrl-head"><h3>Hard Air-Gap &amp; Separation of Duties</h3><div class="ctrl-tags"><span class="pill security">Security</span><span class="ctrl-ref">POL-06 SEC-01/02/15</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Giving AI direct push or server access creates silent blast radius.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Split work into three roles: Builder in an isolated non-admin Docker profile (zero GitHub write tokens, zero SSH keys, zero UAC), Independent Reviewer verifying actual files and test proof, and Owner holding sole push, merge, tag, and deploy authority.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Zero unauthorized pushes or production exposure while keeping AI development fast.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">02</div>
+      <div>
+        <div class="ctrl-head"><h3>One Guarded, Self-Checking Operator Script per Action</h3><div class="ctrl-tags"><span class="pill security">Security</span><span class="ctrl-ref">CR-PRC02-04</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Manual multi-step CLI commands led to staging steps running on production.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Replaced ad-hoc terminal commands with one verified PowerShell script per push, merge, or deploy — enforcing SHA256 checks, --force-with-lease, no placeholder brackets, and explicit server/prompt guards.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Repeatable, low-error release execution that runs cleanly in one command.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">03</div>
+      <div>
+        <div class="ctrl-head"><h3>Frozen Governance Hierarchy with Verbatim Approval Trails</h3><div class="ctrl-tags"><span class="pill governance">Governance</span><span class="ctrl-ref">ST-0001</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Mixing standing rules with daily notes caused silent policy drift.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Separated immutable rules (Charter &gt; Policies &gt; Procedures) from living records (Backlog, Current State), requiring formal Change Requests for rule edits and recording literal 'approve' wording.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Clear precedence on every conflict and an auditable decision trail.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">04</div>
+      <div>
+        <div class="ctrl-head"><h3>Batched Decision Cards for 30-Minute Executive Windows</h3><div class="ctrl-tags"><span class="pill delivery">Delivery</span><span class="ctrl-ref">Operating Cadence</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Piece-by-piece questions stalled execution whenever the founder stepped away.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Required all open choices up front as full Decision Cards: what it means, complete system and business impact (money, partners, ops, security, API), and a concrete recommendation.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">High-leverage 30-minute decision sessions that unblock hours of autonomous execution.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">05</div>
+      <div>
+        <div class="ctrl-head"><h3>4-Step Proposal Frame &amp; 'Don't Reinvent the Wheel'</h3><div class="ctrl-tags"><span class="pill delivery">Delivery</span><span class="ctrl-ref">Engineering Discipline</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Agents defaulted to custom scripts and over-scoped solutions.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Every proposal checks in-house tools and industry best practice first, then answers in order: what we want, best practice, what we have now, and the minimum complete change.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Smaller, cleaner changes grounded in proven patterns instead of bespoke hacks.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">06</div>
+      <div>
+        <div class="ctrl-head"><h3>Evidence Over Exit Codes &amp; 'Act as the Partner First'</h3><div class="ctrl-tags"><span class="pill delivery">Delivery</span><span class="ctrl-ref">Quality Gate</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Unverified code and untested partner handoffs created avoidable regressions.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">No PR or deploy is proposed without local Docker end-to-end execution proof. Every partner-facing deliverable (credentials, guides, endpoints, webhooks) is tested end-to-end by the team acting as the partner first.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Issues caught locally before reaching CI, staging, or external partners.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">07</div>
+      <div>
+        <div class="ctrl-head"><h3>Stability Discipline &amp; Edge-Case Triage</h3><div class="ctrl-tags"><span class="pill delivery">Delivery</span><span class="ctrl-ref">Release Control</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Chasing extreme edge cases and recency bias delayed stable releases.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Extreme edge cases are logged to the backlog instead of blocking active releases; work is ranked strictly by agreed priority, with explicit stability-freeze gates when needed.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Predictable shipping cadence focused on real business risk.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">08</div>
+      <div>
+        <div class="ctrl-head"><h3>Single Source of Truth &amp; Anti-Sprawl Document Control</h3><div class="ctrl-tags"><span class="pill governance">Governance</span><span class="ctrl-ref">ST-0722</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Unchecked report files and memory-based status updates created conflicting versions.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Banned unapproved new docs (update existing structure only), required Markdown and HTML copies to update together in one commit, and required live backlog reads instead of memory.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Compact, trustworthy documentation with zero file sprawl.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">09</div>
+      <div>
+        <div class="ctrl-head"><h3>Non-Technical Executive Reporting with Zero Guessing</h3><div class="ctrl-tags"><span class="pill governance">Governance</span><span class="ctrl-ref">MANUAL §13</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Dense technical logs obscured business risk and hid unverified assumptions.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Standardized every review into an 8-line Founder Brief, Reviewer verification block, and plain-language Business Summary, with mandatory NOT STATED / UNVERIFIED tags and same-turn ON HOLD logging.</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Instant executive readability and zero fabricated certainty.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl r">
+      <div class="ctrl-n">10</div>
+      <div>
+        <div class="ctrl-head"><h3>Model-Agnostic AI Handover Architecture</h3><div class="ctrl-tags"><span class="pill governance">Governance</span><span class="ctrl-ref">ST-0721</span></div></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-row problem"><div class="ctrl-lbl">Problem</div><div class="ctrl-txt">Locking operating rules inside one assistant's chat memory prevented switching tools.</div></div>
+          <div class="ctrl-row"><div class="ctrl-lbl">Control</div><div class="ctrl-txt">Codified standing rules in versioned repository governance behind a tiny pointer chain (CLAUDE.md -&gt; AGENTS.md -&gt; steller-governance/MANUAL.md).</div></div>
+          <div class="ctrl-row result"><div class="ctrl-lbl">Result</div><div class="ctrl-txt">Seamless portability across Grok, Claude, or any future AI tool without losing controls.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="V2 upgrades" id="v2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">V2 continuous improvement</div></div>
+  <div class="v2-status r">Adopted · rolling out — not yet merged</div>
+  <h2 class="r">Five adopted upgrades,<br><em>rolling out now.</em></h2>
+  <p class="cs-caption r" style="color:#8a7a6a">Designed to cut manual ceremony and eliminate mechanical drift while keeping Tier 1 security gates intact.</p>
+  <p class="r">After running the V1 operating model through real releases, five friction points stood out: late secret-scan failures, dual-backlog drift, heavy CSV logging for minor tasks, uniform ceremony across low- and high-risk edits, and stale handover snapshots. The V2 upgrades automate mechanical checks and tier governance by risk.</p>
+
+  <div class="v2 r">
+    <div class="v2-item">
+      <div class="v2-top"><div class="v2-title">1. Automated pre-bundle &amp; CI mechanical checks</div><span class="v2-badge">Adopted — queued for next bundle</span></div>
+      <div class="v2-grid">
+        <div class="v2-col"><div class="v2-lbl">Friction solved</div><div class="v2-txt">PR #187 needed an r2 push after gitleaks flagged test strings; HTML sync relied on memory.</div></div>
+        <div class="v2-col new"><div class="v2-lbl">New standard</div><div class="v2-txt">Mandatory pre-bundle gitleaks + .md/.html freshness check in Builder checklist and PR CI.</div></div>
+      </div>
+    </div>
+    <div class="v2-item">
+      <div class="v2-top"><div class="v2-title">2. Zero-overlap dual-backlog split</div><span class="v2-badge">Adopted — CR queued for formal approve</span></div>
+      <div class="v2-grid">
+        <div class="v2-col"><div class="v2-lbl">Friction solved</div><div class="v2-txt">Maintaining duplicate rows in steller-v3 and steller-governance caused drift.</div></div>
+        <div class="v2-col new"><div class="v2-lbl">New standard</div><div class="v2-txt">Code/technical items live only in steller-v3; governance/business ops live only in steller-governance.</div></div>
+      </div>
+    </div>
+    <div class="v2-item">
+      <div class="v2-top"><div class="v2-title">3. Policy-only Decision Register</div><span class="v2-badge">Adopted — CR queued for formal approve</span></div>
+      <div class="v2-grid">
+        <div class="v2-col"><div class="v2-lbl">Friction solved</div><div class="v2-txt">Logging minor task approvals into a 20-column CSV added review ceremony.</div></div>
+        <div class="v2-col new"><div class="v2-lbl">New standard</div><div class="v2-txt">Reserve verbatim register for Charter, Policy, Procedure, and major business calls; use GitHub PR history for routine work.</div></div>
+      </div>
+    </div>
+    <div class="v2-item">
+      <div class="v2-top"><div class="v2-title">4. Two risk tiers (Full Gate vs. Docs Fast Lane)</div><span class="v2-badge">Adopted — CR queued for formal approve</span></div>
+      <div class="v2-grid">
+        <div class="v2-col"><div class="v2-lbl">Friction solved</div><div class="v2-txt">Status-line updates carried the same ceremony as payment/security changes.</div></div>
+        <div class="v2-col new"><div class="v2-lbl">New standard</div><div class="v2-txt">Tier 1 (money, security, partner API, deploys) keeps full gate; Tier 2 (docs/backlog) uses a lightweight fast lane.</div></div>
+      </div>
+    </div>
+    <div class="v2-item">
+      <div class="v2-top"><div class="v2-title">5. Release-tied CURRENT-STATE.md + governance CLAUDE.md</div><span class="v2-badge">Adopted — queued for next bundle</span></div>
+      <div class="v2-grid">
+        <div class="v2-col"><div class="v2-lbl">Friction solved</div><div class="v2-txt">CURRENT-STATE.md drifted 9 days behind; steller-governance lacked a CLAUDE.md pointer.</div></div>
+        <div class="v2-col new"><div class="v2-lbl">New standard</div><div class="v2-txt">Tie a 3-line CURRENT-STATE.md update to every release and add one-line CLAUDE.md to steller-governance.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Why it matters" id="leadership">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Why this matters for leadership &amp; scale</div></div>
+  <h2 class="r">AI reliability is a<br><em>process design problem.</em></h2>
+  <div class="pq r">
+    <blockquote>AI reliability is a process design problem, not just a prompt problem. By separating execution from verification, automating mechanical checks, and storing rules in versioned governance rather than chat history, a small team can operate AI agents at enterprise safety standards — and switch AI models at any time <strong>without rebuilding its controls.</strong></blockquote>
+    <cite>Key takeaway</cite>
+  </div>
+  <div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Risk-Based Thinking</div><div class="ic-b">Full air-gap and local Docker proof on money, security, and partner APIs; fast lane for routine docs</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Evidence-Based Decisions</div><div class="ic-b">Independent file inspection, mandatory UNVERIFIED flags, and end-to-end partner simulation before external send</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Scalable Delegation</div><div class="ic-b">30-minute batched Decision Cards + model-agnostic CLAUDE.md / AGENTS.md handover chain</div></div>
+  </div>
+  <div class="cs-sources r">
+    <div class="v2-lbl">Sources</div>
+    <ul>
+      <li>manni17/steller-governance (MANUAL.md, POL-06, CR-PRC02-04)</li>
+      <li>manni17/steller-v3 (CLAUDE.md, AGENTS.md, docs/BACKLOG.md)</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<nav class="cs-endnav" aria-label="End of page">
+  <a href="/">← Home</a>
+  <a href="/blog">All writing →</a>
+  <a class="cs-endnav-contact" href="mailto:mmikashfi@gmail.com">Contact</a>
+</nav>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Case study</span>
+  <span>Mississauga · <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a></span>
+</footer>
+</body>
+</html>

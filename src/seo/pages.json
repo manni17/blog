@@ -1,21 +1,31 @@
 {
   "origin": "https://muhanad.steler.org",
-  "siteName": "Muhanad Abdelrahim",
+  "siteName": "Muhanad Mukashfi",
   "pages": [
     {
       "id": "home",
       "path": "/",
-      "title": "Muhanad Abdelrahim — Agentic Founder · Product Strategist",
-      "description": "Muhanad Abdelrahim builds Steller, a live B2B gift card platform, with AI agents and no engineering team. Based in Mississauga, Ontario.",
+      "title": "Muhanad Mukashfi — Agentic Founder · Product Strategist",
+      "description": "Muhanad Mukashfi builds Steller, a live B2B gift card platform, with AI agents and no engineering team. Based in Mississauga, Ontario.",
       "type": "website",
       "essay": "src/pages/landing-home.html"
     },
     {
       "id": "blog",
       "path": "/blog",
-      "title": "Essays & field notes — Muhanad Abdelrahim",
+      "title": "Essays & field notes — Muhanad Mukashfi",
       "description": "Essays and field notes from building Steller: agentic architecture, product-led onboarding, and the complete founder story.",
       "type": "website"
+    },
+    {
+      "id": "aiGovernance",
+      "path": "/case-study/ai-governance",
+      "title": "Practical AI Governance & Delivery System — Case Study",
+      "description": "How Muhanad turned ad-hoc AI coding into a repeatable, air-gapped, ISO-grade software delivery operating model for Steller: a three-role model, 10 process controls, and 5 adopted V2 upgrades.",
+      "type": "article",
+      "essay": "src/pages/ai-governance-case-study.html",
+      "backHref": "/",
+      "backLabel": "← Home"
     },
     {
       "id": "rubble",
@@ -91,7 +101,7 @@
       "id": "explicitJobs",
       "path": "/blog/why-explicit-jobs-beat-invisible-events-for-ai",
       "title": "Why Explicit Jobs Beat Invisible Events for AI",
-      "description": "RabbitMQ hid the next file. PlaceBambooOrderJob is a named job with a no-retry and refund lock.",
+      "description": "RabbitMQ hid the next file. PlaceSupplierOrderJob is a named job with a no-retry and refund lock.",
       "type": "article",
       "essay": "src/pages/essays/why-explicit-jobs-beat-invisible-events-for-ai.html",
       "backHref": "/blog",
@@ -121,7 +131,7 @@
       "id": "idempotency",
       "path": "/blog/idempotency-for-gift-card-apis",
       "title": "Idempotency for Gift Card APIs",
-      "description": "referenceId is the partner replay field. Bamboo’s Idempotency-Key is a separate operator lock.",
+      "description": "referenceId is the partner replay field. The supplier’s Idempotency-Key is a separate operator lock.",
       "type": "article",
       "essay": "src/pages/essays/idempotency-for-gift-card-apis.html",
       "backHref": "/blog",

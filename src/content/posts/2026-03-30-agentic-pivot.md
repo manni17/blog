@@ -28,7 +28,7 @@ We moved the golden flow into a visible, traceable path:
 
 1. Request arrives in one controller path
 2. Wallet debit is explicit
-3. Fulfillment job is explicit (`PlaceBambooOrderJob`)
+3. Fulfillment job is explicit (`PlaceSupplierOrderJob`)
 4. Rollback path is explicit on failure
 
 Hangfire replaced message-bus choreography for this path, reducing hidden dependencies.

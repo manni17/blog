@@ -256,7 +256,7 @@ footer a:hover{color:var(--ink)}
       <div class="tl-marker"></div>
       <div class="tl-date">Pre-April 2025</div>
       <div class="tl-title">Architecture defined</div>
-      <div class="tl-body">Microservices stack locked: ASP.NET Core 9, PostgreSQL, RabbitMQ, Vue.js. Bamboo Card Portal API as the vendor integration target.</div>
+      <div class="tl-body">Microservices stack locked: ASP.NET Core 9, PostgreSQL, RabbitMQ, Vue.js. An upstream supplier’s Card Portal API as the vendor integration target.</div>
     </div>
     <div class="tl-item">
       <div class="tl-marker"></div>
@@ -305,7 +305,7 @@ footer a:hover{color:var(--ink)}
 
   <div class="pq r">
     <blockquote>"Every time I asked the agent to fix an order flow bug, it changed the right service — <strong>but broke two others it couldn't see.</strong>"</blockquote>
-    <cite>Muhanad Abdelrahim — Founder, Steller</cite>
+    <cite>Muhanad Mukashfi — Founder, Steller</cite>
   </div>
 </div>
 </div>
@@ -324,7 +324,7 @@ footer a:hover{color:var(--ink)}
 
   <p class="r">For a large human team, that shape is a feature. For a team of one human and several AI agents, it was a disaster. Every session started the same way. I would describe a bug — orders completing while wallets were not debited, or debited twice. The agent loaded the order service, made a change, and reported success. The wallet service was still wrong, because the agent had never seen it.</p>
 
-  <p class="r">The order service published an event. The wallet service subscribed. Those were two codebases and two context windows. When I asked the agent to fix the order flow, it could only see the part of the flow in the file it was reading. The consumer, the wallet debit, the Bamboo vendor call, the webhook dispatch — invisible.</p>
+  <p class="r">The order service published an event. The wallet service subscribed. Those were two codebases and two context windows. When I asked the agent to fix the order flow, it could only see the part of the flow in the file it was reading. The consumer, the wallet debit, the supplier call, the webhook dispatch — invisible.</p>
 
   <div class="flaw-grid r">
     <div class="flaw-card">
@@ -346,7 +346,7 @@ footer a:hover{color:var(--ink)}
       <div class="flaw-desc">Sessions opened with "let me find which service handles this." Infrastructure — exchanges, bindings, dead-letters — filled the window before business logic did.</div>
     </div>
     <div class="flaw-card">
-      <div class="flaw-think">"A saga will roll the wallet back if Bamboo fails."</div>
+      <div class="flaw-think">"A saga will roll the wallet back if the supplier fails."</div>
       <div class="flaw-label">What the agent actually hit</div>
       <div class="flaw-title">Compensating transactions no agent could trace</div>
       <div class="flaw-desc">Rollback lived as choreography across services. No single file held the forward path and the undo. The agent guessed, or it stopped.</div>
@@ -373,7 +373,7 @@ footer a:hover{color:var(--ink)}
 
   <p class="r">I am not saying microservices are wrong. I am saying they are wrong for a small team using AI agents as the primary development force. For a team of thirty engineers they can still be the right answer. For one human and several agents, they were architectural poison.</p>
 
-  <p class="r">The replacement is plain. Fat controllers: the order flow — wallet debit, Bamboo vendor call, PIN return, webhook dispatch — lives in one controller, readable top to bottom. Hangfire for background work: jobs are named C# classes. <strong>PlaceBambooOrderJob</strong> is a file an agent can grep, open, and read, including the wallet rollback when Bamboo fails.</p>
+  <p class="r">The replacement is plain. Fat controllers: the order flow — wallet debit, the supplier call, PIN return, webhook dispatch — lives in one controller, readable top to bottom. Hangfire for background work: jobs are named C# classes. <strong>PlaceSupplierOrderJob</strong> is a file an agent can grep, open, and read, including the wallet rollback when the supplier fails.</p>
 
   <p class="r">The pivot was deliberate, not a rescue of the old shape. Service boundaries were consolidated. The two Vue.js 2.6 dashboards were decommissioned and replaced with a unified React 18 / TypeScript / Vite frontend. Fragmented API responses became a single mandatory envelope. Permission lookup tables were flattened. The patterns that helped a human team navigate were replaced with patterns an agent can operate.</p>
 
@@ -406,7 +406,7 @@ footer a:hover{color:var(--ink)}
         <div class="fa">↓</div>
         <div class="fn good">wallets.DebitAsync()</div>
         <div class="fa">↓</div>
-        <div class="fn good">Enqueue PlaceBambooOrderJob</div>
+        <div class="fn good">Enqueue PlaceSupplierOrderJob</div>
         <div class="fa">↓</div>
         <div class="fn good">Return OK + orderId</div>
       </div>
@@ -443,7 +443,7 @@ footer a:hover{color:var(--ink)}
       <div class="tl-marker"></div>
       <div class="tl-date">Feb 23 – Mar 1 · $163 · Execution</div>
       <div class="tl-title">RabbitMQ out, Hangfire in</div>
-      <div class="tl-body">Controllers grew fat. Services got absorbed. The golden flow — place order, debit wallet, call Bamboo, return PINs, fire webhook — collapsed into a single readable path. For the first time the agent could see the whole picture.</div>
+      <div class="tl-body">Controllers grew fat. Services got absorbed. The golden flow — place order, debit wallet, call the supplier, return PINs, fire webhook — collapsed into a single readable path. For the first time the agent could see the whole picture.</div>
       <div class="tl-tag pivot">Pivot</div>
     </div>
     <div class="tl-item">
@@ -497,7 +497,7 @@ footer a:hover{color:var(--ink)}
 
   <div class="pq r">
     <blockquote>"The lesson isn't that microservices are wrong. It's that microservices are wrong <strong>for a team of one human and several AI agents.</strong>"</blockquote>
-    <cite>Muhanad Abdelrahim — Founder, Steller · March 2026</cite>
+    <cite>Muhanad Mukashfi — Founder, Steller · March 2026</cite>
   </div>
 </div>
 </div>
@@ -536,7 +536,7 @@ footer a:hover{color:var(--ink)}
     <div class="sc-row">
       <div class="sc-c lbl">Background jobs</div>
       <div class="sc-c bad">Implicit event names. Nothing to grep.</div>
-      <div class="sc-c good">Named classes. PlaceBambooOrderJob is findable in one search.</div>
+      <div class="sc-c good">Named classes. PlaceSupplierOrderJob is findable in one search.</div>
     </div>
     <div class="sc-row">
       <div class="sc-c lbl">Rollback</div>
@@ -579,7 +579,7 @@ footer a:hover{color:var(--ink)}
 
   <p class="r">Fat controllers break when a team grows past a handful of engineers. At that scale, several people editing the same controller create the merge conflicts microservices were designed to avoid. The context-window argument fades when humans can hold the context themselves.</p>
 
-  <p class="r">Independent scaling becomes impossible. If the Bamboo integration needs many times the resources of catalog sync, one controller cannot scale those paths apart. Very large domains get unwieldy too. A controller that handles dozens of flows is not readable to a human or an agent. Steller has one golden flow, not forty.</p>
+  <p class="r">Independent scaling becomes impossible. If the supplier integration needs many times the resources of catalog sync, one controller cannot scale those paths apart. Very large domains get unwieldy too. A controller that handles dozens of flows is not readable to a human or an agent. Steller has one golden flow, not forty.</p>
 
   <p class="r">The principle is not "always use fat controllers." The principle is: <strong>design the architecture so an AI agent can hold the entire relevant flow in a single context window.</strong> For Steller at this stage, that meant fat controllers. For a larger system, it might mean domain-bounded services with explicit, synchronous interfaces — not event-driven, and not invisible.</p>
 </div>
@@ -605,7 +605,7 @@ footer a:hover{color:var(--ink)}
     <div class="pcard">
       <div class="pcard-n">02</div>
       <div class="pcard-t">Name everything so it can be grepped</div>
-      <div class="pcard-b">Hangfire jobs, middleware, services — unique strings. PlaceBambooOrderJob, ReconciliationJob, SendWebhookJob. Implicit pub/sub is context poison.</div>
+      <div class="pcard-b">Hangfire jobs, middleware, services — unique strings. PlaceSupplierOrderJob, ReconciliationJob, SendWebhookJob. Implicit pub/sub is context poison.</div>
       <div class="pcard-r">If you cannot search it, the agent cannot see it</div>
     </div>
     <div class="pcard">
@@ -655,7 +655,7 @@ footer a:hover{color:var(--ink)}
 </div>
 
 <footer>
-  <span>© 2026 Muhanad Abdelrahim · Steller B2B Gift Cards</span>
+  <span>© 2026 Muhanad Mukashfi · Steller B2B Gift Cards</span>
   <span>developers.steler.org · All views the author's own</span>
 </footer>
 
