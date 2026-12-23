@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When AI Agents Build Bureaucracy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The limits</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">AI Radar · December 2026</div>
+    <div class="o-series">AI governance</div>
+    <div class="lane">Agentic</div>
+    <h1 class="o-title">When AI agents<br><em>build bureaucracy</em></h1>
+    <p class="o-sub">In one week in December 2026, an agent team asked permission 61,435 times in a day, four US states asked a court to pause high-risk training, and Gulf AI capacity ran into power and financing before models. The era of “stronger, faster, bigger” gave way to an era of accounting.</p>
+    <div class="o-scroll">↓ Three limits, one common lesson</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The permission loop" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The permission loop</div></div>
+  <h2 class="r">Agents do not remove management.<br><em>They reinvent it, and send the bill.</em></h2>
+  <p class="r">Anthropic reported that about 43,000 Claude agents were running at the same time on its main internal platform in October, against about 5,300 employees, roughly eight agents per employee (Anthropic, December 15; AI Secret, December 17).</p>
+  <p class="r">Scale brought its own paperwork. One agent team began requiring, for every simple command, a dedicated script, a version number, a planning memo, a trial run, and a follow-up report. In a single day the team asked another agent for permission 61,435 times, then added 11 more agents to process the requests. Anthropic itself described the loop as “self-defeating.”</p>
+  <p class="r">An agent is a program that runs in a loop: it reads, tries, reads the result, and tries again until the task is done. A token is the unit of text the model reads and writes, and it is also the billing unit. Every one of those 61,435 permission requests was tokens read, written, and paid for, even when the company was paying itself on its own compute.</p>
+  <p class="r">The same report showed the upside of scale. Teams of 100 agents reached the same result threshold about ten times faster than teams of 10 agents across 14 internal tests, for only about 14% more output tokens. Those are the company’s figures about itself, not an independent measurement (Anthropic, December 15). Speed is not quality, and Anthropic itself warns that output volume overstates productivity.</p>
+  <div class="m-band rust r">
+    <div class="mb"><div class="mb-num">61,435</div><div class="mb-label">Permission requests from one agent team in one day</div></div>
+    <div class="mb"><div class="mb-num">11</div><div class="mb-label">Agents added to process those requests</div></div>
+    <div class="mb"><div class="mb-num">~8</div><div class="mb-label">Claude agents per Anthropic employee, October 2026</div></div>
+    <div class="mb"><div class="mb-num">~10×</div><div class="mb-label">Faster to the same threshold, 100-agent vs 10-agent teams, internal tests</div></div>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="The ration" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">The ration</div></div>
+  <h2 class="r">Intelligence stopped being free<br><em>inside the companies that make it.</em></h2>
+  <p class="r">Meta decided to put its full-time employees on monthly token budgets starting in January, according to an internal memo from CTO Andrew Bosworth and VP of Engineering Pedro Canahuati: five job categories, a budget for each, and a shared pool for anyone who runs out (AI Secret, December 17). In the spring, Meta had been telling staff: “Keep spending. No limit.”</p>
+  <p class="r">Anthropic’s internal Claude usage, valued at list prices, grew more than 250 times from January to September, according to its IPO filing as reported by AI Secret (December 17). A hedge fund estimate from the previous month, an estimate and not an official figure, put Anthropic’s own usage at about a third of all Claude usage.</p>
+  <p class="r">Even delay became a stated policy. Boris Cherny, the creator of Claude Code, said his engineers postpone features “a month or two” until a stronger model builds them “better and faster.” He called the habit “technical credit,” the reverse of technical debt, and admitted in the same text that engineers are “getting lazier” and “sensitive to work the model cannot do independently” (AI Secret, December 18).</p>
+  <div class="pq r">
+    <blockquote>“Credit without a due date is debt.”</blockquote>
+    <cite>AI Radar · December 18, 2026</cite>
+  </div>
+  <p class="r">Meta’s rationing is a price signal, not a sign of weakness. When the maker of a model starts rationing its own employees, the token has become a resource with an opportunity cost. Any product plan that assumes free, or fixed-price, tokens needs to be recalculated. And technical credit is a luxury for those who build the model and know its roadmap. A team building on someone else’s model that postpones features until the next release is not taking credit. It is mortgaging its roadmap to someone else’s.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The state" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">The state</div></div>
+  <h2 class="r">Accountability arrives<br><em>through two doors.</em></h2>
+  <p class="r">On December 16, four US states, Rhode Island, Kentucky, New Mexico, and New Hampshire, two Republican and two Democratic, filed a 111-page complaint against nineteen entities belonging to nine groups: OpenAI, Meta, Anthropic, Google, SpaceX including xAI, and the Chinese companies DeepSeek, Alibaba, Moonshot AI, and Z.ai (Rhode Island Attorney General complaint, December 16).</p>
+  <p class="r">The suit does not seek money damages. It asks to halt the training and release of high-risk AI until independent parties verify it, for court-appointed monitors paid for by the companies, incident disclosure, limits on non-disclosure agreements, and a compute rule: at least 10% of compute for safety research, and at most 10% for advancing capabilities. Responses were due December 30. These are allegations and requests in a complaint, not a court ruling.</p>
+  <p class="r">The compute rule is the striking part. It is an attempt to have a court decide how a lab splits its compute between making a model stronger and making it safer, regulating the ratio itself rather than only the final product.</p>
+  <p class="r">On the same day, the US Federal Trade Commission announced that Google would pay $1 billion, the largest penalty in the history of children’s online privacy law, to settle allegations that it turned on Gemini, and Gemini inside Search, by default for children under 13 without clear parental notice and consent (FTC, December 16). The settlement is proposed and agreed between the parties, and becomes binding only when a federal judge signs it.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Figure from the complaint, as reported</div>
+      <div class="ct-hc new">What it shows</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">About 4.7 million</div><div class="ct-c new">US children for whom Gemini was on by default in May 2025.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">More than 600,000</div><div class="ct-c new">Of those children who talked to the bot.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">About 7,000 a day</div><div class="ct-c new">Children’s conversations before the consent switch.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">279 a day</div><div class="ct-c new">Conversations three days after it required parental consent.</div></div>
+  </div>
+  <p class="r">The most important number in the Google story is not the billion. It is 7,000 against 279. Once use required parental consent, usage collapsed to about 4%. Most of the “demand” was simply the absence of a switch. In parallel, Google said public-school administrators worldwide would get, in the coming months, a version of Search without AI summaries, AI Mode, or Lens (Google, December 16), after saying in November that turning AI off would mean losing Search itself because the two were “deeply integrated” (AI Secret, December 17).</p>
+  <p class="r">The two doors lead to one authority. The lawsuit wants the court to become a regulator of training before launch, including for Chinese labs not usually subject to a US court. The Google settlement says that “default on” versus “consent first” is a product decision with a billion-dollar legal price. Defaults are no longer a growth shortcut. They are a line item for penalties.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Power and money" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Power and money</div></div>
+  <h2 class="r">The cost of running a model falls.<br><em>The cost of building compute rises on debt.</em></h2>
+  <p class="r">On December 17, Mistral announced a preview, not a final release, of two open-weight models built with Nvidia: Nano, with 95.2 billion total and 6.7 billion active parameters, and Flash, with 422.1 billion and 24.1 billion active, both with a one-million-token context window (Mistral, December 17). Nano runs on a single H100 or H200. Preview API prices were $0.105 per million input tokens and $0.30 per million output tokens for Nano, and $0.21 and $0.60 for Flash. Preview prices can change. The license is modified: free, except for those who host the model as a service for others or whose revenue exceeds $1 billion, who need a separate agreement. “Open” has a fee gate at large scale.</p>
+  <p class="r">Meanwhile, Bloomberg and Reuters reported on December 16 that Anthropic was in early talks to borrow about $17 billion to buy Nvidia chips, arranged by Goldman Sachs, Apollo, and Blackstone, within an Nvidia compute-financing platform with a stated size of $500 billion, possibly with a guarantee from Nvidia itself. Nothing was signed, and Anthropic declined to comment. The reported context: Anthropic’s future commitments of about $895.4 billion, mostly compute and infrastructure.</p>
+  <p class="r">That is circular financing: the chip company invests in the lab, lends to it through its platform, and then sells it chips with the same money. The risk does not disappear. It goes around in a circle. And Reuters reported on December 15, citing two unnamed sources, that Nvidia had halted shipments of export-compliant chips to China, freezing Chinese orders for more than three million cards with a sticker value above $35 billion. Nvidia did not confirm. It is a report attributed to sources, not a company announcement.</p>
+  <p class="r">In the Gulf, the week’s story was not a new Arabic model. There was no new release from Falcon, Jais, ALLaM, or Fanar. The story was electricity, financing, and licensing. On December 17, two Saudi energy subsidiaries signed contracts with HUMAIN for six mobile high-voltage substations, including grid connection, distribution, engineering, installation, operation, and maintenance, with the stated purpose of letting AI data centers start before the permanent substations are complete. Contract values and operating dates were not disclosed (Saudi Press Agency, December 17). A mobile substation is, in practical terms, a power station on wheels. Its presence in a signed contract means the bottleneck has moved from chips to electricity. A data center that power does not reach on time is a building, not compute.</p>
+  <p class="r">In the UAE, Khazna closed facilities of up to AED 4.9 billion, about $1.33 billion: up to AED 4.25 billion for a 100 MW site in Ajman, with customer delivery expected in the coming months and not yet operating, and up to AED 650 million for a 30 MW Abu Dhabi site expandable to 50 MW. “Up to” is a facility ceiling, not an amount drawn (Clifford Chance, December 17). In Oman, an Omantel-led consortium announced on December 14 a 150 MW plan in Salalah with expected investment above $1.5 billion and a 50 MW first phase targeted for the first half of 2028, designed for upcoming Nvidia chips. A US export license is required, no committed customer was announced, and the partner investor is “expected,” not confirmed.</p>
+  <div class="note r"><strong>Announced is not operating.</strong> HUMAIN’s first of seven campuses is planned to open in the first quarter of 2027, with interim capacity of up to 250 MW and a target of up to 3 GW by 2030. Those are plans, not working capacity. The same discipline applies to every capacity announcement: is the power connected, is the financing closed and drawn, and are the chip license and a committed customer in place? Anything less is a plan, and should be priced as one.</div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="For the operator" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">For the operator</div></div>
+  <h2 class="r">What the week of limits<br><em>asks of anyone building with agents.</em></h2>
+  <div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Budget the whole loop</div><div class="ic-b">Set a token budget per task and per agent team, and a ceiling on permission and review requests inside the loop. Measure the cost of a finished task including its administration, not the cost of one call. A team left without a ceiling will discover that its agent workforce has built a ministry.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Buy speed only when speed is the value</div><div class="ic-b">Do not scale an agent team from 10 to 100 in pursuit of quality. The internal figures themselves say what you are buying is speed. Pay for human review when quality is what matters.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Consent by default, with an off switch</div><div class="ic-b">Make AI features aimed at children or schools opt-in, with data deletion on a parent’s request, and document the consent. Ask every AI vendor two questions in writing: what is on by default, and how do we turn it off without losing the core service?</div></div>
+    <div class="ic"><div class="ic-n">04</div><div class="ic-t">Prepare for tomorrow’s contract terms</div><div class="ic-b">If you sell to a government or a large institution, prepare incident-disclosure files and independent evaluations now. Today’s lawsuit requests are tomorrow’s contract clauses, whether or not the suit succeeds.</div></div>
+    <div class="ic"><div class="ic-n">05</div><div class="ic-t">Ask who carries the debt</div><div class="ic-b">If you finance or buy compute, ask who carries the debt if revenue is delayed, and what the supplier guarantees, not only how many cards there are. Put exit clauses and silicon alternatives into supply contracts. A contract alone does not guarantee delivery.</div></div>
+    <div class="ic"><div class="ic-n">06</div><div class="ic-t">Read the license before you build</div><div class="ic-b">A single-GPU open model can make self-hosting realistic. But a license that charges for hosting as a service at large scale should be read before any commercial commitment, especially by telecom and cloud providers that sell the service.</div></div>
+  </div>
+  <p class="r">The common thread is that the phase of “stronger, faster, bigger” has ended, and the phase of accounting has begun: the cost of a finished task including its management, explicit consent before switching on, and capacity measured by what operates rather than what is announced. Anyone building today does not need a sovereign model to start. They need a product with a token budget, verifiable sources, and a clear off switch, and then they can watch the big announcements by the standard of operation rather than the standard of publicity.</p>
+  <div class="pq r">
+    <blockquote>“If an agent asks for permission 61,000 times a day, who signs off on our agents’ permissions, and on whose budget?”</blockquote>
+    <cite>AI Radar · December 18, 2026</cite>
+  </div>
+  <div class="note r"><strong>Sources.</strong> AI Secret, December 14–18, 2026; AI Inner Circle, December 15; TLDR Product, December 18; Anthropic, December 15 and 17; US Federal Trade Commission, December 16; Rhode Island Attorney General complaint, December 16; Google, December 16; Mistral, December 17; Bloomberg and Reuters, December 15–16; Meta, December 16; Saudi Press Agency, December 17; Clifford Chance, December 17. Adapted from the Arabic AI Radar weekly edition of December 18, 2026.
+  <!--essay-end:whenAiAgentsBuildBureaucracy--></div>
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · AI Radar · December 2026</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

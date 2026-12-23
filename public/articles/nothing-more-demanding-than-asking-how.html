@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>There Is Nothing More Demanding Than Asking HOW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */
+/* code block styles */
+.codeblock{font-family:var(--mono);font-size:0.74rem;line-height:1.65;background:#14110e;color:#E8E0D4;border:1px solid #3a3028;border-left:3px solid var(--amber);padding:1.1rem 1.3rem;margin:1.75rem 0;overflow-x:auto;white-space:pre;tab-size:2}
+.codeblock code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+@media(max-width:860px){.codeblock{font-size:0.68rem;padding:0.9rem 1rem}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The fog</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Operating notes · Product</div>
+    <div class="o-series">Product leadership</div>
+    <div class="lane">Product / Leadership</div>
+    <h1 class="o-title">There Is Nothing More Demanding<br><em>Than Asking HOW</em></h1>
+    <p class="o-sub">When a meeting fills with technical words, one short question unpacks it. Asking how surfaces the integration, data, scale, and failure gaps that confident answers hide.</p>
+    <div class="o-scroll">↓ Don’t nod along</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The fog" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The fog</div></div>
+  <h2 class="r">Nodding along<br><em>is expensive.</em></h2>
+<p class="r">You got overwhelmed with technical words — tech, finance, marketing, design. It’s flying over your head. The easiest thing to do is nod.</p>
+  <p class="r">Don’t. Just ask HOW.</p>
+  <p class="r">“How” unpacks. It doesn’t challenge anyone’s idea. It simply asks for the path from the idea to reality.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="What how forces" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">What how forces</div></div>
+  <h2 class="r">Not just implementation.<br><em>The gaps around it.</em></h2>
+<p class="r">Asking how doesn’t just clarify implementation. It forces the team to confront the questions between a slide and a working system.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">The question</div>
+      <div class="ct-hc new">The gap it surfaces</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">How will this new feature interact with legacy systems?</div><div class="ct-c new"><strong>Integration.</strong> A feature that looks self-contained on a roadmap often depends on older systems nobody mentioned, with their own data, limits, and owners.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">How are we sourcing exchange rates — and how often are they updated?</div><div class="ct-c new"><strong>Data freshness.</strong> A number everyone treats as given has a source, an update schedule, and a failure mode when that source is late or wrong.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">How will this campaign scale if we get 10x traffic?</div><div class="ct-c new"><strong>Scale.</strong> Something that works for today’s volume can break at ten times the volume, and the meeting is the cheapest place to find out.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">How do we know if voucher SMS messages fail — and what happens when they do?</div><div class="ct-c new"><strong>Failure and detection.</strong> Delivery can fail silently. If nobody can say how a failure is detected, and what happens next, the failure is already designed in.</div></div>
+  </div>
+  <div class="pq r">
+    <blockquote>Asking how doesn’t just clarify implementation — <strong>it forces the team to confront</strong> how it will actually work.</blockquote>
+    <cite>There is nothing more demanding than asking HOW</cite>
+  </div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Why demanding" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Why demanding</div></div>
+  <h2 class="r">How moves the burden<br><em>to the answer.</em></h2>
+<p class="r">Why is the question demanding? Because “what” and “why” can be answered with intentions. We will integrate. We will scale. We will monitor. Each can be sincere and still hide that nobody has worked out the mechanism.</p>
+  <p class="r">“How” cannot be answered with an intention. It asks for steps, owners, sources, and fallbacks. If the answer comes back as another intention, that is information too. It tells you the plan is still a wish.</p>
+  <p class="r">It is also demanding for the person asking. Admitting you don’t follow, in a room that sounds technical and confident, is uncomfortable for a few seconds. Shipping a feature that nobody asked “how” about can last months.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="In production" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">In production</div></div>
+  <h2 class="r">The failure cases<br><em>are the product.</em></h2>
+<p class="r">Building Steller taught me this from the other side. When a business handles other people’s money, most of the work is not the happy path. It is the questions nobody lists at the start: what if the supplier goes silent, what if the same order arrives twice, what if we charge but fail to deliver? Those are “how” questions.</p>
+  <p class="r">A mocked test can prove a code path exists, but it cannot prove the credentials, the account balance, or the vendor’s real response are correct. Asking “how will we know this works with the real vendor before a customer tries it?” turns a deferred check into a named gate.</p>
+  <p class="r">“How the partner actually use this?” would have told me early that a machine-to-machine partner never opens a dashboard. That is the lesson in <a href="/blog/the-founders-trap">The Founder’s Trap</a>: the screens nobody touches still have to be maintained, tested, and debugged.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="How to ask" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">How to ask</div></div>
+  <h2 class="r">Ask it plainly.<br><em>Then listen for steps.</em></h2>
+<ul class="plain r">
+    <li><strong>Ask about the mechanism, not the person.</strong> “How will this work?” is easier to answer honestly than “Why did you decide this?”</li>
+    <li><strong>Follow the edge cases.</strong> After the happy path, ask what happens when something fails or volume jumps.</li>
+    <li><strong>Ask how we will know.</strong> Detection is part of the design. If a failure can’t be seen, it can’t be fixed.</li>
+    <li><strong>Treat a vague answer as a finding.</strong> It means the work of making it real hasn’t been done yet.</li>
+  </ul>
+  <div class="pq r">
+    <blockquote>Next time you’re in a meeting and things get fuzzy — <strong>don’t nod along. Ask HOW.</strong></blockquote>
+    <cite>There is nothing more demanding than asking HOW</cite>
+  <!--essay-end:nothingMoreDemandingThanAskingHow-->
+  </div>
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Product · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

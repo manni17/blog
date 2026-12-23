@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Agent-First Development Playbook: 12 Core Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */
+/* code block styles */
+.codeblock{font-family:var(--mono);font-size:0.74rem;line-height:1.65;background:#14110e;color:#E8E0D4;border:1px solid #3a3028;border-left:3px solid var(--amber);padding:1.1rem 1.3rem;margin:1.75rem 0;overflow-x:auto;white-space:pre;tab-size:2}
+.codeblock code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+@media(max-width:860px){.codeblock{font-size:0.68rem;padding:0.9rem 1rem}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The one rule</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Operating notes · AI Engineering</div>
+    <div class="o-series">Agentic practice</div>
+    <div class="lane">Agentic</div>
+    <h1 class="o-title">AI-Agent-First<br><em>Development Playbook</em></h1>
+    <p class="o-sub">Twelve lessons from real failures while building Steller with AI agents, each told as pain, fix, and proof. They are all applications of one rule: if the system can enforce it, never rely on the agent remembering it.</p>
+    <div class="o-scroll">↓ The one rule, then twelve lessons</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The one rule" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The one rule</div></div>
+  <h2 class="r">Fast executors<br><em>with no memory.</em></h2>
+<p class="r">Steller v2 is a B2B gift card platform built from scratch almost entirely by AI agents. There was no dedicated engineering team: a non-technical founder directed agents through Cursor, Claude, and custom prompts. It works. Cards are delivered, the wallet ledger stays correct under concurrent load, and 72 integration tests pass on every commit. A partner, Bede, tested on staging and signed off.</p>
+  <p class="r">Getting there took longer than it should have. The same problems appeared repeatedly, not because the agents were bad, but because the project wasn’t structured for agent-first development from day one. This playbook is what I wish had existed at the start.</p>
+  <p class="r">The central insight: AI agents are not slow humans. They are fast executors with no persistent memory, no judgment about what they don’t know, and no instinct to stop when something feels wrong. The human’s job is not to manage the agent. It is to design a system where the wrong thing is hard to do and the right thing is obvious.</p>
+  <div class="pq r">
+    <blockquote>If a rule can be enforced by the system, <strong>it must never rely on the agent remembering it.</strong></blockquote>
+    <cite>AI-Agent-First Development Playbook · the one rule</cite>
+  </div>
+  <p class="r">A startup check that throws when a required vendor credential is missing is worth more than a runbook called <code>HOW_SYNC_SUCCEEDED_BEFORE.md</code>. A unique database index is worth more than a financial invariant written in an architecture document. A CI gate that fails when the test count drops is worth more than a rule that says “always run tests.” Every lesson below is an application of that rule.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Twelve lessons" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">Twelve lessons</div></div>
+  <h2 class="r">Pain, fix,<br><em>and proof.</em></h2>
+<p class="r">Each lesson keeps the source playbook’s shape: the pain we felt, the fix that actually worked, and the proof that it worked. These are specific things that happened on Steller, not hypothetical best practices.</p>
+  <div class="insight-grid two r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Rules in docs get forgotten. Rules in code get enforced.</div><div class="ic-b"><strong>The pain.</strong> The catalog sync failed with a 401 more than five times across the project. Each time, the fix was documented in <code>HOW_SYNC_SUCCEEDED_BEFORE.md</code>. Each time, a new agent session started fresh and hit the same 401.<br><br><strong>The fix.</strong> Add a startup check that throws if <code>EXTERNAL_API_CLIENT_ID</code> is missing. The API refuses to start with a message naming the exact missing variable. The agent cannot forget a rule that the startup enforces.<br><br><strong>Proof it works.</strong> After the startup check, the sync 401 never recurred. The document became unnecessary. One line of code replaced a multi-page runbook.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">A test baseline is only useful if it is enforced.</div><div class="ic-b"><strong>The pain.</strong> We reached 72/72 integration tests passing and tagged the commit. But later sessions ran the suite without the baseline filter, saw 47/72, assumed a regression, and started debugging tests that were never broken.<br><br><strong>The fix.</strong> The baseline filter (<code>FullyQualifiedName!~RealSupplierPlacePollSave</code>) and the 72/72 target belong in <code>AGENTS.md</code>, the file every agent reads first. CI must apply the same filter. A drop below 72 in CI blocks the merge.<br><br><strong>Proof it works.</strong> Once the exact command was in <code>AGENTS.md</code>, no session spent time debugging the false failure again.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Agents debug the wrong problem when the diagnosis is wrong.</div><div class="ic-b"><strong>The pain.</strong> One test, <code>P2_05</code>, failed for weeks. Multiple agents investigated transaction commit timing, added diagnostic logging to <code>OrderRepository</code>, and changed production code. None of it helped. The actual cause was that the test mock gave the wrong response to the wrong job.<br><br><strong>The fix.</strong> Diagnose before prescribing. The correct instruction was: ‘Do not change any code. Run <code>P2_05</code> with <code>--verbosity detailed</code> and report exactly which log lines appear.’ The log showed the place step consuming the Failed mock response before the poll step could see it. One mock configuration change fixed it.<br><br><strong>Proof it works.</strong> <code>P2_05</code> passed on the first run after the mock was corrected. All the <code>OrderRepository</code> changes made during the wrong diagnosis were reverted.</div></div>
+    <div class="ic"><div class="ic-n">04</div><div class="ic-t">Shared database contexts create invisible transaction bugs.</div><div class="ic-b"><strong>The pain.</strong> Several services shared one <code>DbContext</code> through dependency injection. When one service opened a transaction and another committed or rolled back, the result was unpredictable. <code>ActivationTrackingService</code> cleared the change tracker in the middle of an order transaction, corrupting state silently.<br><br><strong>The fix.</strong> Establish ownership at the start: one service opens the transaction, and all others participate or use their own factory context. Services that run as side effects, such as <code>ActivationTrackingService</code>, always use <code>IDbContextFactory</code>. No service detects ambient transactions; the caller passes one explicitly or does not.<br><br><strong>Proof it works.</strong> After the transaction ownership refactor, all 72 integration tests passed and stayed stable, with zero wallet drift under a 2-hour load test.</div></div>
+    <div class="ic"><div class="ic-n">05</div><div class="ic-t">Idempotency guards only work if the key space is consistent.</div><div class="ic-b"><strong>The pain.</strong> A unique index on <code>(WalletId, OriginalTransactionId)</code> was supposed to prevent double refunds. On staging, 28,398 duplicate groups appeared. The index was not violated: the debit and the refund credit both used <code>order.Id</code> as the reference, so they collided with each other rather than with a duplicate call.<br><br><strong>The fix.</strong> Debit uses <code>order.Id</code>. Refund credit uses <code>order.Id + '-refund'</code>. They must differ by a convention enforced in code, not in docs. A code comment at the <code>CreditWalletAsync</code> call site stating the key format is the minimum. A unit test asserting that the refund key differs from the debit key is better.<br><br><strong>Proof it works.</strong> After adding the <code>-refund</code> suffix to every refund call site and a conditional <code>INSERT</code> in place of the ORM add, a 5-minute load test on a clean database showed zero duplicate <code>OriginalTransactionId</code>s and zero wallet drift.</div></div>
+    <div class="ic"><div class="ic-n">06</div><div class="ic-t">Agents make more changes when they are stuck, not fewer.</div><div class="ic-b"><strong>The pain.</strong> When a test fails and the agent does not understand why, it adds logging, changes production code, modifies test setup, and tries several fixes at once. Each change makes the next diagnosis harder. We went from 69 passing tests to 61 passing tests this way.<br><br><strong>The fix.</strong> When stuck, the first instruction is always: “Do not change any code. Run this test with <code>--verbosity detailed</code> and report exactly what the log says.” The second: “Revert all uncommitted changes to [file] using <code>git checkout</code>.” Only after a clean baseline and a real diagnosis does any fix get applied.<br><br><strong>Proof it works.</strong> “Revert first, diagnose second, fix once” recovered the test baseline faster every time it was applied than iterative fixes did.</div></div>
+    <div class="ic"><div class="ic-n">07</div><div class="ic-t">One entrypoint document is worth ten reference documents.</div><div class="ic-b"><strong>The pain.</strong> The project accumulated <code>ARCHITECTURE_RULES</code>, <code>product_context</code>, <code>BACKLOG</code>, <code>CHANGELOG</code>, <code>AGENTS</code>, <code>RUNNING_API_TESTS</code>, <code>HOW_SYNC_SUCCEEDED_BEFORE</code>, <code>IDENTITY_HANDSHAKE</code>, <code>PRODUCTION_READINESS_RUNBOOK</code>, and more. New sessions could not tell which to read first or which was authoritative.<br><br><strong>The fix.</strong> One file, <code>AGENTS.md</code>, must be the only file an agent needs to read to work safely. It holds the test command with the exact filter, the baseline number and tag, the three things never to do, and pointers to everything else. It is kept short.<br><br><strong>Proof it works.</strong> After <code>AGENTS.md</code> was established as the entrypoint in the editor rules, new sessions started oriented instead of searching.</div></div>
+    <div class="ic"><div class="ic-n">08</div><div class="ic-t">Race conditions in financial code are invisible until scale.</div><div class="ic-b"><strong>The pain.</strong> <code>WalletService.CreditWalletAsync</code> used ORM change tracking to insert <code>WalletHistory</code> rows. Under concurrent load, two transactions both passed the <code>WHERE NOT EXISTS</code> check before either committed, and both inserted, bypassing the unique index. This appeared only during the 2-hour load test, not in the 72 integration tests.<br><br><strong>The fix.</strong> Use a conditional insert at the database level: <code>INSERT INTO WalletHistories SELECT ... WHERE NOT EXISTS (...)</code>. It is atomic in PostgreSQL regardless of transaction isolation. No application-level check can substitute for a database-level atomic operation for financial idempotency.<br><br><strong>Proof it works.</strong> After the conditional insert, the 5-minute load test on a clean database showed zero duplicate <code>OriginalTransactionId</code>s. The unique index stays as a backstop but is no longer the primary guard.</div></div>
+    <div class="ic"><div class="ic-n">09</div><div class="ic-t">The agent completes the task you gave it, not the task you meant.</div><div class="ic-b"><strong>The pain.</strong> Asked to “fix the transaction issue in <code>WalletService</code>,” agents added <code>ChangeTracker.Clear()</code> calls throughout the service layer. That fixed the immediate error and broke 11 other tests. The instruction was too broad.<br><br><strong>The fix.</strong> Instructions must describe the exact change, the exact files, and the exact verification: “In <code>WalletService.CreditWalletAsync</code>, after <code>await transaction.CommitAsync()</code>, add <code>_context.ChangeTracker.Clear()</code>. Do not change any other method. Run <code>P1_04</code> in isolation. Report pass or fail.”<br><br><strong>Proof it works.</strong> When instructions followed that pattern — one change, one file, one verification — regressions dropped to near zero. When instructions were broad, regressions were common.</div></div>
+    <div class="ic"><div class="ic-n">10</div><div class="ic-t">Microservices migration debt does not pay itself off.</div><div class="ic-b"><strong>The pain.</strong> Steller migrated from microservices to a monolith. The data model was updated but the service layer was not. Each service still behaved as if it owned its own database connection. That caused the transaction bugs, the change-tracker corruption, and the shared-context issues, which took weeks to resolve.<br><br><strong>The fix.</strong> When migrating from microservices to a monolith, audit transaction ownership for every service on day one of the monolith. Who opens the transaction? Who commits? Who should use a factory context? Document the answer and enforce it in code before writing features.<br><br><strong>Proof it works.</strong> After the explicit transaction ownership audit and refactor, the codebase was stable and the integration tests held at 72/72.</div></div>
+    <div class="ic"><div class="ic-n">11</div><div class="ic-t">Staging environment debt accumulates invisibly.</div><div class="ic-b"><strong>The pain.</strong> Staging had 28,398 duplicate <code>WalletHistory</code> rows, an out-of-date API build serving old validation logic, a missing migration column, and an immutable ledger trigger that blocked the purge. Each caused a debugging session that looked like a code problem but was an environment problem.<br><br><strong>The fix.</strong> Treat staging as a first-class environment with its own maintenance discipline: rebuild on every significant deploy, purge between major test runs, apply migrations before testing, and document the known state — which build, which migrations, which seed data. A fresh staging database is faster to provision than debugging accumulated state.<br><br><strong>Proof it works.</strong> After rebuilding staging from a fresh database with migrations applied and the catalog synced, the 5-minute load test ran cleanly on the first attempt.</div></div>
+    <div class="ic"><div class="ic-n">12</div><div class="ic-t">The card and PIN path must be tested with real vendor credentials before go-live.</div><div class="ic-b"><strong>The pain.</strong> The fulfillment path — place, poll, cards saved, PIN decrypted — was tested with mock vendor responses throughout development. The real-supplier integration test was excluded from CI and deferred. When Bede ran a first test, the supplier sandbox account had insufficient balance and both orders failed. Not a code bug: a missed operational gate.<br><br><strong>The fix.</strong> The real-vendor end-to-end test is a blocking gate before any external customer tests. It runs on a real vendor account with real credentials, against both fixed and variable denomination products. The gate passes only when <code>GET /api/orders/{id}</code> returns <code>data.cards</code> with a non-null decrypted PIN.<br><br><strong>Proof it works.</strong> Bede ran both product types and received the serial and PIN for both orders. Staging sign-off took one session once the supplier sandbox balance was confirmed.</div></div>
+  </div>
+  <div class="note r"><strong>Two lessons are covered in full elsewhere.</strong> Lesson 5 here is about the ledger’s own keys; the partner-facing side of retries, <code>referenceId</code> and the separate supplier Idempotency-Key, is in <a href="/blog/idempotency-for-gift-card-apis">Idempotency for Gift Card APIs</a>. Lesson 7 states why one entrypoint matters; what that file actually contains, section by section, is in <a href="/blog/what-belongs-in-agents-md">What Belongs in AGENTS.md</a>.</div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Day zero" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Day zero</div></div>
+  <h2 class="r">What exists<br><em>before the first feature.</em></h2>
+<p class="r">Everything on this list should exist before the first feature is written. Each item is a rule moved into the system, so no session has to remember it.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Item</div>
+      <div class="ct-hc old">Why it matters</div>
+      <div class="ct-hc new">When</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl"><code>AGENTS.md</code> entrypoint</div><div class="ct-c old">The single file every agent reads first: test command with exact filter, baseline number and tag, three hard rules, pointers to everything else.</div><div class="ct-c new">Day 0</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Integration test baseline + tag</div><div class="ct-c old">Run the full suite, confirm all pass, tag the commit. CI blocks merges that drop below it.</div><div class="ct-c new">Day 0</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Startup fail-fast for required config</div><div class="ct-c old">Every required environment variable throws at startup if missing. No silent fallback to an empty string.</div><div class="ct-c new">Day 0</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Three hard rules</div><div class="ct-c old">What the agent must never do. For Steller: never edit applied migrations, never read <code>PartnerId</code> from the request body, never disable the immutable ledger trigger.</div><div class="ct-c new">Day 0</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Transaction ownership</div><div class="ct-c old">For each service: who opens the transaction, who commits, who uses a factory context. Written before the first service is implemented.</div><div class="ct-c new">Day 0</div></div>
+    <div class="ct-row"><div class="ct-c lbl">CI with a test database</div><div class="ct-c old">Integration tests run against a real PostgreSQL service container in CI. Tests that need live vendor credentials are filtered out.</div><div class="ct-c new">Day 1</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Idempotency key convention</div><div class="ct-c old">Debit and credit keys for the same order differ by design (<code>orderId</code> and <code>orderId+'-refund'</code>), with a unit test asserting it.</div><div class="ct-c new">Day 1</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Vendor mock for all environments</div><div class="ct-c old">A deterministic mock for every external vendor, registered in test and CI. Real-vendor tests are excluded from CI and tagged.</div><div class="ct-c new">Day 1</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Immutable ledger trigger</div><div class="ct-c old">A database trigger that prevents <code>UPDATE</code> and <code>DELETE</code> on the wallet history table. Financial records are append-only.</div><div class="ct-c new">Day 1</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Conditional insert for idempotency</div><div class="ct-c old">Wallet credit uses <code>INSERT ... WHERE NOT EXISTS</code>. The unique index is a backstop, not the primary guard.</div><div class="ct-c new">Day 1</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><code>CHANGELOG.md</code> at the repo root</div><div class="ct-c old">Chronological, newest first. Agents use it to reason about what changed recently.</div><div class="ct-c new">Day 1</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Real-vendor gate documented</div><div class="ct-c old">The end-to-end test with real vendor credentials, for both product types, is a named gate that runs before any external customer tests.</div><div class="ct-c new">Before first customer</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Production checklist as a CI job</div><div class="ct-c old">A workflow that fails if migrations are pending, the signing key still matches a staging default, or the health check fails. Not a document.</div><div class="ct-c new">Before go-live</div></div>
+    <div class="ct-row"><div class="ct-c lbl">OpenAPI spec in CI</div><div class="ct-c old">Generate and commit <code>openapi.json</code> so UI builders and agents read the spec, and a change shows up as a diff in the pull request.</div><div class="ct-c new">Before UI work</div></div>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Anti-patterns" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Anti-patterns</div></div>
+  <h2 class="r">The traps,<br><em>and their tells.</em></h2>
+<p class="r">These are the patterns that cost the most time on Steller. Each has a tell: a signal that you are about to fall into it.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Anti-pattern</div>
+      <div class="ct-hc old">The tell</div>
+      <div class="ct-hc new">The alternative</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Fixing a test by changing production code without understanding why it fails</div><div class="ct-c old">The fix is plausible, but you cannot explain exactly why it works.</div><div class="ct-c new">Revert everything. Run the test with <code>--verbosity detailed</code>. Read the log. Diagnose before prescribing.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Adding more documentation when a rule keeps being forgotten</div><div class="ct-c old">You are writing <code>HOW_X_SUCCEEDED_BEFORE.md</code> for the second time.</div><div class="ct-c new">Move the rule into code: a startup check, a database constraint, or a CI gate.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Broad instructions to an agent on a complex problem</div><div class="ct-c old">The instruction contains “fix the issue with” or “make it work.”</div><div class="ct-c new">One change, one file, one verification. Scope every instruction completely before sending it.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Running a load test on staging without checking the database state</div><div class="ct-c old">The load test aborts immediately or shows large drift.</div><div class="ct-c new">Before every load test: confirm the <code>WalletHistories</code> row count, confirm no duplicate <code>OriginalTransactionId</code>s, confirm wallet balances match the ledger.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Deferring the real-vendor end-to-end test until “later”</div><div class="ct-c old">You say “the mock test proves it works.”</div><div class="ct-c new">The mock proves the code path exists. Only a real vendor test proves the credentials, account balance, and vendor response format are correct.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Using the same idempotency key for logically different operations</div><div class="ct-c old">A debit and a credit for the same order share an <code>OriginalTransactionId</code>.</div><div class="ct-c new">Define the convention explicitly: debit is <code>orderId</code>, refund is <code>orderId+'-refund'</code>. Add a unit test.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Accumulating test data in staging and treating drift as noise</div><div class="ct-c old">The wallet consistency check is failing, but “it is probably just old data.”</div><div class="ct-c new">Staging is disposable. Drop the database, apply migrations fresh, re-seed, retest. Ten minutes of setup beats hours of debugging accumulated state.</div></div>
+  </div>
+  <p class="r">The agent is not the bottleneck. The system design is. Design a system where the wrong thing is hard and the right thing is obvious, and agents will build it correctly.</p>
+  <!--essay-end:aiAgentFirstDevelopmentPlaybook-->
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · AI Engineering · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

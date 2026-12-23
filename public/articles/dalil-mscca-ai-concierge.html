@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalil: Designing a Bilingual AI Concierge for a Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The helper’s helper</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Field notes · Community technology</div>
+    <div class="o-series">Product &amp; Community Leadership</div>
+    <div class="lane">Product / Community</div>
+    <h1 class="o-title">Dalil: designing a bilingual<br><em>AI concierge for a community.</em></h1>
+    <p class="o-sub">As VP of IT &amp; Content at MSCCA, I designed Dalil (دليل), a bilingual Arabic and English AI concierge for the Sudanese-Canadian community in Mississauga. The most important design decision was choosing who it is for.</p>
+    <div class="o-scroll">↓ The community helper</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The starting point" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The starting point</div></div>
+  <h2 class="r">A working demo,<br><em>not a slide deck.</em></h2>
+  <p class="r">MSCCA, the Mississauga Sudanese-Canadian Cultural Association, is a volunteer-run nonprofit serving the Sudanese-Canadian community in Mississauga and Peel. Like many community organizations, it answers a steady flow of practical questions: how to register for health coverage, how to enroll a child in school, which program a young person can join, who to contact about something else.</p>
+  <p class="r">Dalil began as a parallel experiment beside the association’s website, not a replacement for it. The question was whether an AI concierge could meaningfully help the community without a full platform rebuild or heavy ongoing maintenance. I designed it to run as its own containerized service, separate from the website, so it could be built and changed with no risk to the live site.</p>
+  <p class="r">The goal for the first version was deliberately narrow: build a working demo that could be tried, not a presentation about what it might do. The test was whether it actually works, and whether someone would trust it.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The helper’s helper" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">The helper’s helper</div></div>
+  <h2 class="r">The user is not<br><em>the person with the question.</em></h2>
+  <p class="r">The primary user I designed for is the community connector: an established Sudanese-Canadian in Mississauga who is already the person their family, neighbours, or community circle turns to for help. They are usually not asking for themselves. They are helping a newcomer, a senior, or a young person in their circle.</p>
+  <p class="r">Their job to be done sounds like this: someone in my community just asked me something I am not completely sure about. I want to check the right answer quickly, in a form I can pass along, so that I look reliable and they get correct help.</p>
+  <div class="pq r">
+    <blockquote>“I want to check the right answer fast, in a form I can pass along to them, <strong>so I look reliable and they get correct help.</strong>”</blockquote>
+    <cite>Dalil product document · the community connector’s job</cite>
+  </div>
+  <p class="r">That definition changed the product. Speed and shareability matter more than conversational warmth. One connector may field questions about newcomers, seniors, and youth, so breadth across those topics matters more than depth on one. And because the connector’s own credibility, and the association’s, rides on the answer, honesty about uncertainty becomes a feature rather than a weakness.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="WhatsApp-ready" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">WhatsApp-ready</div></div>
+  <h2 class="r">An answer should survive<br><em>being pasted into WhatsApp.</em></h2>
+  <p class="r">The journey is short. Someone in the connector’s circle asks a question, in person, by phone, or on WhatsApp. The connector opens Dalil and types the question roughly as it was asked, often in mixed Arabic and English. They get a clear answer labeled by its source, and they relay it back.</p>
+  <p class="r">So the answer itself is the deliverable. It has to read naturally when copied and pasted into a chat with someone else. The first version does not send WhatsApp messages itself; the connector still relays the answer. That keeps the design simple and keeps a person in the loop before advice reaches someone who depends on it.</p>
+  <p class="r">The interface follows the same logic: mobile-first, bilingual, comfortable with mixed-language input, and right-to-left when Arabic is the main language. Every answer carries a visible source label and a copy button, plus a simple “was this helpful?” control.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Two streams" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Two streams</div></div>
+  <h2 class="r">A small, reviewed<br><em>knowledge base first.</em></h2>
+  <p class="r">Dalil answers from two streams, in order.</p>
+  <p class="r"><strong>Stream 1, MSCCA Core,</strong> is checked first. It holds association-authored facts such as contacts, event dates, and routing information, plus reviewed content from vetted community experts. Every entry keeps a record of where it came from. Because the collection is small at launch, the first version places the whole curated set directly in the model’s context instead of building a vector database. Complexity can come later, if the content ever needs it.</p>
+  <p class="r"><strong>Stream 2, official augmentation,</strong> is a fallback used only when the core does not cover the question. It is a live web search restricted to an allowlist of official government domains, never the open web. Its answers are labeled distinctly, with a note to confirm before relying on them for something important.</p>
+  <p class="r">Expert content reaches the core only through people. The process is to watch, review, paraphrase, merge, and tag with provenance. Nothing is added automatically. Before a new expert becomes a source, their active license or credential is checked. Original wording is never reproduced verbatim; claims are paraphrased and linked back to the source.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Source tier</div>
+      <div class="ct-hc new">What the connector sees</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">MSCCA Core</div><div class="ct-c new">Association-authored facts, labeled as such</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Reviewed expert</div><div class="ct-c new">Content from a vetted, credentialed expert, reviewed by a person before inclusion</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Official government source</div><div class="ct-c new">General information from an allowlisted official domain, marked to confirm before relying on it</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Uncertain</div><div class="ct-c new">A plain statement that Dalil cannot answer, with the specific association contact to ask</div></div>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Trust and safety" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Trust and safety</div></div>
+  <h2 class="r">Honest uncertainty<br><em>beats confident guessing.</em></h2>
+  <p class="r">The trust-and-safety rules are product principles, not an afterthought.</p>
+  <ul class="plain r">
+    <li>No accounts, no user profiles, and no memory across sessions. Personalization would add a data burden and privacy exposure on sensitive topics without enough benefit.</li>
+    <li>Every answer shows its source tier, so the connector knows how much weight to give it.</li>
+    <li>When Dalil is not confident, it says so plainly and names a specific association office or contact instead of guessing.</li>
+    <li>Unverified or unlicensed “expert” content is never surfaced.</li>
+    <li>Questions touching health, immigration status, or legal eligibility default to more caution, pointing to a real contact rather than less.</li>
+  </ul>
+  <p class="r">A confident wrong answer about immigration or health can cost someone far more than a slow reply. For a community tool, the safest useful answer is sometimes: here is who can tell you for certain.</p>
+  <div class="note r"><strong>Out of scope for the first version.</strong> WhatsApp integration, voice input and output, a business directory, an admin dashboard, and any login or stored history. Each could come later. None is needed to test whether a connector would trust the answer.</div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Built with governance" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">Built with governance</div></div>
+  <h2 class="r">Plan first,<br><em>then code.</em></h2>
+  <p class="r">The build plan is intentionally modest: a Python and FastAPI backend, a single-page front end without a framework, and Docker so it can be built and tested locally before deployment. Secrets such as the model API key come from environment variables and are never committed to the repository.</p>
+  <p class="r">The instructions for the AI coding agent follow the same discipline I use elsewhere. The agent first reads the product document and summarizes the primary user’s need, so a misunderstanding can be corrected before any code exists. It then proposes a structure and a build plan, and waits for approval. It is told to ask about open decisions rather than guess, and to flag placeholder content that needs real review before going live.</p>
+  <p class="r">That pause is deliberate. It keeps scope under human control and catches a wrong assumption early, instead of after a full first implementation.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="What success means" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">What success means</div></div>
+  <h2 class="r">Would a connector<br><em>paste it forward?</em></h2>
+  <p class="r">Success for the first version is about readiness to demonstrate, not production metrics. It should answer its anchor topics correctly and clearly, covering newcomer, senior, youth, and general routing questions. Every answer should be visibly labeled by source. A non-technical board member should understand what it is and how to use it without explanation. Questions outside its scope should get a graceful, named referral, never a confident wrong answer.</p>
+  <p class="r">The test I care about most is the human one: would a community connector trust an answer enough to copy it and send it on?</p>
+  <p class="r">Dalil is a small project, but it carries the same idea as my larger work. Technology serves people best when it respects how they already help each other. In a volunteer community, trust is the infrastructure. The concierge is only useful if it protects it.</p>
+  <!--essay-end:dalilMsccaAiConcierge-->
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Field notes · Community technology</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

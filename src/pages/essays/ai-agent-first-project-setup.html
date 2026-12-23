@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Agent-First Project Setup Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */
+/* code block styles */
+.codeblock{font-family:var(--mono);font-size:0.74rem;line-height:1.65;background:#14110e;color:#E8E0D4;border:1px solid #3a3028;border-left:3px solid var(--amber);padding:1.1rem 1.3rem;margin:1.75rem 0;overflow-x:auto;white-space:pre;tab-size:2}
+.codeblock code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+@media(max-width:860px){.codeblock{font-size:0.68rem;padding:0.9rem 1rem}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">Entrypoint</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Operating notes · AI Engineering</div>
+    <div class="o-series">Agentic practice</div>
+    <div class="lane">Agentic</div>
+    <h1 class="o-title">AI-Agent-First<br><em>Project Setup Playbook</em></h1>
+    <p class="o-sub">A day-zero guide to structuring any project for AI-agent development: the entrypoint file, folders and names, environments, secrets, migrations, testing, CI, and observability.</p>
+    <div class="o-scroll">↓ Start with the file agents read first</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="Entrypoint" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">Entrypoint</div></div>
+  <h2 class="r">The file that exists<br><em>before anything else.</em></h2>
+<p class="r">This is a stage-by-stage guide to structuring a project so AI agents can build it: environments, naming, CI, testing, secrets, and observability. It is written to be adapted per project, not copied as a template. Every section comes back to the same rule as the <a href="/blog/ai-agent-first-development-playbook">development playbook</a>: if a rule can be enforced by the system, it must never rely on the agent remembering it.</p>
+  <p class="r"><code>AGENTS.md</code> is the single file every agent reads before doing anything else in a repository. It is not a summary of other documents. It tells the agent what the project does, how to run the tests, what the current baseline is, and the three things it must never do. If it does not exist on day zero, agents orient themselves from whatever they find first — <code>package.json</code>, the README, a stale migration, or nothing — and sessions behave inconsistently.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Section</div>
+      <div class="ct-hc old">Content</div>
+      <div class="ct-hc new">Kept how</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Project identity</div><div class="ct-c old">One sentence: what this system does and who uses it. The tech stack in one line.</div><div class="ct-c new">Fixed at project start</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Repo structure</div><div class="ct-c old">Pointer to <code>TREE.md</code>, or inline if small. The primary responsibility of each top-level directory.</div><div class="ct-c new">Updated when structure changes</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Test command</div><div class="ct-c old">The exact command to run the integration suite, including any required filters. Copy-pasteable.</div><div class="ct-c new">Updated when the filter changes</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Baseline</div><div class="ct-c old">The passing count and the git tag of the baseline commit, for example “72/72 · tag: baseline-72”.</div><div class="ct-c new">Updated when tests are added</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Three hard rules</div><div class="ct-c old">What the agent must never do. Maximum three. For example: never edit applied migrations; never read a tenant ID from the request body; never disable the audit trigger.</div><div class="ct-c new">Rarely changes</div></div>
+    <div class="ct-row"><div class="ct-c lbl">What not to touch</div><div class="ct-c old">Files or directories that need human approval before any change, such as financial calculation logic or auth middleware.</div><div class="ct-c new">Updated as the project matures</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Pointer index</div><div class="ct-c old">One-line pointers to every other doc: architecture, changelog, tree, environment setup.</div><div class="ct-c new">Updated when docs are added</div></div>
+  </div>
+  <p class="r">Keep it short: past two printed pages it will be partially read or skipped. Every pointer must lead to a real file, because dead links teach agents to ignore the file. The test command must be correct, and retested after every environment change. What the file actually contains on Steller, and how its router and lock file divide the work, is covered in <a href="/blog/what-belongs-in-agents-md">What Belongs in AGENTS.md</a>; this guide only covers when to create it and what to keep current.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Structure" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">Structure</div></div>
+  <h2 class="r">Find any file<br><em>without searching.</em></h2>
+<p class="r">An agent with no memory of previous sessions re-orients itself from the repository structure every time. Inconsistent naming, deeply nested paths, and non-obvious directory responsibilities waste context and cause agents to edit the wrong file.</p>
+  <ul class="plain r">
+    <li>Every top-level directory has one primary responsibility. No catch-all folders.</li>
+    <li>Names are lowercase-with-hyphens for directories, PascalCase for code types, camelCase for variables.</li>
+    <li><code>TREE.md</code> at the repo root lists every directory and its responsibility in one line each.</li>
+    <li>Test files live next to what they test, or in a parallel <code>/tests</code> directory that mirrors the source tree.</li>
+    <li>Docs live in <code>/docs</code>, never scattered through <code>/src</code>. Infrastructure — CI, Docker, migrations — lives in <code>/infra</code>, not in the root.</li>
+    <li>Environment-specific files are named <code>.env.development</code>, <code>.env.staging</code>, <code>.env.production</code>.</li>
+  </ul>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Thing</div>
+      <div class="ct-hc new">Convention · good · bad</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Database tables</div><div class="ct-c new">plural_snake_case · <code>wallet_histories</code> · <code>WalletHistory</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Database columns</div><div class="ct-c new">snake_case · <code>created_at</code> · <code>createdAt</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">API routes</div><div class="ct-c new">lowercase-kebab · <code>/api/wallet-balances</code> · <code>/api/walletBalances</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Environment variables</div><div class="ct-c new">UPPER_SNAKE_CASE · <code>DATABASE_URL</code> · <code>databaseUrl</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Docker services</div><div class="ct-c new">lowercase-hyphen · <code>steller-api</code> · <code>StellerAPI</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Git branches</div><div class="ct-c new">type/short-desc · <code>feat/wallet-idempotency</code> · <code>fix123</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Migration files</div><div class="ct-c new">timestamp_description · <code>20260301_add_order_id.sql</code> · <code>fix_migration.sql</code></div></div>
+    <div class="ct-row"><div class="ct-c lbl">Config files</div><div class="ct-c new">lowercase.ext · <code>.env.staging</code> · <code>StagingConfig.env</code></div></div>
+  </div>
+  <p class="r">Per stack, the source roots differ — <code>src/Api/</code>, <code>src/Core/</code>, <code>src/Infrastructure/</code> for .NET; <code>src/routes/</code>, <code>src/services/</code>, <code>src/models/</code> for Node; <code>src/app/</code> and <code>src/components/</code> for Next.js; <code>lib/screens/</code> or <code>src/screens/</code> for mobile — but the principle does not: a name should tell an agent what a file is for before it opens it.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Environments" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Environments</div></div>
+  <h2 class="r">Three environments,<br><em>three contracts.</em></h2>
+<p class="r">Every project has three environments: development on each machine, a permanent shared staging environment that mirrors production, and production with real users and real data. Each has a different contract for what is allowed and what is mocked.</p>
+  <p class="r">Every required environment variable is declared in <code>.env.example</code> with a comment explaining its purpose. No variable is read from code without being listed there. The file is committed, holds no values, and is the contract between environments.</p>
+  <pre class="codeblock r"><code># .env.example — commit this file, never commit .env.*
+
+# --- Database ---
+DATABASE_URL=          # connection string; value comes from the environment
+DATABASE_POOL_SIZE=    # default: 10
+
+# --- Auth ---
+JWT_SECRET_KEY=        # min 32 chars; different in every environment
+JWT_EXPIRY_MINUTES=    # default: 60
+
+# --- External vendors ---
+VENDOR_API_BASE_URL=   # sandbox vendor URL for staging
+VENDOR_CLIENT_ID=      # from vendor portal
+VENDOR_CLIENT_SECRET=  # from vendor portal; never log this
+
+# --- App ---
+APP_ENV=               # development | staging | production
+LOG_LEVEL=             # debug | info | warn | error</code></pre>
+  <p class="r">At startup, validate every required environment variable and throw a named error if any is missing. This is the single most effective practice for preventing environment-related failures. An agent cannot forget a variable that the application refuses to start without.</p>
+  <pre class="codeblock r"><code>// src/config/validate.ts
+const REQUIRED = [
+  'DATABASE_URL',
+  'JWT_SECRET_KEY',
+  'VENDOR_CLIENT_ID',
+];
+
+export function validateEnv() {
+  const missing = REQUIRED.filter(k =&gt; !process.env[k]);
+  if (missing.length &gt; 0) {
+    throw new Error(`Missing env vars: ${missing.join(', ')}`);
+  }
+}
+// Call validateEnv() before app.listen()</code></pre>
+</div>
+</div>
+
+<div class="chapter" data-ch="Secrets" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Secrets</div></div>
+  <h2 class="r">Make exposure impossible,<br><em>not inadvisable.</em></h2>
+<div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Rule</div>
+      <div class="ct-hc new">How to enforce it</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Secrets are never committed. Not in <code>.env</code> files, not in comments, not in test fixtures.</div><div class="ct-c new">Add <code>.env*</code> to <code>.gitignore</code> on day zero. Run a secret scanner in CI on every push.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Every secret has a different value in each environment. Staging and production never share credentials.</div><div class="ct-c new">Use a secrets manager per environment. Document the rotation policy.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Secrets are never logged. Not partially, not in debug output, not in error messages.</div><div class="ct-c new">Block any log line that prints a config or secret value. Add a test that the auth token is absent from error response bodies.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">The JWT signing key is rotated before moving from staging to production.</div><div class="ct-c new">The production deployment job fails if <code>JWT_SECRET_KEY</code> matches a staging default.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Vendor API keys live in the secrets manager, not in the codebase or Docker environment files.</div><div class="ct-c new">Use placeholders in development compose files. Inject real values at deploy time.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Secrets are read through one config module.</div><div class="ct-c new">Create a single config module that reads and validates every environment variable. Everything else imports from config, never from the environment directly.</div></div>
+  </div>
+  <p class="r">One config module means one place to validate, one place to mock in tests, and one place to audit. In .NET the equivalent is the Options pattern: <code>appsettings.json</code> holds structure only, values come from environment variables, and options are validated on start.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Migrations" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Migrations</div></div>
+  <h2 class="r">Database mistakes<br><em>are the expensive ones.</em></h2>
+<p class="r">An agent that edits an existing migration file causes data divergence between environments that can require a full database rebuild. These rules belong in <code>AGENTS.md</code> as hard rules and are enforced by CI.</p>
+  <ul class="plain r">
+    <li><strong>Migrations are add-only.</strong> Never edit an applied migration. CI fails if any existing migration file is modified.</li>
+    <li><strong>Filenames start with a timestamp,</strong> so ordering is unambiguous and branches do not collide.</li>
+    <li><strong>Every migration is idempotent where possible,</strong> using <code>IF NOT EXISTS</code>, so staging can be torn down and rebuilt safely.</li>
+    <li><strong>Migrations never contain seed data.</strong> Seeds live in a separate idempotent script.</li>
+    <li><strong>Production never auto-migrates at startup.</strong> Auto-migrate is fine in development and acceptable with a logged warning in staging. In production, migrations run explicitly before the new version deploys.</li>
+    <li><strong>A human reviews every migration before it runs in staging,</strong> and confirms any migration that drops, renames, or changes the type of an existing column.</li>
+  </ul>
+  <pre class="codeblock r"><code># .github/workflows/migration-guard.yml
+- name: Check no existing migrations were modified
+  run: |
+    CHANGED=$(git diff --name-only origin/main...HEAD \
+      | grep -E 'migrations?/.*\\.(sql|cs|ts)$' \
+      | while read f; do
+          git log --oneline origin/main -- "$f" \
+          | grep -q . &amp;&amp; echo "MODIFIED: $f";
+        done)
+    if [ -n "$CHANGED" ]; then
+      echo "ERROR: Existing migration files were modified:"
+      echo "$CHANGED"
+      exit 1
+    fi</code></pre>
+  <p class="r">Financial data adds its own rules. Wallet, ledger, and transaction tables are append-only, enforced by a database trigger that prevents <code>UPDATE</code> and <code>DELETE</code>. Idempotency for financial writes uses <code>INSERT ... WHERE NOT EXISTS</code>, atomic at the database level. Debit and credit for the same event use different keys, by convention <code>eventId</code> and <code>eventId+'-refund'</code>. Money columns are <code>DECIMAL</code> or <code>NUMERIC</code> with explicit precision, never floating point. Every financial operation runs in a transaction owned by one service.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Testing" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">Testing</div></div>
+  <h2 class="r">Tests are the agent’s<br><em>only feedback.</em></h2>
+<p class="r">An agent cannot feel that something is wrong. It can only read output. Without a passing test baseline, it has no signal that it broke something. Without structured output, it cannot correct itself.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Layer</div>
+      <div class="ct-hc old">What it tests</div>
+      <div class="ct-hc new">Where it runs</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Unit</div><div class="ct-c old">Pure logic: calculations, transformations, validators.</div><div class="ct-c new">Always; fastest.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Integration</div><div class="ct-c old">Services with a real database; the full request and response cycle. The primary baseline.</div><div class="ct-c new">CI, with a database service container.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">E2E / smoke</div><div class="ct-c old">Critical flows against a running app. Proves the environment, not just the code.</div><div class="ct-c new">Staging, before go-live.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Contract</div><div class="ct-c old">API response shapes match what the frontend expects.</div><div class="ct-c new">CI, generated from OpenAPI.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Real-vendor</div><div class="ct-c old">The full flow with real external credentials.</div><div class="ct-c new">Manually, before the first customer. Never in CI.</div></div>
+  </div>
+  <p class="r">To establish the baseline: write the first passing test for the golden flow, run the full suite, tag the commit <code>baseline-N</code>, record “Baseline: N passing · tag: baseline-N” in <code>AGENTS.md</code>, and make CI fail if the passing count drops below N. The baseline is a number, not a state. It goes up when tests are added and never goes down. A green CI run with fewer tests than the baseline means tests were deleted or disabled, which is a regression.</p>
+  <p class="r">Every external vendor — payment gateway, SMS provider, card vendor, email service — gets a deterministic mock registered in the test environment. Real vendor calls in CI create flaky tests, rate limits, and credential exposure risk. Tests that need real credentials are tagged, excluded from the CI filter, run manually before go-live, and listed in <code>AGENTS.md</code>.</p>
+  <p class="r">Finally, CI writes structured test results — TRX, JUnit XML, or JSON — and uploads them as artifacts, so an agent can read the exact failing test name, error message, and stack trace without a human interpreting raw output.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="CI/CD" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">CI/CD</div></div>
+  <h2 class="r">CI is the agent’s compiler,<br><em>linter, and reviewer.</em></h2>
+<p class="r">For an agent-first project, CI is the primary feedback loop. Every job is a message to the agent about what is acceptable. Design it as instructions to the agent, not just as checks.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Job</div>
+      <div class="ct-hc old">What it runs</div>
+      <div class="ct-hc new">Fails on</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">1 · Build</div><div class="ct-c old">Compile with warnings as errors. No type errors, no lint errors.</div><div class="ct-c new">Any warning, type error, or lint error.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">2 · Unit tests</div><div class="ct-c old">Fast tests with no database, network, or filesystem.</div><div class="ct-c new">Any failure; any count below baseline.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">3 · Integration tests</div><div class="ct-c old">The full suite against a real database, with the baseline filter excluding real-vendor tests.</div><div class="ct-c new">Any failure; passing count below baseline.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">4 · Migration guard</div><div class="ct-c old">Checks that no existing migration file changed and that filenames carry timestamps.</div><div class="ct-c new">Any existing migration file modified.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">5 · Secret scan</div><div class="ct-c old">Scans committed files for credential patterns.</div><div class="ct-c new">Any matched credential pattern.</div></div>
+  </div>
+  <p class="r">Staging deploys automatically on merge to <code>main</code>. Production deploys are manual and gated. The production job fails if pending migrations exist, if <code>JWT_SECRET_KEY</code> matches a known staging or development default, if the health check does not return 200 within 30 seconds, or if a required environment variable is missing. A production checklist that lives in a document will eventually be skipped. A checklist that lives in a CI job cannot be skipped.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Observability" id="ch8">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">08</div><div class="ch-name r r2">Observability</div></div>
+  <h2 class="r">An agent cannot observe<br><em>a system it cannot read.</em></h2>
+<p class="r">Observability here serves runtime health, as in any project, and agent debugging, which is new. Agents debug by reading logs, not by intuition. Structured, consistent logs are the difference between an agent that corrects itself and one that guesses.</p>
+  <ul class="plain r">
+    <li>Every log line carries timestamp, level, <code>correlationId</code>, action, and entity ID, added by the logger’s default template.</li>
+    <li>Levels are used consistently: Debug for agent diagnostics, Info for normal flow, Warn for recoverable issues, Error for action required. Production ships Info and above; staging ships Debug and above.</li>
+    <li>Secrets are never in log output. Redact fields named password, secret, token, key, authorization, pin, cvv, and card_number, and test that redaction explicitly.</li>
+    <li>Background jobs log start, end, and outcome with duration. No silent jobs.</li>
+    <li>Errors log the full exception chain, not just the message.</li>
+    <li>Outbound vendor calls log method, URL, status, and duration. Never log request bodies that may contain secrets.</li>
+  </ul>
+  <p class="r">Every application exposes <code>GET /health</code> with one response shape: a status of healthy, degraded, or unhealthy; a timestamp; the running version; and per-dependency checks for the database, cache, vendor API, and background jobs. It returns 200 when healthy or degraded and 503 when unhealthy, never exposes internal error details in production, and always includes the version so an agent knows which build is running.</p>
+  <p class="r"><code>CHANGELOG.md</code> is the agent’s timeline: newest first, every entry dated, sections for Added, Changed, Fixed, Removed, and Security, one line per change, updated on every merge to <code>main</code>. It is how an agent decides whether today’s bug is related to yesterday’s change.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Day zero" id="ch9">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">09</div><div class="ch-name r r2">Day zero</div></div>
+  <h2 class="r">Setup completeness<br><em>must be checkable.</em></h2>
+<p class="r">Setup is complete only when every item below can be checked off. Each item comes from the setup sections above, so day-zero readiness can be verified before any feature work starts.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Day-zero item</div>
+      <div class="ct-hc new">Source section</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl"><code>AGENTS.md</code> exists, with identity, structure, test command, baseline, three hard rules, do-not-touch list, and pointer index.</div><div class="ct-c new">1 · Agent entrypoint</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><code>TREE.md</code> lists every directory and its responsibility.</div><div class="ct-c new">2 · Directory structure</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><code>.env.example</code> declares every required variable, with no values.</div><div class="ct-c new">3 · Environment setup</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Startup validation throws a named error for any missing required variable.</div><div class="ct-c new">3 · Environment setup</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><code>.env*</code> is in <code>.gitignore</code>, and a secret scan runs in CI.</div><div class="ct-c new">4 · Secrets</div></div>
+    <div class="ct-row"><div class="ct-c lbl">One config module is the only reader of environment variables.</div><div class="ct-c new">4 · Secrets</div></div>
+    <div class="ct-row"><div class="ct-c lbl">The migration guard fails CI when an applied migration is modified.</div><div class="ct-c new">5 · Migrations</div></div>
+    <div class="ct-row"><div class="ct-c lbl">The golden-flow test passes, the baseline is tagged, and the count is recorded.</div><div class="ct-c new">6 · Testing</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Every external vendor has a deterministic mock in test and CI.</div><div class="ct-c new">6 · Testing</div></div>
+    <div class="ct-row"><div class="ct-c lbl">CI runs build, unit, integration, migration guard, and secret scan, and uploads structured results.</div><div class="ct-c new">7 · CI/CD</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Structured logging with redaction, a <code>/health</code> endpoint, and <code>CHANGELOG.md</code> exist.</div><div class="ct-c new">8 · Observability</div></div>
+  </div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Anti-patterns" id="ch10">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">10</div><div class="ch-name r r2">Anti-patterns</div></div>
+  <h2 class="r">Named traps,<br><em>and their exits.</em></h2>
+<p class="r">Every anti-pattern has a tell. Most are not obvious from inside the session where they happen.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Anti-pattern · tell</div>
+      <div class="ct-hc old">Cost</div>
+      <div class="ct-hc new">Exit</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Fixing a rule by writing more documentation · you are writing the same rule in a third document.</div><div class="ct-c old">Time; recurring bugs.</div><div class="ct-c new">Move the rule into code: startup check, database constraint, CI gate, or compiler error.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Editing an existing migration · the agent says “I updated the migration to add the column.”</div><div class="ct-c old">Environment divergence; database rebuild.</div><div class="ct-c new">Restore the migration with <code>git checkout</code>. Create a new one that adds what is needed.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Broad repair instructions · the instruction says “fix the issue with X.”</div><div class="ct-c old">Unrelated changes; new regressions.</div><div class="ct-c new">One change, one file, one verification.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Debugging with changes · the agent is “trying something” to see if it fixes the test.</div><div class="ct-c old">Baseline destroyed; new failures mask the original.</div><div class="ct-c new">Debugging sessions are read-only. Revert, diagnose, then fix once.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Sharing a database context across services · two services use the same context in one request.</div><div class="ct-c old">Transaction leaks; change-tracker corruption.</div><div class="ct-c new">Define transaction ownership. One service opens and commits; others use factory contexts.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Running tests against real vendor APIs in CI · intermittent rate-limit or credential failures.</div><div class="ct-c old">Flaky CI; credential exposure risk.</div><div class="ct-c new">Deterministic mocks in test. Real-vendor tests excluded from CI and tagged.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Secrets committed in environment files · <code>.env.staging</code> appears in git history.</div><div class="ct-c old">Credential exposure; security incident.</div><div class="ct-c new">Rotate every exposed credential immediately. Ignore <code>.env.*</code>. Use a secrets manager.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Application-level idempotency for financial writes · checking “does this record exist” before inserting.</div><div class="ct-c old">Race conditions; duplicate writes.</div><div class="ct-c new">Use <code>INSERT ... WHERE NOT EXISTS</code> at the database level.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Accumulating state in staging · the consistency check fails but “it is probably just old data.”</div><div class="ct-c old">Hours debugging environment issues.</div><div class="ct-c new">Staging is disposable. Drop, migrate, re-seed, retest.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Skipping the real-vendor test before the first customer · “the mock tests prove it works.”</div><div class="ct-c old">Failing orders in front of a customer.</div><div class="ct-c new">Make it a named gate: vendor account funded, both product types tested, PIN confirmed in the API response.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">No test baseline number · CI is green, but you don’t know if it passed 40 tests or 72.</div><div class="ct-c old">Silent test deletion goes unnoticed.</div><div class="ct-c new">Tag the commit, record the count in <code>AGENTS.md</code>, fail CI if it drops.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><code>Console.WriteLine</code> or <code>console.log</code> in committed code · searching logs returns pages of debug prints.</div><div class="ct-c old">Unreadable logs.</div><div class="ct-c new">Structured logger everywhere, plus a lint rule banning console prints in committed code.</div></div>
+  </div>
+  <div class="pq r">
+    <blockquote>The agent is not the bottleneck. <strong>The system is.</strong></blockquote>
+    <cite>AI-Agent-First Project Setup Playbook · summary</cite>
+  </div>
+  <p class="r">Build the system correctly on day zero, and the agent builds everything else correctly after that.</p>
+  <!--essay-end:aiAgentFirstProjectSetup-->
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · AI Engineering · Operating notes</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

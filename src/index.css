@@ -438,3 +438,118 @@ footer a, .site-footer a { color: var(--dust); }
   .site-footer { padding: 1.5rem 1.15rem; }
   .post-list article, .post-card { padding: 1.5rem 1.25rem; }
 }
+
+/* ── /blog CATEGORY FILTERS (site v4) ── */
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  margin: 2rem 0 0.85rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.blog-filters-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin-right: 0.5rem;
+}
+
+.blog-filter {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.blog-filter:hover {
+  border-color: var(--ink);
+}
+
+.blog-filter:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+
+.blog-filter[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.blog-filter-count {
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: var(--rust);
+}
+
+.blog-filter[aria-pressed="true"] .blog-filter-count {
+  color: var(--bg);
+}
+
+.blog-filter-status {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin: 0 0 1.25rem;
+}
+
+.blog-filter-empty {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  background: var(--white);
+  padding: 1.75rem 1.5rem;
+  margin: 0;
+}
+
+.tag-category {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.post-list [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .blog-filters {
+    margin-top: 1.5rem;
+    gap: 0.45rem;
+  }
+  .blog-filters-label {
+    flex-basis: 100%;
+    margin: 0 0 0.15rem;
+  }
+  .blog-filter {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+}

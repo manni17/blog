@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in B2B Partnerships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The partnership desk</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Field notes · Partnerships</div>
+    <div class="o-series">Product &amp; B2B Partnerships</div>
+    <div class="lane plg">Partnership / PLG</div>
+    <h1 class="o-title">AI in B2B partnerships:<br><em>faster work, same trust.</em></h1>
+    <p class="o-sub">AI is changing how partner teams research, map accounts, and connect systems. It does not change what a partnership runs on: clear terms, safe integrations, and proof that the other side can rely on you.</p>
+    <div class="o-scroll">↓ What actually changes</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The partnership desk" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The partnership desk</div></div>
+  <h2 class="r">Partner teams already<br><em>work with AI.</em></h2>
+  <p class="r">Partnership work has always been a mix of research, writing, coordination, and technical follow-through. Before a first call, someone studies the other company. After it, someone drafts the recap, the joint plan, the deck for the co-sell meeting. In between, someone chases the integration.</p>
+  <p class="r">General AI assistants now sit inside much of that routine. Partner teams use them for drafting, for reading long agreements and joint business plans, and for pulling structured answers out of large document sets. Conversation analysis tools review co-sell calls for how the joint value proposition was presented and where objections came up. Research tools speed up company and market background. Presentation tools turn an outline into a first deck.</p>
+  <p class="r">None of that is strategy. It is leverage on the preparation around strategy, and it is useful precisely because partnership teams are usually small relative to the number of relationships they manage. The question worth asking is what changes beyond the drafting.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Beyond drafting" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">Beyond drafting</div></div>
+  <h2 class="r">Four shifts<br><em>underneath the workflow.</em></h2>
+  <div class="insight-grid two r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Account mapping becomes programmatic</div><div class="ic-b">Manual spreadsheet overlaps between partner customer lists give way to shared data environments where accounts are matched, buyer intent is compared, and non-compete boundaries are enforced without exposing either side’s raw list.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Integrations get drafted by machines</div><div class="ic-b">Models can read an OpenAPI specification and draft, test, and package a connector between two systems. The engineering work moves from writing every adapter by hand toward reviewing generated ones.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Program rules become dynamic</div><div class="ic-b">Fixed annual tiers such as silver, gold, and platinum can be replaced by rules that adjust discounts, lead routing, and status from live pipeline and retention data.</div></div>
+    <div class="ic"><div class="ic-n">04</div><div class="ic-t">Distribution becomes agent-readable</div><div class="ic-b">Agent-to-agent tool protocols let software discover and call another company’s capabilities directly, which turns documentation and interfaces into a distribution channel.</div></div>
+  </div>
+  <p class="r">Each shift makes partnerships faster to start. Each one also moves a decision that a person used to make into a system, which means the system has to be governed.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Agent to agent" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Agent to agent</div></div>
+  <h2 class="r">Your documentation is<br><em>becoming your storefront.</em></h2>
+  <p class="r">For years, a partner integration started with a person reading docs, asking questions, and writing code. Increasingly, an agent will do the first reading. It will load the API specification, inspect the authentication model, try the sandbox, and report back what it found.</p>
+  <p class="r">That changes what good partner enablement looks like. Developer documentation with an OpenAPI specification, a Postman collection, and a sandbox is no longer only a convenience for human developers. It is the interface an agent uses to decide whether your platform is understandable and safe to integrate. Vague docs that a patient engineer could work around become a dead end for an automated one.</p>
+  <p class="r">It also changes distribution. If agents can discover and call partner capabilities through standard tool protocols, then being listed, described accurately, and callable matters as much as being recommended by a salesperson. A telecom’s digital wallet, for example, may one day be reached not only by merchants’ developers but by the agents those merchants run. The wallet that is easiest and safest for an agent to integrate has an advantage that no brochure provides.</p>
+  <div class="pq r">
+    <blockquote>“The partner’s first reader may not be a person. <strong>Write for the agent, and keep it safe for the business.</strong>”</blockquote>
+    <cite>A working rule for partner enablement</cite>
+  </div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Integration safety" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Integration safety</div></div>
+  <h2 class="r">Generated connectors<br><em>still need guardrails.</em></h2>
+  <p class="r">Faster integration creates more integrations, and more integrations create more places for failure to travel. Three technical habits matter more as generation gets easier.</p>
+  <p class="r"><strong>Verify schemas before staging.</strong> Run connectors in containerized local environments and validate that partner payloads match the agreed structure before anything reaches a shared staging environment. A generated connector that passes a happy-path demo can still mishandle a missing field.</p>
+  <p class="r"><strong>Contain failures.</strong> Put circuit breakers, rate limits, and fallback queues between a partner’s service and your core product. When a partner endpoint slows down or starts failing, the degradation should stop at the bridge, not cascade into the systems your own customers depend on.</p>
+  <p class="r"><strong>Make failures diagnosable.</strong> During acceptance testing, most delays come from not knowing why a webhook or a token failed. An automated diagnostic that reads a partner’s payload, flags the format mismatch, and points to the exact fix turns a back-and-forth with an engineer into a clear answer. That is the same principle behind Steller’s onboarding: surface the failure early and say what it is.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Contract safety" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Contract safety</div></div>
+  <h2 class="r">The contract has to know<br><em>an agent is acting.</em></h2>
+  <p class="r">Traditional partnership agreements assume that people take the actions. As agents begin to call APIs, trigger transactions, and route leads, three gaps open up.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Gap</div>
+      <div class="ct-hc new">What the agreement should settle</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Service levels</div><div class="ct-c new">Define uptime, throughput, and remedies as measurable terms, so a missed commitment can be detected from the integration’s own events rather than argued about later.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Data and training</div><div class="ct-c new">State whether either partner may use shared transaction data, customer personal information, or proprietary schemas to train internal AI models, and require mutual consent if so.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Agent actions</div><div class="ct-c new">Define who carries legal and financial responsibility when an automated agent triggers a faulty transaction or exceeds rate limits on the other partner’s infrastructure.</div></div>
+  </div>
+  <p class="r">These are commercial questions as much as legal ones. A partner that can answer them early looks governable. A partner that cannot answer them will stall in review, however good the technology is.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Partner KPIs" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">Partner KPIs</div></div>
+  <h2 class="r">Measure enablement,<br><em>not activity.</em></h2>
+  <p class="r">AI makes it easy to produce more partner activity: more outreach, more decks, more calls. The measures that matter are the ones that show whether a partnership actually started working and kept working.</p>
+  <ul class="plain r">
+    <li><strong>Partner time-to-first-transaction.</strong> The time from signing to the first live API transaction or registered co-sell deal. It shows whether enablement really worked.</li>
+    <li><strong>Ecosystem-attributed revenue.</strong> Revenue originated, co-sold, or influenced through partners, so the partnership function can show its contribution.</li>
+    <li><strong>Integration uptime and error budget.</strong> The technical health of shared endpoints: availability, webhook failures, and latency.</li>
+    <li><strong>Partner active engagement.</strong> The share of registered partners that actually submit deals or use enablement resources over a rolling period.</li>
+  </ul>
+  <p class="r">Time-to-first-transaction is the one I would put first. It connects the technical path, the commercial agreement, and the partner’s internal decision into a single clock. Every unnecessary step in onboarding shows up there.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Where it applies" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">Where it applies</div></div>
+  <h2 class="r">Start with<br><em>one operational bottleneck.</em></h2>
+  <p class="r">The most convincing use of AI in partnerships is not a transformation pitch. It is a specific bottleneck with a visible cost. In telecom and digital wallet ecosystems, a common one is onboarding: many merchants, businesses, and organizations want API access, while the operator’s engineering team has limited time to build adapters, test integrations, and support each new partner.</p>
+  <p class="r">A standardized middleware layer, clear specifications, a sandbox, and diagnostic support can take much of that repeated work off the core team. The same logic extends to larger flows that depend on partner rails, such as enterprise payments or bulk disbursements, where reconciliation, traceability, and anomaly detection matter as much as speed.</p>
+  <p class="r">The opening question is simple: how long does it take to onboard a new business partner to the API today, and how many deals are waiting in testing? The answer tells both sides where AI and better integration design can help, and where the real constraint is trust.</p>
+  <p class="r">AI will keep making partner operations faster. The partnerships that last will be the ones where speed is matched by contracts that anticipate automated actions, integrations that fail safely, and measures that show real value. That combination is technical and commercial at once, and it is the part of partnership work I care about most.</p>
+  <!--essay-end:aiInB2bPartnerships-->
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Field notes · Partnerships</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

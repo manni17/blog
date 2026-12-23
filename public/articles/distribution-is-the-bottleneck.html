@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribution Is the Bottleneck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The bottleneck moved</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Field notes · Product &amp; distribution</div>
+    <div class="o-series">Product &amp; B2B Partnerships</div>
+    <div class="lane plg">Product / Partnerships</div>
+    <h1 class="o-title">Building got cheap.<br><em>Distribution is the bottleneck.</em></h1>
+    <p class="o-sub">AI tools made a working product fast to ship. They did nothing to make anyone find it, trust it, or buy it. The scarce skill now sits between the architecture and the commercial relationship.</p>
+    <div class="o-scroll">↓ Where the bottleneck went</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The bottleneck moved" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The bottleneck moved</div></div>
+  <h2 class="r">Shipping is no longer<br><em>the hard part.</em></h2>
+  <p class="r">For most of my career, the expensive part of a software idea was getting it built. You needed developers, months, and a budget that survived both. That constraint shaped how founders thought: protect the build, plan the launch for later, assume that a good product would find its buyers.</p>
+  <p class="r">That assumption has quietly expired. AI-assisted editors and command-line agents make it realistic for a very small team to write, containerize, test, and deploy a functional B2B utility in weeks. I know this from the inside. Steller’s platform was rebuilt in 27 days, with Docker and Compose around it, and with the logic checked directly against the database, the command line, and Postman rather than trusted on sight.</p>
+  <p class="r">The 27 days proved that building can be fast. They did not prove that a fast build becomes a business. Those are different claims, and the second one depends on something no coding agent supplies: a path to the people who would pay.</p>
+  <div class="pq r">
+    <blockquote>“Building is no longer the bottleneck. <strong>Distribution is.</strong>”</blockquote>
+    <cite>The conclusion this essay is built on</cite>
+  </div>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Empty storefront" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">Empty storefront</div></div>
+  <h2 class="r">Launch day is a spike.<br><em>The weeks after are the test.</em></h2>
+  <p class="r">A launch without distribution follows a familiar curve. There is a short burst of attention on the day it goes live, then traffic falls away, and the product sits like a new shop on a street nobody walks down. The storefront is finished. Nobody comes in.</p>
+  <p class="r">The popular “ship fast” playbook hides this, because the founders who made it famous usually arrived with an audience already built: a large following, a newsletter, a community that reads what they post. Copy the speed without the audience and the venture turns into unpaid engineering. The code ships. The revenue does not.</p>
+  <p class="r">The arithmetic is unforgiving even at modest prices. A low monthly subscription needs a steady flow of paying customers to matter, and a cold self-serve funnel converts only a small share of the visitors it receives. Reaching enough qualified buyers organically takes months, sometimes the better part of a year. A short build does not shorten that.</p>
+  <p class="r">Much of the visible indie revenue also comes from selling tools to other builders: boilerplates, directories, launch kits. That is a real market, but it is not evidence that a small utility sold to traditional businesses will find its customers the same way.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Invisible products" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Invisible products</div></div>
+  <h2 class="r">Nobody wants<br><em>another dashboard.</em></h2>
+  <p class="r">Even a product that reaches buyers can lose them through its shape. Mid-market teams already live inside too many portals. A tool that asks someone to log in every day to check it is asking for a habit they do not have, and tools that depend on that habit are the first to be cancelled when someone reviews the subscriptions.</p>
+  <p class="r">The more durable shape is headless. The product runs in the background and shows up where the work already happens: a Slack alert when a webhook fails, a one-click replay, an automated email when an inventory file looks wrong, a background job that syncs stock between a legacy export and an online store. The customer notices the tool when something needs attention, not because a login reminder arrived.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc old">Standalone dashboard</div>
+      <div class="ct-hc new">Headless utility</div>
+    </div>
+    <div class="ct-row"><div class="ct-c old">Asks the customer to come to it and check</div><div class="ct-c new">Works in the background and reports where the team already is</div></div>
+    <div class="ct-row"><div class="ct-c old">Competes with every other portal for attention</div><div class="ct-c new">Fits into Slack, email, webhooks, and scheduled jobs</div></div>
+    <div class="ct-row"><div class="ct-c old">Value is invisible until someone logs in</div><div class="ct-c new">Value appears at the moment of failure or exception</div></div>
+    <div class="ct-row"><div class="ct-c old">Easy to forget, easy to cancel</div><div class="ct-c new">Hard to remove once it sits inside a workflow</div></div>
+  </div>
+  <p class="r">There is a commercial reason to be invisible, too. Companies rarely pay for the core logic of a small tool. Many of them could write it. They pay to stop maintaining it: the retries, the edge cases, the upstream outage, the late-night call when a sync silently stops. A headless utility that handles those failures quietly is selling relief from maintenance, and that is easier to justify than another screen.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The cheap tool problem" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">The cheap tool problem</div></div>
+  <h2 class="r">A low price<br><em>is not a strategy.</em></h2>
+  <p class="r">Small B2B tools carry three risks that a fast build tends to skip.</p>
+  <p class="r"><strong>Procurement.</strong> Inexpensive software often enters a company on someone’s corporate card, outside any formal review. When finance or security runs its periodic check, tools without clear compliance answers are the ones removed. A product that was easy to buy can be just as easy to purge.</p>
+  <p class="r"><strong>Platform dependence.</strong> A utility built on top of a large platform inherits that platform’s roadmap. A native feature added later can make the add-on unnecessary overnight.</p>
+  <p class="r"><strong>Support debt.</strong> A customer paying a small monthly fee can still expect enterprise-level responsiveness. For a solo builder, that expectation can consume the time the product was supposed to free.</p>
+  <p class="r">AI tooling adds a fourth risk on the build side. It is excellent at scaffolding, indexing a codebase, drafting tests, and digesting documentation. It is weaker at holding an architecture steady across many iterations, and it can invent library methods that do not exist. The dangerous output is the plausible one: code that looks right but quietly drops a transaction boundary, misses a multi-tenant authorization check, or returns success before an asynchronous write has finished. Speed without verification moves the cost from writing to debugging, and sometimes to an incident.</p>
+  <div class="note r"><strong>Operating rule.</strong> If a rule can be enforced by the system, it should not depend on an agent remembering it. Verification belongs in tests, schemas, and review gates, not in the hope that generated code is correct.</div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Orchestration" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Orchestration</div></div>
+  <h2 class="r">The advantage is<br><em>technical-commercial orchestration.</em></h2>
+  <p class="r">If building is cheap and attention is scarce, the useful question is what a founder is actually good at. For me, it is not writing syntax faster than a model, and it is not consumer growth marketing. It is the work that connects the two sides of a B2B deal.</p>
+  <p class="r">I call it technical-commercial orchestration: designing the system architecture, validating it deterministically, and at the same time negotiating the commercial terms, structuring the service commitments, and walking a partner’s technical team through acceptance testing. Each half is common on its own. Holding both in one conversation is less common, and it is what shortens the distance between a working integration and a signed partnership.</p>
+  <p class="r">The Steller work with Bede, the digital wallet of Zain Sudan, is where I practised that combination most directly: a platform rebuilt and verified on the technical side, and commercial negotiation, service-level terms, and partner acceptance testing on the business side. <a href="/blog/doing-the-customers-work-before-they-ask">Doing the customer’s work before they ask</a> describes the instinct underneath it. The partner should be a reviewer, not a builder.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Partnership engine" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">Partnership engine</div></div>
+  <h2 class="r">Sell through the people<br><em>who already have the customers.</em></h2>
+  <p class="r">The distribution answer that follows is not a bigger launch post. It is an account-based technical partnership engine: reaching end customers through companies that already serve them and are already trusted by them.</p>
+  <div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">System integrators and MSPs</div><div class="ic-b">Consultancies that traditional businesses already hire to run their IT, data, and third-party tools.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Boutique vertical agencies</div><div class="ic-b">Small development shops building systems for logistics, retail, or healthcare clients, often re-solving the same integration for each one.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Platform marketplaces</div><div class="ic-b">The app stores of vertical platforms, where buyers already search for the missing piece of their workflow.</div></div>
+  </div>
+  <p class="r">One partner relationship can carry a product to many customers, and it carries trust with it. The partner’s account team already has the meeting.</p>
+  <p class="r">That kind of partner does not respond to marketing language. It responds to proof that the integration will not become its maintenance burden. So the first work is collateral, not outreach:</p>
+  <ul class="plain r">
+    <li>Interactive API documentation that describes data models, authentication, and limits clearly.</li>
+    <li>A ready-to-run Postman collection with a sandbox environment and valid test payloads.</li>
+    <li>A short governance and service-level document that states uptime, resolution, data handling, and security plainly.</li>
+    <li>A clear partner agreement that explains the commercial terms, whether revenue share or white-label pricing.</li>
+  </ul>
+  <p class="r">The outreach message itself is technical and specific: here is the repeated client problem your engineers keep solving by hand, here is the infrastructure that removes it, here is the collection you can run today. The first conversation is a technical walkthrough, not a sales deck.</p>
+  <p class="r">Then comes an anchor pilot. Take the partner’s most demanding client, implement it with close supervision, run acceptance testing together, and show how the service commitments hold. Only after reliability is proven does the partner’s account team get a simple scope sheet to offer the capability to the rest of its clients.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="The order" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">The order</div></div>
+  <h2 class="r">Find the channel<br><em>before finishing the build.</em></h2>
+  <p class="r">The practical consequence is a change in order. The old sequence was build, launch, then look for customers. The sequence I trust now starts earlier: identify who already reaches the buyer, confirm they would carry the product, and design the product to fit how they deliver it.</p>
+  <p class="r">Building is still necessary. It is just no longer the scarce part. The scarce part is the relationship that puts a finished product in front of someone who needs it, and the technical credibility that makes that relationship safe to sign. That is where I spend my attention, and it is the work I find most interesting.</p>
+  <!--essay-end:distributionIsTheBottleneck-->
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Field notes · Product &amp; distribution</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

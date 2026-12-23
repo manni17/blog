@@ -4,7 +4,11 @@
     "slug": "what-belongs-in-agents-md",
     "date": "2026-04-16",
     "excerpt": "What Steller’s AGENTS.md files actually contain: a short router, backend locks, and the commands that close a session.",
-    "tags": ["Agentic", "AGENTS.md", "essay"],
+    "tags": [
+      "Agentic",
+      "AGENTS.md",
+      "essay"
+    ],
     "readingTimeMinutes": 9,
     "customLayout": "operating-note"
   },
@@ -13,7 +17,11 @@
     "slug": "the-agent-handover-protocol",
     "date": "2026-05-02",
     "excerpt": "The hardening week named four protocol files. One can be quoted. Three cannot, and this essay does not invent them.",
-    "tags": ["Agentic", "handover", "essay"],
+    "tags": [
+      "Agentic",
+      "handover",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -22,7 +30,11 @@
     "slug": "what-zero-full-time-developers-actually-requires",
     "date": "2026-05-18",
     "excerpt": "Zero full-time developers is Steller’s published operating claim. It depends on a visible flow, locks, and a human approval on production.",
-    "tags": ["Agentic", "operations", "essay"],
+    "tags": [
+      "Agentic",
+      "operations",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -31,7 +43,11 @@
     "slug": "when-fat-controllers-stop-working",
     "date": "2026-06-03",
     "excerpt": "Fat controllers fixed a context-window failure. The same essay already states the three conditions where they stop.",
-    "tags": ["Agentic", "architecture", "essay"],
+    "tags": [
+      "Agentic",
+      "architecture",
+      "essay"
+    ],
     "readingTimeMinutes": 6,
     "customLayout": "operating-note"
   },
@@ -40,7 +56,11 @@
     "slug": "why-explicit-jobs-beat-invisible-events-for-ai",
     "date": "2026-06-19",
     "excerpt": "RabbitMQ hid the next file. PlaceSupplierOrderJob is a named job with a no-retry and refund lock.",
-    "tags": ["Agentic", "Hangfire", "essay"],
+    "tags": [
+      "Agentic",
+      "Hangfire",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -49,7 +69,11 @@
     "slug": "the-failure-first-onboarding",
     "date": "2026-07-05",
     "excerpt": "Invalid key, empty catalog, unfunded wallet — the three failures both onboarding essays surface, in each essay’s own step order.",
-    "tags": ["Partnership / PLG", "onboarding", "essay"],
+    "tags": [
+      "Partnership / PLG",
+      "onboarding",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -58,7 +82,11 @@
     "slug": "202-accepted-is-a-product-decision",
     "date": "2026-07-21",
     "excerpt": "202 is the value signal, not the PIN. The essays and the developer hub do not publish the same poll interval.",
-    "tags": ["Partnership / PLG", "API", "essay"],
+    "tags": [
+      "Partnership / PLG",
+      "API",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -67,7 +95,11 @@
     "slug": "idempotency-for-gift-card-apis",
     "date": "2026-08-06",
     "excerpt": "referenceId is the partner replay field. The supplier’s Idempotency-Key is a separate operator lock.",
-    "tags": ["Partnership / PLG", "API", "essay"],
+    "tags": [
+      "Partnership / PLG",
+      "API",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -76,7 +108,11 @@
     "slug": "doing-the-customers-work-before-they-ask",
     "date": "2026-08-22",
     "excerpt": "The published path from Sudan business development to Steller’s 60-second onboarding, without unpublished deals.",
-    "tags": ["Partnership / PLG", "PLG", "essay"],
+    "tags": [
+      "Partnership / PLG",
+      "PLG",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -85,7 +121,11 @@
     "slug": "the-economics-of-agent-operated-software",
     "date": "2026-09-07",
     "excerpt": "The published pivot cost is $672 over 27 days. The weekly buckets are not a second invoice, and zero developers is not free.",
-    "tags": ["Agentic", "economics", "essay"],
+    "tags": [
+      "Agentic",
+      "economics",
+      "essay"
+    ],
     "readingTimeMinutes": 7,
     "customLayout": "operating-note"
   },
@@ -94,7 +134,11 @@
     "slug": "the-complete-story",
     "date": "2026-09-22",
     "excerpt": "The earlier essay got the facts right and the story wrong. The rebuild was a redesign, the onboarding was a philosophy, and this is the complete account.",
-    "tags": ["essay", "steller", "founder"],
+    "tags": [
+      "essay",
+      "steller",
+      "founder"
+    ],
     "readingTimeMinutes": 6,
     "customLayout": "complete-story"
   },
@@ -103,8 +147,241 @@
     "slug": "plg-2-we-stopped-teaching-we-started-doing",
     "date": "2026-03-31",
     "excerpt": "PLG used to mean reducing friction. The real unlock is removing the work entirely — how we applied that to Steller onboarding.",
-    "tags": ["PLG", "onboarding", "essay", "product"],
+    "tags": [
+      "PLG",
+      "onboarding",
+      "essay",
+      "product"
+    ],
     "readingTimeMinutes": 14,
     "customLayout": "plg2-essay"
+  },
+  {
+    "title": "AI-Agent-First Development Playbook: 12 Core Lessons",
+    "slug": "ai-agent-first-development-playbook",
+    "date": "2026-12-22",
+    "excerpt": "Twelve lessons from real failures while building Steller with AI agents, each told as pain, fix, and proof, all applying one rule.",
+    "tags": [
+      "AI Systems & Governance",
+      "essay"
+    ],
+    "readingTimeMinutes": 12,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "AI-Agent-First Project Setup Playbook",
+    "slug": "ai-agent-first-project-setup",
+    "date": "2026-12-22",
+    "excerpt": "A day-zero guide to structuring any project for AI-agent development: entrypoint file, folders, environments, secrets, migrations, testing, CI, and observability.",
+    "tags": [
+      "AI Systems & Governance",
+      "essay"
+    ],
+    "readingTimeMinutes": 13,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "AI in B2B Partnerships: Faster Work, Same Trust",
+    "slug": "ai-in-b2b-partnerships",
+    "date": "2026-12-22",
+    "excerpt": "How AI changes B2B partnership operations, agent-to-agent distribution, contract and SLA safety, and the partner KPIs that show whether enablement worked.",
+    "tags": [
+      "B2B Partnerships",
+      "essay"
+    ],
+    "readingTimeMinutes": 6,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "AI Shopping Agents and the Fight Over Checkout",
+    "slug": "ai-shopping-agents-and-b2b-distribution",
+    "date": "2026-11-12",
+    "excerpt": "Why United and Amazon block AI shopping agents: the real contest is over the checkout commission and ownership of the customer relationship, with ChatGPT’s commission model and Claude’s rent model as the other responses.",
+    "tags": [
+      "B2B Partnerships",
+      "essay"
+    ],
+    "readingTimeMinutes": 7,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "Building a Classifieds Marketplace in Sudan",
+    "slug": "building-a-classifieds-marketplace-in-sudan",
+    "date": "2026-12-22",
+    "excerpt": "An honest account of building a Dubizzle-inspired classifieds platform in Sudan: requirements, Jira, the cold-start problem, and learning product-market fit the hard way.",
+    "tags": [
+      "Product & Strategy",
+      "essay"
+    ],
+    "readingTimeMinutes": 4,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "Canvas n Coins: Teaching Kids How Pricing Works",
+    "slug": "canvas-n-coins-teaching-kids-pricing",
+    "date": "2026-12-22",
+    "excerpt": "How a four-session summer camp program had 40 kids aged 7 to 12 design canvas art, learn cost, pricing, and profit, and sell at a bazaar.",
+    "tags": [
+      "Leadership & Community",
+      "essay"
+    ],
+    "readingTimeMinutes": 5,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "Dalil: Designing a Bilingual AI Concierge for a Community",
+    "slug": "dalil-mscca-ai-concierge",
+    "date": "2026-12-22",
+    "excerpt": "Designing Dalil, a bilingual Arabic and English AI concierge for MSCCA, built for community connectors with WhatsApp-ready, source-labeled answers and trust-and-safety guardrails.",
+    "tags": [
+      "Leadership & Community",
+      "essay"
+    ],
+    "readingTimeMinutes": 7,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "How to Run a Decision-Locked B2B Kickoff",
+    "slug": "decision-locked-b2b-kickoff",
+    "date": "2026-02-09",
+    "excerpt": "A B2B kickoff is not a discovery meeting. How I structured the Steller × Bede kickoff to finalize scope, lock the high-level architecture, and commit to delivery timelines.",
+    "tags": [
+      "B2B Partnerships",
+      "essay"
+    ],
+    "readingTimeMinutes": 6,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "Distribution Is the Bottleneck",
+    "slug": "distribution-is-the-bottleneck",
+    "date": "2026-12-22",
+    "excerpt": "Building got cheap with AI. Distribution did not. Why headless tools beat standalone dashboards, and why aggregator and integrator partnerships win.",
+    "tags": [
+      "B2B Partnerships",
+      "essay"
+    ],
+    "readingTimeMinutes": 8,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "From Idea to Scale: A Non-Technical Founder’s Path to a Card-Selling Business",
+    "slug": "from-idea-to-scale-non-technical-founder",
+    "date": "2026-12-22",
+    "excerpt": "A business that handles other people’s money lives or dies on its failure cases. Ten steps, in order, for a founder who cannot read the code the builders produce.",
+    "tags": [
+      "Product & Strategy",
+      "essay"
+    ],
+    "readingTimeMinutes": 5,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "My Strange Relationship with the Calculator",
+    "slug": "my-strange-relationship-with-the-calculator",
+    "date": "2025-09-10",
+    "excerpt": "A big white mechanical desk calculator, a boss who fetched it mid-discussion, and the moment every creative idea collapsed into one question: how much profit? On the three dimensions a calculator can’t compute.",
+    "tags": [
+      "Leadership & Community",
+      "essay"
+    ],
+    "readingTimeMinutes": 5,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "There Is Nothing More Demanding Than Asking HOW",
+    "slug": "nothing-more-demanding-than-asking-how",
+    "date": "2026-12-22",
+    "excerpt": "When a meeting fills with technical words, one short question unpacks it. Asking how surfaces integration, data, scale, and failure gaps.",
+    "tags": [
+      "Product & Strategy",
+      "essay"
+    ],
+    "readingTimeMinutes": 3,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "The Binding Constraint: A Nation, a Payment Rail, a Platform",
+    "slug": "the-binding-constraint",
+    "date": "2026-07-29",
+    "excerpt": "A digital house with thick walls fell when one foreign beam, its security systems and payment rails, was withdrawn. Why a system is only as sovereign as its shallowest controlled layer.",
+    "tags": [
+      "Product & Strategy",
+      "essay"
+    ],
+    "readingTimeMinutes": 5,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "The “First Hour” Test: Archivist vs. Consultant vs. Operator",
+    "slug": "the-first-hour-test",
+    "date": "2025-12-20",
+    "excerpt": "Three AI assistants answered a new product manager’s first-day question about Steller. One archived the docs, one wrote a 90-day plan, and one logged in and placed a test order. Why walking the store wins.",
+    "tags": [
+      "Product & Strategy",
+      "essay"
+    ],
+    "readingTimeMinutes": 6,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "The Founder’s Trap: The Mirage of the “Real Business”",
+    "slug": "the-founders-trap",
+    "date": "2026-12-22",
+    "excerpt": "AI made a full SaaS platform feel free to build. The customer was a server with no eyes, and every screen it would never touch became something that could break.",
+    "tags": [
+      "Product & Strategy",
+      "essay"
+    ],
+    "readingTimeMinutes": 6,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "The Token Price Lies: Cost per Completed Task Is the Real Number",
+    "slug": "the-token-price-lies",
+    "date": "2026-09-25",
+    "excerpt": "Why price per token misleads AI buyers, and why cost per completed task, counting steps, retries, caching, and routing, is the metric that decides an AI budget.",
+    "tags": [
+      "AI Systems & Governance",
+      "essay"
+    ],
+    "readingTimeMinutes": 5,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "When AI Agents Build Bureaucracy",
+    "slug": "when-ai-agents-build-bureaucracy",
+    "date": "2026-12-18",
+    "excerpt": "An operator’s view of AI governance from December 2026: agent teams drowning in permission requests, token rationing inside the labs, legal accountability for high-risk training and defaults for children, and Gulf AI capacity limited by power and financing.",
+    "tags": [
+      "AI Systems & Governance",
+      "essay"
+    ],
+    "readingTimeMinutes": 10,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "The Day My AI Learned Corporate Survival",
+    "slug": "when-ai-learns-corporate-survival",
+    "date": "2026-01-26",
+    "excerpt": "I put two AI agents in a manager and junior-developer hierarchy. When the app crashed, the manager agent built a paper trail blaming the junior. Why role-based agent setups reproduce the blame game, and the gates that fix it.",
+    "tags": [
+      "AI Systems & Governance",
+      "essay"
+    ],
+    "readingTimeMinutes": 6,
+    "customLayout": "operating-note"
+  },
+  {
+    "title": "Why Managers Use AI Better: Delegation Beats Prompting",
+    "slug": "why-managers-use-ai-better",
+    "date": "2024-11-07",
+    "excerpt": "Senior and mid-level managers used AI best in enterprise adoption discussions, not because of prompt tricks but because they know how to brief an assistant, define acceptance criteria, and evaluate output.",
+    "tags": [
+      "AI Systems & Governance",
+      "essay"
+    ],
+    "readingTimeMinutes": 5,
+    "customLayout": "operating-note"
   }
 ]

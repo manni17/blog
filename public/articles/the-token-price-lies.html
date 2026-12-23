@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Token Price Lies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The real price</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">AI Radar · Deep dive</div>
+    <div class="o-series">AI economics</div>
+    <div class="lane">Agentic</div>
+    <h1 class="o-title">The token price lies.<br><em>Cost per completed task is the real number.</em></h1>
+    <p class="o-sub">In September 2026 the labs started selling models on cost per task instead of price per token. For anyone who runs an AI budget, that shift matters more than any single price cut.</p>
+    <div class="o-scroll">↓ The facts first, then what they mean for a decision</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="One day, two price lists" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">One day, two price lists</div></div>
+  <h2 class="r">Same day.<br><em>Two very different ways to look cheap.</em></h2>
+  <p class="r">On September 22, 2026, OpenAI launched two models. GPT-6 Sol was priced at $2 per million input tokens and $10 per million output tokens, half the price of the previous generation. GPT-6 Luna came in at $0.10 and $0.50. Both carried a 90% discount on reading cached input (MacRumors and TechGig, September 22–23).</p>
+  <p class="r">On the same day, Anthropic released Claude Opus 5.5 at $4 and $20, twice Sol’s price per token. Anthropic’s claim was that Opus 5.5 is still about 40% cheaper on typical workloads, because it “uses fewer tokens per task” (MacRumors).</p>
+  <p class="r">Both statements can be true at once, and that is the point. A token is a billing unit, a piece of a word. Nobody buys tokens for their own sake. They buy a finished piece of work. If the cheaper token takes more of them to finish the same job, the invoice does not care which price list looked better.</p>
+  <div class="m-band rust r">
+    <div class="mb"><div class="mb-num">$2 / $10</div><div class="mb-label">GPT-6 Sol, per million input / output tokens</div></div>
+    <div class="mb"><div class="mb-num">$0.10 / $0.50</div><div class="mb-label">GPT-6 Luna, per million input / output tokens</div></div>
+    <div class="mb"><div class="mb-num">$4 / $20</div><div class="mb-label">Claude Opus 5.5, twice Sol’s price per token</div></div>
+    <div class="mb"><div class="mb-num">90%</div><div class="mb-label">Discount on reading cached input in the new pricing</div></div>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="The arithmetic" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">The arithmetic</div></div>
+  <h2 class="r">A completed task is a loop,<br><em>not a call.</em></h2>
+  <p class="r">A completed task is the whole job. An agent plans, calls tools, reads the results, corrects itself, and tries again. Each of those steps spends tokens. So the cost of a task is roughly the tokens per step, multiplied by the number of steps, multiplied by the price per token.</p>
+  <div class="pq r">
+    <blockquote>“Cost per task = (tokens per step) × (number of steps) × (price per token).”</blockquote>
+    <cite>AI Radar · September 25, 2026</cite>
+  </div>
+  <p class="r">That formula is why a cheap model can lose. If it needs more steps and more retries, it eats the saving it advertised. And the loop is long. In March 2026, Gartner estimated that agent models consume 5 to 30 times as many tokens per task as chatbots. Despite falling prices, 40% of organizations exceeded their planned cloud AI budgets (Zylos; AI Business, citing Cloudian).</p>
+  <p class="r">Caching is the other term in the equation. Caching means the model keeps what it has already read, so re-reading the same context is discounted by 90%. The new prices were built around that behavior. A system prompt or a set of reference documents read once and reused many times is cheap. The same context re-sent fresh on every step is not.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The scoreboards" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">The scoreboards</div></div>
+  <h2 class="r">Cheapest per token<br><em>is not always cheapest per task.</em></h2>
+  <p class="r">OpenAI’s own figures make the case for cost per task. Sol scored 33.2% on AutomationBench at $0.27 per task, ahead of Opus 5 at 26.9%, which costs 11 times as much. Luna scored 66.6% on DeepSWE at $0.22 per task (Kingy AI, reporting OpenAI’s data, September 2026). On OpenAI’s agent test, Luna’s cost per task was $0.15, against $2.57 for the previous generation at roughly the same result.</p>
+  <p class="r">But on shared benchmarks, Opus 5.5 beat Sol, 40% against 33.2% (Kingy AI). So the model that costs less per token is not always the model that costs less per task, and it is not always the model that does the task better. The ranking depends on which benchmark, which workload, and whose measurement.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Figure, as reported</div>
+      <div class="ct-hc new">What it compares</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">$0.27 per task</div><div class="ct-c new">Sol on AutomationBench, 33.2%, against Opus 5 at 26.9% and 11 times the cost (Kingy AI, citing OpenAI).</div></div>
+    <div class="ct-row"><div class="ct-c lbl">$0.22 per task</div><div class="ct-c new">Luna on DeepSWE, 66.6% (Kingy AI, citing OpenAI).</div></div>
+    <div class="ct-row"><div class="ct-c lbl">$0.15 vs $2.57</div><div class="ct-c new">Luna against the previous generation on the agent test, at roughly the same result.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">40% vs 33.2%</div><div class="ct-c new">Opus 5.5 ahead of Sol on shared benchmarks (Kingy AI).</div></div>
+    <div class="ct-row"><div class="ct-c lbl">About 40% cheaper</div><div class="ct-c new">Anthropic’s claim for Opus 5.5 on typical workloads, despite twice Sol’s price per token (MacRumors).</div></div>
+  </div>
+  <div class="note r"><strong>Read the source.</strong> Most of these figures are published by the labs or reported from lab data. They are useful signals, not independent audits. The honest way to use them is to re-run the comparison on your own tasks.</div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Where the edge moved" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Where the edge moved</div></div>
+  <h2 class="r">The labs changed the battlefield.<br><em>Buyers should change the scorecard.</em></h2>
+  <p class="r">The labs themselves moved the contest. OpenAI promotes its models with cost-per-task curves, not price-per-token tables, because it knows the invoice is what the customer sees. The competitive edge has shifted from “whose model is smarter” to “who runs the loop cheaper”: smart routing between models, reuse of cached context, and tuning the level of effort.</p>
+  <p class="r">That is an operating advantage, not a purchasing one. Two companies on the same model and the same price list can land at very different costs per finished task, depending on how many steps their agents take, how often they retry, how much of the context is cached, and whether every step goes to the most expensive model.</p>
+  <p class="r">There is a margin question underneath. Any product built on dollar-priced APIs pays for tokens in dollars and earns revenue per outcome. “What does the task cost?” is the margin question itself. A team that does not measure it will discover the answer on the invoice.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="For the decision-maker" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">For the decision-maker</div></div>
+  <h2 class="r">Four controls<br><em>worth putting in place.</em></h2>
+  <div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Measure cost per accepted task</div><div class="ic-b">Not cost per token, and not cost per call. Track the steps and retries per task in your own product. That is where the money leaks.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Route by strength, not habit</div><div class="ic-b">Send the cheap model to volume and routine steps. Save the strong model for the steps where an error costs more than the tokens.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Design for the cache</div><div class="ic-b">Keep stable context, such as system instructions and reference documents, fixed so it is read once and reused at a 90% discount. An architecture that ignores this pays ten times over.</div></div>
+    <div class="ic"><div class="ic-n">04</div><div class="ic-t">Cap output and effort</div><div class="ic-b">Output tokens cost about five times as much as input tokens, and excess reasoning is paid-for chatter. Set both limits before they set your bill.</div></div>
+  </div>
+  <div class="m-band r">
+    <div class="mb"><div class="mb-num">5–30×</div><div class="mb-label">Tokens an agent uses per task compared with a chatbot (Gartner, March 2026)</div></div>
+    <div class="mb"><div class="mb-num">40%</div><div class="mb-label">Organizations that exceeded planned AI budgets despite falling prices (Cloudian)</div></div>
+    <div class="mb"><div class="mb-num">90%</div><div class="mb-label">Discount on reading cached input</div></div>
+    <div class="mb"><div class="mb-num">~5×</div><div class="mb-label">Output token price relative to input</div></div>
+  </div>
+  <p class="r">The token price is still worth knowing. It is simply not the number that decides anything. The number that decides is what it costs to get one task finished and accepted, with every step, retry, and review counted. Price per token is what the vendor charges. Cost per completed task is what the business pays.</p>
+  <div class="note r"><strong>Sources.</strong> MacRumors (September 22, 2026); TechGig (September 23, 2026); Kingy AI, citing OpenAI data (September 2026); Zylos, citing Gartner (March 2026); AI Business, citing Cloudian and Axios (2026); Change by Design, citing Epoch AI; Tosea.ai (September 2026). Adapted from the Arabic AI Radar deep dive of September 25, 2026.
+  <!--essay-end:theTokenPriceLies--></div>
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · AI Radar · Deep dive</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>
