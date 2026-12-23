@@ -12,6 +12,14 @@
 .codeblock{font-family:var(--mono);font-size:0.74rem;line-height:1.65;background:#14110e;color:#E8E0D4;border:1px solid #3a3028;border-left:3px solid var(--amber);padding:1.1rem 1.3rem;margin:1.75rem 0;overflow-x:auto;white-space:pre;tab-size:2}
 .codeblock code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
 @media(max-width:860px){.codeblock{font-size:0.68rem;padding:0.9rem 1rem}}
+/* four-column environments comparison table */
+.ctable.four .ct-head,.ctable.four .ct-row{grid-template-columns:140px 1fr 1fr 1fr}
+@media(max-width:860px){
+  .ctable.four .ct-head{display:none}
+  .ctable.four .ct-row{grid-template-columns:1fr}
+  .ctable.four .ct-row{padding:.4rem 0}
+  .ctable.four .ct-c[data-env]::before{content:attr(data-env);display:block;font-family:var(--mono);font-size:0.56rem;letter-spacing:.12em;text-transform:uppercase;color:#8a7a6a;margin-bottom:.2rem}
+}
 </style>
 </head>
 <body>
@@ -94,6 +102,20 @@
   <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Environments</div></div>
   <h2 class="r">Three environments,<br><em>three contracts.</em></h2>
 <p class="r">Every project has three environments: development on each machine, a permanent shared staging environment that mirrors production, and production with real users and real data. Each has a different contract for what is allowed and what is mocked.</p>
+  <div class="ctable four r">
+    <div class="ct-head">
+      <div class="ct-hc">Concern</div>
+      <div class="ct-hc">Development</div>
+      <div class="ct-hc">Staging</div>
+      <div class="ct-hc new">Production</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl">Purpose</div><div class="ct-c" data-env="Development">On each machine.</div><div class="ct-c" data-env="Staging">A permanent shared environment that mirrors production.</div><div class="ct-c new" data-env="Production">Live, with real users and real data.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Secrets</div><div class="ct-c" data-env="Development">Placeholder values in development compose files. Its own secret values, different from every other environment.</div><div class="ct-c" data-env="Staging">Real values injected at deploy time from a secrets manager. Never shares credentials with production.</div><div class="ct-c new" data-env="Production">Real values injected at deploy time from a secrets manager. The JWT signing key is rotated before moving from staging, and the production job fails if <code>JWT_SECRET_KEY</code> matches a staging default.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Database migrations</div><div class="ct-c" data-env="Development">Auto-migrate at startup is fine.</div><div class="ct-c" data-env="Staging">Auto-migrate is acceptable with a logged warning. A human reviews every migration before it runs here. Disposable: drop, migrate, re-seed, retest.</div><div class="ct-c new" data-env="Production">Never auto-migrates at startup. Migrations run explicitly before the new version deploys, and the production job fails if pending migrations exist.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Testing and vendors</div><div class="ct-c" data-env="Development">Every external vendor has a deterministic mock in the test environment.</div><div class="ct-c" data-env="Staging">Uses a sandbox vendor URL. E2E and smoke tests run here, before go-live.</div><div class="ct-c new" data-env="Production">Real-vendor tests run manually before the first customer, never in CI.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Deploy rule</div><div class="ct-c" data-env="Development">Runs on each machine.</div><div class="ct-c" data-env="Staging">Deploys automatically on merge to <code>main</code>.</div><div class="ct-c new" data-env="Production">Manual and gated. The job also fails if the health check does not return 200 within 30 seconds or a required environment variable is missing.</div></div>
+    <div class="ct-row"><div class="ct-c lbl">Logs and health</div><div class="ct-c" data-env="Development">Structured logging, as in every environment.</div><div class="ct-c" data-env="Staging">Ships Debug and above, so agents can diagnose from Debug output.</div><div class="ct-c new" data-env="Production">Ships Info and above. <code>/health</code> never exposes internal error details.</div></div>
+  </div>
   <p class="r">Every required environment variable is declared in <code>.env.example</code> with a comment explaining its purpose. No variable is read from code without being listed there. The file is committed, holds no values, and is the contract between environments.</p>
   <pre class="codeblock r"><code># .env.example — commit this file, never commit .env.*
 
