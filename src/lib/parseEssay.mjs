@@ -1,4 +1,5 @@
 import { injectEssayEnd } from "./essaySeries.mjs";
+import { activeNavForPath, renderUnifiedNavHtml } from "./siteNav.mjs";
 
 function decodeEntities(value) {
   return value
@@ -17,20 +18,12 @@ function linkAttrs(raw) {
   return { rel, href: decodeEntities(href) };
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-/** Put the back link in the top bar, in the logo's slot, so the two cannot stack. */
-export function placeEssayBack(bodyHtml, back) {
-  if (!back?.href) return bodyHtml;
-  const link = `<a class="essay-back" href="${escapeHtml(back.href)}">${escapeHtml(back.label || "← Back")}</a>`;
-  const next = bodyHtml.replace(/<nav\b[^>]*\bid=["']nav["'][^>]*>/i, (open) => `${open}${link}`);
-  return next === bodyHtml ? `${link}${bodyHtml}` : next;
+/** Replace the legacy essay #nav bar with the unified 5-item site header. */
+export function applyUnifiedNav(bodyHtml, urlPath) {
+  if (!urlPath || urlPath === "/") return bodyHtml;
+  const header = renderUnifiedNavHtml(activeNavForPath(urlPath), { withId: true });
+  const replaced = bodyHtml.replace(/<nav\b[^>]*\bid=["']nav["'][^>]*>[\s\S]*?<\/nav>/i, header);
+  return replaced === bodyHtml ? `${header}\n${bodyHtml}` : replaced;
 }
 
 export function parseEssayHtml(html) {

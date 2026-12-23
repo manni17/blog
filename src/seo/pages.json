@@ -5,8 +5,8 @@
     {
       "id": "home",
       "path": "/",
-      "title": "Muhanad Mukashfi — Agentic Founder · Product Strategist",
-      "description": "Muhanad Mukashfi builds Steller, a live B2B gift card platform, with AI agents and no engineering team. Based in Mississauga, Ontario.",
+      "title": "Muhanad Mukashfi — Product, Partnerships & AI-Systems Leader",
+      "description": "Muhanad Mukashfi is a technical-commercial leader across product, B2B partnerships, quality systems, and governed AI delivery — founder of Steller, based in Mississauga, Ontario.",
       "type": "website",
       "essay": "src/pages/landing-home.html"
     },

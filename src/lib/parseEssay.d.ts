@@ -1,12 +1,8 @@
-export interface EssayLink {
-  rel: string;
-  href: string;
-}
-
 export interface ParsedEssay {
   css: string;
-  links: EssayLink[];
+  links: { rel: string; href: string }[];
   bodyHtml: string;
 }
 
-export function parseEssayHtml(html: string): ParsedEssay;
+export declare function applyUnifiedNav(bodyHtml: string, urlPath: string): string;
+export declare function parseEssayHtml(html: string): ParsedEssay;
