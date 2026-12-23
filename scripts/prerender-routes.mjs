@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import { OPERATING_NOTES, seriesContaining } from "../src/lib/essaySeries.mjs";
-import { parseEssayHtml, placeEssayBack } from "../src/lib/parseEssay.mjs";
+import { applyUnifiedNav, parseEssayHtml } from "../src/lib/parseEssay.mjs";
+import { renderUnifiedNavHtml } from "../src/lib/siteNav.mjs";
 import {
   articleTimestamp,
   formatPostDate,
   injectEssayPublishLine,
-  injectHomePublishLines,
   publishLine,
 } from "../src/lib/publishDates.mjs";
 
@@ -43,7 +43,7 @@ function seoBlock(meta, { noindex = false } = {}) {
     `<meta property="og:image" content="${escapeHtml(origin)}/og-image.png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(siteName)} — Agentic Founder · Product Strategist" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(siteName)} — Product, Partnerships &amp; AI-Systems Leader" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:image" content="${escapeHtml(origin)}/og-image.png" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
@@ -72,7 +72,7 @@ function seoBlock(meta, { noindex = false } = {}) {
       "@type": "Person",
       name: "Muhanad Mukashfi",
       url: "https://muhanad.steler.org/",
-      jobTitle: "Agentic Founder · Product Strategist",
+      jobTitle: "Technical-Commercial, Product, Partnerships & AI-Systems Leader",
       description: meta.description,
       email: "mailto:mmikashfi@gmail.com",
       image: `${origin}/og-image.png`,
@@ -191,14 +191,7 @@ function withPublishMeta(page) {
 
 function essaySource(page) {
   let source = fs.readFileSync(path.join(root, page.essay), "utf8");
-  if (page.path === "/") {
-    const lines = {};
-    for (const post of posts) {
-      if (post.customLayout !== "operating-note") continue;
-      lines[`/blog/${post.slug}`] = publishLine(post.date, post.readingTimeMinutes);
-    }
-    source = injectHomePublishLines(source, lines);
-  } else {
+  if (page.path !== "/") {
     const post = postForPath(page.path);
     if (post?.customLayout === "operating-note") {
       source = injectEssayPublishLine(source, publishLine(post.date, post.readingTimeMinutes));
@@ -210,9 +203,7 @@ function essaySource(page) {
 function essayDocument(page) {
   const source = essaySource(page);
   const parsed = parseEssayHtml(source);
-  const bodyHtml = page.backHref
-    ? placeEssayBack(parsed.bodyHtml, { href: page.backHref, label: page.backLabel || "← Back" })
-    : parsed.bodyHtml;
+  const bodyHtml = page.path === "/" ? parsed.bodyHtml : applyUnifiedNav(parsed.bodyHtml, page.path);
   const inner = `<div class="essay-page"><noscript><style>.r{opacity:1!important;transform:none!important}</style></noscript><main>${bodyHtml}</main></div>`;
   return { inner, head: essayHead(parsed) };
 }
@@ -234,16 +225,7 @@ function blogIndex(posts) {
     .join("\\n");
 
   return `<div class="layout">
-      <header class="site-header">
-        <a class="site-brand" href="/">Muhanad Mukashfi</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="/">Home</a>
-          <a href="/blog">All writing</a>
-          <a href="/case-study/ai-governance">Case Study</a>
-          <a href="/#about">Background</a>
-          <a href="https://developers.steler.org">Developers</a>
-        </nav>
-      </header>
+      ${renderUnifiedNavHtml("writing")}
       <main class="site-main">
         <div class="blog-hero">
           <p class="blog-eyebrow">Writing · Steller</p>
@@ -263,11 +245,11 @@ function blogIndex(posts) {
         </div>
       </main>
       <footer class="site-footer">
-        <span>© 2026 Muhanad Mukashfi · Founder, Steller · Mississauga, Ontario</span>
+        <span>© 2026 Muhanad Mukashfi · Mississauga, Ontario</span>
         <span class="site-footer-links">
           <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
-          <a href="https://github.com/manni17">github.com/manni17</a>
-          <a href="https://developers.steler.org">developers.steler.org</a>
+          <a href="https://linkedin.com/in/muhanad-mukashfi" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/manni17" rel="noopener noreferrer">github.com/manni17</a>
         </span>
       </footer>
     </div>`;
@@ -275,16 +257,7 @@ function blogIndex(posts) {
 
 function markdownArticle(post) {
   return `<div class="layout">
-      <header class="site-header">
-        <a class="site-brand" href="/">Muhanad Mukashfi</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="/">Home</a>
-          <a href="/blog">All writing</a>
-          <a href="/case-study/ai-governance">Case Study</a>
-          <a href="/#about">Background</a>
-          <a href="https://developers.steler.org">Developers</a>
-        </nav>
-      </header>
+      ${renderUnifiedNavHtml("writing")}
       <main class="site-main">
         <a class="post-read" href="/blog">← Back to blog</a>
         <h1 class="blog-title" style="margin-top:1rem">${escapeHtml(post.title)}</h1>
@@ -292,11 +265,11 @@ function markdownArticle(post) {
         <div class="post-body">${post.html}</div>
       </main>
       <footer class="site-footer">
-        <span>© 2026 Muhanad Mukashfi · Founder, Steller · Mississauga, Ontario</span>
+        <span>© 2026 Muhanad Mukashfi · Mississauga, Ontario</span>
         <span class="site-footer-links">
           <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
-          <a href="https://github.com/manni17">github.com/manni17</a>
-          <a href="https://developers.steler.org">developers.steler.org</a>
+          <a href="https://linkedin.com/in/muhanad-mukashfi" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/manni17" rel="noopener noreferrer">github.com/manni17</a>
         </span>
       </footer>
     </div>`;
@@ -304,16 +277,7 @@ function markdownArticle(post) {
 
 function notFoundDocument() {
   return `<div class="layout">
-      <header class="site-header">
-        <a class="site-brand" href="/">Muhanad Mukashfi</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="/">Home</a>
-          <a href="/blog">All writing</a>
-          <a href="/case-study/ai-governance">Case Study</a>
-          <a href="/#about">Background</a>
-          <a href="https://developers.steler.org">Developers</a>
-        </nav>
-      </header>
+      ${renderUnifiedNavHtml(null)}
       <main class="site-main">
         <div class="not-found">
           <p class="blog-eyebrow">404 · Not found</p>
@@ -323,11 +287,11 @@ function notFoundDocument() {
         </div>
       </main>
       <footer class="site-footer">
-        <span>© 2026 Muhanad Mukashfi · Founder, Steller · Mississauga, Ontario</span>
+        <span>© 2026 Muhanad Mukashfi · Mississauga, Ontario</span>
         <span class="site-footer-links">
           <a href="mailto:mmikashfi@gmail.com">mmikashfi@gmail.com</a>
-          <a href="https://github.com/manni17">github.com/manni17</a>
-          <a href="https://developers.steler.org">developers.steler.org</a>
+          <a href="https://linkedin.com/in/muhanad-mukashfi" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/manni17" rel="noopener noreferrer">github.com/manni17</a>
         </span>
       </footer>
     </div>`;
@@ -412,19 +376,27 @@ function assertFile(relative, checks) {
 
 assertFile("index.html", [
   "Mississauga, Ontario",
+  'id="experience"',
+  'id="work"',
+  'id="contact"',
+  "View Case Study",
+  "All 13 essays on the blog",
   "Zain Sudan",
   "Emirates Driving Company",
   "Rittal Technology",
+  "Bede",
   "mmikashfi@gmail.com",
   "linkedin.com/in/muhanad-mukashfi",
   "<main>",
   'rel="canonical" href="https://muhanad.steler.org/"',
   'property="og:title"',
+  'property="og:image"',
   'name="twitter:card"',
-  'href="/blog/what-belongs-in-agents-md"',
-  'href="/blog/the-economics-of-agent-operated-software"',
-  "Partnership / PLG",
-  "Operating notes",
+  '"@type":"Person"',
+  'href="/case-study/ai-governance"',
+  'href="/blog/microservices-to-fat-controllers-agentic-pivot"',
+  'href="/blog/plg-2-we-stopped-teaching-we-started-doing"',
+  'href="/blog/the-complete-story"',
 ]);
 if (fs.readFileSync(path.join(dist, "index.html"), "utf8").includes("Toronto")) {
   throw new Error("Home page still mentions Toronto.");
@@ -552,11 +524,38 @@ if (blogIndexHtml.includes("September 24, 2026")) {
 }
 
 const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-if (!homeHtml.includes("April 16, 2026 · 9 min read") || !homeHtml.includes("September 7, 2026 · 7 min read")) {
-  throw new Error("Home writing cards are missing operating-note dates.");
+if (/qwen/i.test(homeHtml)) {
+  throw new Error("Home page still mentions Qwen.");
 }
 if (homeHtml.includes("September 24, 2026")) {
   throw new Error("Home page still shows September 24, 2026.");
+}
+
+// Assert unified 5-item nav across every prerendered HTML route + 404.html
+const navRequired = [
+  'href="/#experience">Experience</a>',
+  'href="/#work">Work</a>',
+  'href="/case-study/ai-governance"',
+  '>Case Study</a>',
+  'href="/blog"',
+  '>Writing</a>',
+  'href="/#contact">Contact</a>',
+];
+const allRenderedFiles = [
+  "index.html",
+  "404.html",
+  ...[...renderedPaths].filter((p) => p !== "/").map((p) => path.join(p.replace(/^\//, ""), "index.html")),
+];
+for (const rel of allRenderedFiles) {
+  const doc = fs.readFileSync(path.join(dist, rel), "utf8");
+  for (const snippet of navRequired) {
+    if (!doc.includes(snippet)) {
+      throw new Error(`${rel} is missing unified nav item: ${snippet}`);
+    }
+  }
+  if (doc.includes(">Blog</a>") || doc.includes(">All writing</a>")) {
+    throw new Error(`${rel} still contains duplicate Blog/All writing nav item.`);
+  }
 }
 
 const agentsHtml = fs.readFileSync(path.join(dist, "blog/what-belongs-in-agents-md/index.html"), "utf8");

@@ -99,7 +99,7 @@ const Seo = ({ title, description, path, type = "website", noindex = false, publ
           "@type": "Person",
           name: "Muhanad Mukashfi",
           url: "https://muhanad.steler.org/",
-          jobTitle: "Agentic Founder · Product Strategist",
+          jobTitle: "Technical-Commercial, Product, Partnerships & AI-Systems Leader",
           description,
           email: "mailto:mmikashfi@gmail.com",
           image: OG_IMAGE,

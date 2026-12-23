@@ -1,9 +1,8 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
-import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
-import { parseEssayHtml, placeEssayBack } from "@/lib/parseEssay.mjs";
-import { injectEssayPublishLine, injectHomePublishLines, publishLine } from "@/lib/publishDates.mjs";
+import { getBlogPostBySlug } from "@/lib/blog";
+import { applyUnifiedNav, parseEssayHtml } from "@/lib/parseEssay.mjs";
+import { injectEssayPublishLine, publishLine } from "@/lib/publishDates.mjs";
 import type { PageMeta } from "@/lib/site";
 
 interface RevealOptions {
@@ -18,22 +17,12 @@ interface EssayDocumentProps {
   reveal?: RevealOptions;
 }
 
-function operatingHomeLines() {
-  const lines: Record<string, string> = {};
-  for (const post of getAllBlogPosts()) {
-    if (post.customLayout !== "operating-note") continue;
-    lines[`/blog/${post.slug}`] = publishLine(post.date, post.readingTimeMinutes);
-  }
-  return lines;
-}
-
-const EssayDocument = ({ html, meta, back, reveal }: EssayDocumentProps) => {
-  const navigate = useNavigate();
+const EssayDocument = ({ html, meta, reveal }: EssayDocumentProps) => {
   const published = meta.path.startsWith("/blog/")
     ? getBlogPostBySlug(meta.path.slice("/blog/".length))?.date
     : undefined;
   const parsed = useMemo(() => {
-    if (meta.path === "/") return parseEssayHtml(injectHomePublishLines(html, operatingHomeLines()));
+    if (meta.path === "/") return parseEssayHtml(html);
     const post = meta.path.startsWith("/blog/") ? getBlogPostBySlug(meta.path.slice("/blog/".length)) : undefined;
     const withDate =
       post?.customLayout === "operating-note"
@@ -42,8 +31,8 @@ const EssayDocument = ({ html, meta, back, reveal }: EssayDocumentProps) => {
     return parseEssayHtml(withDate);
   }, [html, meta.path]);
   const bodyHtml = useMemo(
-    () => (back ? placeEssayBack(parsed.bodyHtml, back) : parsed.bodyHtml),
-    [parsed.bodyHtml, back?.href, back?.label],
+    () => (meta.path === "/" ? parsed.bodyHtml : applyUnifiedNav(parsed.bodyHtml, meta.path)),
+    [parsed.bodyHtml, meta.path],
   );
   const mainRef = useRef<HTMLElement>(null);
 
@@ -70,8 +59,6 @@ const EssayDocument = ({ html, meta, back, reveal }: EssayDocumentProps) => {
 
     const progress = root.querySelector<HTMLElement>("#progress");
     const nav = root.querySelector("#nav");
-    const label = root.querySelector("#chapterLabel, #navTag");
-    const chapters = root.querySelectorAll<HTMLElement>("[data-chapter], [data-ch]");
 
     const onScroll = () => {
       if (progress) {
@@ -79,43 +66,16 @@ const EssayDocument = ({ html, meta, back, reveal }: EssayDocumentProps) => {
         progress.style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
       }
       nav?.classList.toggle("scrolled", window.scrollY > 60);
-      if (label) {
-        chapters.forEach((chapter) => {
-          if (chapter.getBoundingClientRect().top < 100) {
-            const next = chapter.dataset.chapter || chapter.dataset.ch;
-            if (next) label.textContent = next;
-          }
-        });
-      }
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const backLink = root.querySelector<HTMLAnchorElement>(".essay-back");
-    const onBack = (event: MouseEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        !back
-      ) {
-        return;
-      }
-      event.preventDefault();
-      navigate(back.href);
-    };
-    backLink?.addEventListener("click", onBack);
-
     return () => {
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
-      backLink?.removeEventListener("click", onBack);
     };
-  }, [bodyHtml, back?.href, navigate, reveal?.rootMargin, reveal?.threshold]);
+  }, [bodyHtml, reveal?.rootMargin, reveal?.threshold]);
 
   return (
     <div className="essay-page">
