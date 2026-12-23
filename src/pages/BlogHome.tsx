@@ -110,7 +110,10 @@ const BlogHome = () => {
                     {tag}
                   </span>
                 ))}
-                {category && <span className="tag tag-category">{categoryLabel(category)}</span>}
+                {category &&
+                  !post.tags.some((tag) => tag.toLowerCase() === categoryLabel(category).toLowerCase()) && (
+                    <span className="tag tag-category">{categoryLabel(category)}</span>
+                  )}
               </div>
               <h2 className="post-title">
                 <Link to={`/blog/${post.slug}`}>{post.title}</Link>

@@ -222,7 +222,9 @@ function blogIndex(posts) {
       const category = categoryForSlug(post.slug);
       const tags =
         post.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("") +
-        (category ? `<span class="tag tag-category">${escapeHtml(categoryLabel(category))}</span>` : "");
+        (category && !post.tags.some((tag) => tag.toLowerCase() === categoryLabel(category).toLowerCase())
+          ? `<span class="tag tag-category">${escapeHtml(categoryLabel(category))}</span>`
+          : "");
       return `<article class="post-card"${category ? ` data-category="${escapeHtml(category)}"` : ""}>
             <div class="post-tags">${tags}</div>
             <h2 class="post-title"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h2>
