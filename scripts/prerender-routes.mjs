@@ -2,6 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import { OPERATING_NOTES, seriesContaining } from "../src/lib/essaySeries.mjs";
+import {
+  BLOG_FILTER_SCRIPT,
+  categoryCounts,
+  categoryForSlug,
+  categoryLabel,
+  renderCategoryFiltersHtml,
+  uncategorizedSlugs,
+} from "../src/lib/blogCategories.mjs";
 import { applyUnifiedNav, parseEssayHtml } from "../src/lib/parseEssay.mjs";
 import { renderUnifiedNavHtml } from "../src/lib/siteNav.mjs";
 import {
@@ -211,10 +219,13 @@ function essayDocument(page) {
 function blogIndex(posts) {
   const articles = posts
     .map((post) => {
-      const tags = post.tags
-        .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
-        .join("");
-      return `<article class="post-card">
+      const category = categoryForSlug(post.slug);
+      const tags =
+        post.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("") +
+        (category && !post.tags.some((tag) => tag.toLowerCase() === categoryLabel(category).toLowerCase())
+          ? `<span class="tag tag-category">${escapeHtml(categoryLabel(category))}</span>`
+          : "");
+      return `<article class="post-card"${category ? ` data-category="${escapeHtml(category)}"` : ""}>
             <div class="post-tags">${tags}</div>
             <h2 class="post-title"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h2>
             <p class="post-meta">${escapeHtml(formatPostDate(post.date))} · ${post.readingTimeMinutes} min read</p>
@@ -240,9 +251,11 @@ function blogIndex(posts) {
             <a class="post-read" href="/case-study/ai-governance">Read the case study →</a>
           </article>
         </div>
-        <div class="post-list">
+        ${renderCategoryFiltersHtml(categoryCounts(posts.map((post) => post.slug)))}
+        <div class="post-list" id="essay-list">
           ${articles}
         </div>
+        <script data-blog-filters>${BLOG_FILTER_SCRIPT}</script>
       </main>
       <footer class="site-footer">
         <span>© 2026 Muhanad Mukashfi · Mississauga, Ontario</span>
@@ -380,7 +393,7 @@ assertFile("index.html", [
   'id="work"',
   'id="contact"',
   "View Case Study",
-  "All 13 essays on the blog",
+  `All ${posts.length} essays on the blog`,
   "Zain Sudan",
   "Emirates Driving Company",
   "Rittal Technology",
@@ -402,6 +415,22 @@ if (fs.readFileSync(path.join(dist, "index.html"), "utf8").includes("Toronto")) 
   throw new Error("Home page still mentions Toronto.");
 }
 assertFile("blog/index.html", ["Essays &amp; field notes", 'rel="canonical" href="https://muhanad.steler.org/blog"']);
+{
+  // site v4: every essay on /blog has a category, and the filter bar is prerendered.
+  const slugs = posts.map((post) => post.slug);
+  const missing = uncategorizedSlugs(slugs);
+  if (missing.length) {
+    throw new Error("Blog essays missing a category in src/lib/blogCategories.mjs: " + missing.join(", "));
+  }
+  const blogHtml = fs.readFileSync(path.join(dist, "blog/index.html"), "utf8");
+  for (const snippet of ['class="blog-filters"', 'data-category="all" aria-pressed="true"', "data-blog-filters"]) {
+    if (!blogHtml.includes(snippet)) throw new Error("Blog index is missing filter markup: " + snippet);
+  }
+  const cards = (blogHtml.match(/<article class="post-card" data-category=/g) || []).length;
+  if (cards !== slugs.length) {
+    throw new Error("Blog index shows " + cards + " categorized essay cards for " + slugs.length + " essays.");
+  }
+}
 assertFile("blog/the-complete-story/index.html", [
   "Mississauga",
   "Zain Sudan",

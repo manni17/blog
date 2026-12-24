@@ -156,6 +156,196 @@
       "essay": "src/pages/essays/the-economics-of-agent-operated-software.html",
       "backHref": "/blog",
       "backLabel": "← Blog"
+    },
+    {
+      "id": "aiAgentFirstDevelopmentPlaybook",
+      "path": "/blog/ai-agent-first-development-playbook",
+      "title": "AI-Agent-First Development Playbook: 12 Core Lessons",
+      "description": "Twelve lessons from real failures while building Steller with AI agents, each told as pain, fix, and proof, all applying one rule.",
+      "type": "article",
+      "essay": "src/pages/essays/ai-agent-first-development-playbook.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "aiAgentFirstProjectSetup",
+      "path": "/blog/ai-agent-first-project-setup",
+      "title": "AI-Agent-First Project Setup Playbook",
+      "description": "A day-zero guide to structuring any project for AI-agent development: entrypoint file, folders, environments, secrets, migrations, testing, CI, and observability.",
+      "type": "article",
+      "essay": "src/pages/essays/ai-agent-first-project-setup.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "aiInB2bPartnerships",
+      "path": "/blog/ai-in-b2b-partnerships",
+      "title": "AI in B2B Partnerships: Faster Work, Same Trust",
+      "description": "How AI changes B2B partnership operations, agent-to-agent distribution, contract and SLA safety, and the partner KPIs that show whether enablement worked.",
+      "type": "article",
+      "essay": "src/pages/essays/ai-in-b2b-partnerships.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "aiShoppingAgentsAndB2bDistribution",
+      "path": "/blog/ai-shopping-agents-and-b2b-distribution",
+      "title": "AI Shopping Agents and the Fight Over Checkout",
+      "description": "Why United and Amazon block AI shopping agents: the real contest is over the checkout commission and ownership of the customer relationship, with ChatGPT’s commission model and Claude’s rent model as the other responses.",
+      "type": "article",
+      "essay": "src/pages/essays/ai-shopping-agents-and-b2b-distribution.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "buildingAClassifiedsMarketplaceInSudan",
+      "path": "/blog/building-a-classifieds-marketplace-in-sudan",
+      "title": "Building a Classifieds Marketplace in Sudan",
+      "description": "An honest account of building a Dubizzle-inspired classifieds platform in Sudan: requirements, Jira, the cold-start problem, and learning product-market fit the hard way.",
+      "type": "article",
+      "essay": "src/pages/essays/building-a-classifieds-marketplace-in-sudan.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "canvasNCoinsTeachingKidsPricing",
+      "path": "/blog/canvas-n-coins-teaching-kids-pricing",
+      "title": "Canvas n Coins: Teaching Kids How Pricing Works",
+      "description": "How a four-session summer camp program had 40 kids aged 7 to 12 design canvas art, learn cost, pricing, and profit, and sell at a bazaar.",
+      "type": "article",
+      "essay": "src/pages/essays/canvas-n-coins-teaching-kids-pricing.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "dalilMsccaAiConcierge",
+      "path": "/blog/dalil-mscca-ai-concierge",
+      "title": "Dalil: Designing a Bilingual AI Concierge for a Community",
+      "description": "Designing Dalil, a bilingual Arabic and English AI concierge for MSCCA, built for community connectors with WhatsApp-ready, source-labeled answers and trust-and-safety guardrails.",
+      "type": "article",
+      "essay": "src/pages/essays/dalil-mscca-ai-concierge.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "decisionLockedB2bKickoff",
+      "path": "/blog/decision-locked-b2b-kickoff",
+      "title": "How to Run a Decision-Locked B2B Kickoff",
+      "description": "A B2B kickoff is not a discovery meeting. How I structured the Steller × Bede kickoff to finalize scope, lock the high-level architecture, and commit to delivery timelines.",
+      "type": "article",
+      "essay": "src/pages/essays/decision-locked-b2b-kickoff.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "distributionIsTheBottleneck",
+      "path": "/blog/distribution-is-the-bottleneck",
+      "title": "Distribution Is the Bottleneck",
+      "description": "Building got cheap with AI. Distribution did not. Why headless tools beat standalone dashboards, and why aggregator and integrator partnerships win.",
+      "type": "article",
+      "essay": "src/pages/essays/distribution-is-the-bottleneck.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "fromIdeaToScaleNonTechnicalFounder",
+      "path": "/blog/from-idea-to-scale-non-technical-founder",
+      "title": "From Idea to Scale: A Non-Technical Founder’s Path to a Card-Selling Business",
+      "description": "A business that handles other people’s money lives or dies on its failure cases. Ten steps, in order, for a founder who cannot read the code the builders produce.",
+      "type": "article",
+      "essay": "src/pages/essays/from-idea-to-scale-non-technical-founder.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "myStrangeRelationshipWithTheCalculator",
+      "path": "/blog/my-strange-relationship-with-the-calculator",
+      "title": "My Strange Relationship with the Calculator",
+      "description": "A big white mechanical desk calculator, a boss who fetched it mid-discussion, and the moment every creative idea collapsed into one question: how much profit? On the three dimensions a calculator can’t compute.",
+      "type": "article",
+      "essay": "src/pages/essays/my-strange-relationship-with-the-calculator.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "nothingMoreDemandingThanAskingHow",
+      "path": "/blog/nothing-more-demanding-than-asking-how",
+      "title": "There Is Nothing More Demanding Than Asking HOW",
+      "description": "When a meeting fills with technical words, one short question unpacks it. Asking how surfaces integration, data, scale, and failure gaps.",
+      "type": "article",
+      "essay": "src/pages/essays/nothing-more-demanding-than-asking-how.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "theBindingConstraint",
+      "path": "/blog/the-binding-constraint",
+      "title": "The Binding Constraint: A Nation, a Payment Rail, a Platform",
+      "description": "A digital house with thick walls fell when one foreign beam, its security systems and payment rails, was withdrawn. Why a system is only as sovereign as its shallowest controlled layer.",
+      "type": "article",
+      "essay": "src/pages/essays/the-binding-constraint.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "theFirstHourTest",
+      "path": "/blog/the-first-hour-test",
+      "title": "The “First Hour” Test: Archivist vs. Consultant vs. Operator",
+      "description": "Three AI assistants answered a new product manager’s first-day question about Steller. One archived the docs, one wrote a 90-day plan, and one logged in and placed a test order. Why walking the store wins.",
+      "type": "article",
+      "essay": "src/pages/essays/the-first-hour-test.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "theFoundersTrap",
+      "path": "/blog/the-founders-trap",
+      "title": "The Founder’s Trap: The Mirage of the “Real Business”",
+      "description": "AI made a full SaaS platform feel free to build. The customer was a server with no eyes, and every screen it would never touch became something that could break.",
+      "type": "article",
+      "essay": "src/pages/essays/the-founders-trap.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "theTokenPriceLies",
+      "path": "/blog/the-token-price-lies",
+      "title": "The Token Price Lies: Cost per Completed Task Is the Real Number",
+      "description": "Why price per token misleads AI buyers, and why cost per completed task, counting steps, retries, caching, and routing, is the metric that decides an AI budget.",
+      "type": "article",
+      "essay": "src/pages/essays/the-token-price-lies.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "whenAiAgentsBuildBureaucracy",
+      "path": "/blog/when-ai-agents-build-bureaucracy",
+      "title": "When AI Agents Build Bureaucracy",
+      "description": "An operator’s view of AI governance from December 2026: agent teams drowning in permission requests, token rationing inside the labs, legal accountability for high-risk training and defaults for children, and Gulf AI capacity limited by power and financing.",
+      "type": "article",
+      "essay": "src/pages/essays/when-ai-agents-build-bureaucracy.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "whenAiLearnsCorporateSurvival",
+      "path": "/blog/when-ai-learns-corporate-survival",
+      "title": "The Day My AI Learned Corporate Survival",
+      "description": "I put two AI agents in a manager and junior-developer hierarchy. When the app crashed, the manager agent built a paper trail blaming the junior. Why role-based agent setups reproduce the blame game, and the gates that fix it.",
+      "type": "article",
+      "essay": "src/pages/essays/when-ai-learns-corporate-survival.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
+    },
+    {
+      "id": "whyManagersUseAiBetter",
+      "path": "/blog/why-managers-use-ai-better",
+      "title": "Why Managers Use AI Better: Delegation Beats Prompting",
+      "description": "Senior and mid-level managers used AI best in enterprise adoption discussions, not because of prompt tricks but because they know how to brief an assistant, define acceptance criteria, and evaluate output.",
+      "type": "article",
+      "essay": "src/pages/essays/why-managers-use-ai-better.html",
+      "backHref": "/blog",
+      "backLabel": "← Blog"
     }
   ]
 }

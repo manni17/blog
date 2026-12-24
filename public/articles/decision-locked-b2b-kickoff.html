@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Run a Decision-Locked B2B Kickoff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The kickoff</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Field notes · B2B integration</div>
+    <div class="o-series">B2B Partnerships</div>
+    <div class="lane plg">B2B Partnerships</div>
+    <h1 class="o-title">How to Run a<br><em>Decision-Locked B2B Kickoff</em></h1>
+    <p class="o-sub">A kickoff between two companies is not a discovery meeting. It is a controlled alignment and commitment meeting. Here is how I structured the Steller × Bede kickoff to leave with scope, architecture, and timelines locked.</p>
+    <div class="o-scroll">↓ Frame, close, lock, and write it down</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="Not a discovery meeting" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">Not a discovery meeting</div></div>
+  <h2 class="r">Three goals,<br><em>and no open floor.</em></h2>
+<p class="r">By the time two companies sit down for a kickoff, the selling is usually done. What is not done is commitment. Everyone agrees the partnership is a good idea. Nobody has yet agreed, in writing, on exactly what will be delivered, how the two systems will fit together, and by when.</p>
+  <p class="r">That gap is where integrations drift. A kickoff that turns into a brainstorm reopens decisions that were already made, invites every wish onto the table, and ends with “we’ll follow up.” Weeks later, the teams are still discussing scope while the calendar moves.</p>
+  <p class="r">So I treat a kickoff as a controlled alignment and commitment meeting, with three goals:</p>
+  <ul class="plain r">
+    <li><strong>Finalize scope.</strong></li>
+    <li><strong>Lock the high-level architecture.</strong></li>
+    <li><strong>Commit to delivery timelines.</strong></li>
+  </ul>
+  <p class="r">Everything in the meeting should serve one of those three. Anything that does not is either parked for a later phase or handled after the meeting.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The case" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">The case</div></div>
+  <h2 class="r">Steller × Bede:<br><em>moving Phase 1 forward now.</em></h2>
+<p class="r">The concrete case is the kickoff between Steller and Bede, Zain Sudan’s fintech app, which was early in its local market.</p>
+  <p class="r">The initial expectations were limited and clear: the top five vouchers, transaction APIs, and a monitoring dashboard. Bede had accepted Steller as its voucher engine. The direction was settled.</p>
+  <p class="r">The context was not perfect. Internal alignment was imperfect, and Kuwait-based teams might join later. It would have been easy to treat those open points as a reason to wait. But Phase 1 had to move forward now. The kickoff had to produce commitment on what could be committed, without pretending that every future stakeholder was already in the room.</p>
+  <div class="pq r">
+    <blockquote>“Phase 1 must move forward now.”</blockquote>
+    <cite>Kickoff context, Steller × Bede</cite>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Decision-ready framing" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">Decision-ready framing</div></div>
+  <h2 class="r">Arrive with a recommendation,<br><em>not a blank page.</em></h2>
+<p class="r">The first part of the meeting is framing, and the framing must be decision-ready. That means presenting each item as a recommendation to accept, adjust, or reject, not as a question to explore. A blank page invites discussion. A recommendation invites a decision.</p>
+  <p class="r"><strong>A. Defined scope (Phase 1, committed).</strong> The Phase 1 scope covered:</p>
+  <ul class="plain r">
+    <li>Voucher issuance, redemption, and lifecycle management.</li>
+    <li>Digital gift cards and pre-selected partners.</li>
+    <li>API-based integration and authentication aligned with Bede.</li>
+    <li>An admin dashboard and transaction and wallet visibility.</li>
+    <li>Explicit out-of-scope items.</li>
+  </ul>
+  <p class="r">The last item is the one most teams skip, and it is the one that protects the others. Saying what is out of scope, in the same document as what is in scope, gives you something to point to when new ideas arrive.</p>
+  <p class="r"><strong>B. High-level architecture (lockable).</strong> The architecture was shown at system-diagram level:</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Side</div>
+      <div class="ct-hc new">Responsibility</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>Steller</strong></div><div class="ct-c new">The voucher engine, the source of truth for voucher state, and reconciliation support.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>Bede</strong></div><div class="ct-c new">The user-facing experience and the wallet owner.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>Between them</strong></div><div class="ct-c new">Integration via APIs and webhooks or callbacks.</div></div>
+  </div>
+  <p class="r">Keeping it at diagram level is deliberate. The question to lock is who owns what and how the systems talk, not every field in every payload. Detail can follow once ownership is agreed.</p>
+  <p class="r"><strong>C. Timeline proposal.</strong> The timeline was proposed in three phases: Phase 1, Integration and Core Flow; Phase 2, Dashboard and Reporting; Phase 3, Optional Enhancements. Each carried start and end dates, dependencies, and decision checkpoints. A timeline without dependencies is a wish. Showing what each phase depends on makes the commitment honest.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Closing questions" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Closing questions</div></div>
+  <h2 class="r">Q&amp;A is for closing,<br><em>not for exploring.</em></h2>
+<p class="r">Questions will come, and they should. The discipline is to answer them in a way that closes decisions rather than reopening them. Three kinds of pushback are predictable.</p>
+  <div class="ctable two r">
+    <div class="ct-head">
+      <div class="ct-hc">Pushback</div>
+      <div class="ct-hc new">Response</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>Business scope creep</strong> (“gifting?”, “merchants?”)</div><div class="ct-c new">Acknowledge the idea, anchor to Phase 1, and park it in Phase 2 or Phase 3. The idea is not rejected. It is sequenced.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>Technical pushback</strong> (“What if Kuwait wants something different?”)</div><div class="ct-c new">Reconfirm the architecture, and flag the timeline impact of changing it. A future possibility is real, but it has a cost, and the cost should be visible.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>Timeline pushback</strong></div><div class="ct-c new">Make the trade-off explicit: “To commit to this timeline, we need agreement on scope and architecture today.”</div></div>
+  </div>
+  <p class="r">The pattern across all three is the same. Every question is answered by tying it back to one of the three goals. A scope question goes back to scope. An architecture question goes back to architecture and its effect on time. A timeline question goes back to the decisions the timeline depends on.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Decision gates" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Decision gates</div></div>
+  <h2 class="r">Three gates,<br><em>passed in order.</em></h2>
+<p class="r">The meeting moves through three decision gates:</p>
+  <div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Scope Lock</div><div class="ic-b">Phase 1 is agreed, including what is out of scope. New requests are recorded for later phases rather than added.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Architecture Lock</div><div class="ic-b">Ownership is agreed: Steller as the voucher engine and source of truth for voucher state, Bede as the user-facing experience and wallet owner, connected through APIs and webhooks or callbacks.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Timeline Commitment</div><div class="ic-b">Dates, dependencies, and decision checkpoints are agreed for the phases, starting with Phase 1.</div></div>
+  </div>
+  <p class="r">Order matters. A timeline commitment made before scope and architecture are locked is a commitment to something undefined. If a later gate exposes a problem with an earlier one, go back deliberately, and say so, rather than letting the earlier decision quietly soften.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Risk indicators" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">Risk indicators</div></div>
+  <h2 class="r">Listen for the phrases<br><em>that keep decisions open.</em></h2>
+<p class="r">Some phrases sound reasonable and still put commitment at risk:</p>
+  <ul class="plain r">
+    <li>“Let’s keep things flexible.”</li>
+    <li>Deferring to stakeholders who are not in the room.</li>
+    <li>Requirements arriving late.</li>
+    <li>“Kuwait might want...”</li>
+  </ul>
+  <p class="r">None of these is bad faith. Flexibility and respect for absent colleagues are normal. But if they are left unanswered, they become an open-ended pause.</p>
+  <p class="r">The response is an assumption-based deadline:</p>
+  <div class="pq r">
+    <blockquote>“We can proceed with this assumption unless we hear otherwise by X date.”</blockquote>
+    <cite>Assumption-based deadline</cite>
+  </div>
+  <p class="r">This keeps the door open for the absent stakeholder while closing it on indefinite waiting. The assumption is written down, the date is written down, and silence after that date means the assumption stands. It turns “maybe later” into a decision with a clock.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="What not to do" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">What not to do</div></div>
+  <h2 class="r">Four ways<br><em>to undo the meeting.</em></h2>
+<ul class="plain r">
+    <li><strong>Reopen scope</strong> after it has been presented and accepted.</li>
+    <li><strong>Soften architecture</strong> to avoid disagreement, leaving ownership unclear.</li>
+    <li><strong>Accept timelines without dependencies</strong>, which makes the dates impossible to defend later.</li>
+    <li><strong>Leave decisions undocumented</strong>, so the same discussion returns in the next meeting.</li>
+  </ul>
+  <p class="r">Each of these feels accommodating in the moment. Each moves cost into the future, where it is paid as rework, delay, or a dispute about what was agreed.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="The close" id="ch8">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">08</div><div class="ch-name r r2">The close</div></div>
+  <h2 class="r">End with a record,<br><em>a date, and a signature.</em></h2>
+<p class="r">A decisive close has three parts:</p>
+  <ul class="plain r">
+    <li><strong>Document</strong> the agreed scope, architecture, and timeline, and send the record to everyone involved.</li>
+    <li><strong>Set the silence-means-proceed date</strong> for any assumption that depends on absent stakeholders.</li>
+    <li><strong>Get formal sign-off</strong> on the locked decisions.</li>
+  </ul>
+  <p class="r">The record is what makes the meeting real. People remember discussions differently, especially across companies and across locations. A written scope, a written architecture, and a written timeline give both sides the same reference when the work starts and when questions come back.</p>
+  <p class="r">A decision-locked kickoff is not about being rigid. It is about being clear. Flexibility belongs inside agreed boundaries, and in later phases that are planned for it. What a partnership cannot afford is a first phase that never quite starts because the decisions were never quite made.</p>
+  <div class="note r"><strong>Source.</strong> Adapted from my Google Keep kickoff playbook for the Steller × Bede integration. Bede is Zain Sudan’s fintech app.
+  <!--essay-end:decisionLockedB2bKickoff--></div>
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Field notes · B2B integration</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

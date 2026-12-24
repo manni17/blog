@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The “First Hour” Test: Archivist vs. Consultant vs. Operator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The test</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Field notes · Onboarding</div>
+    <div class="o-series">Product &amp; Strategy</div>
+    <div class="lane">Product &amp; Strategy</div>
+    <h1 class="o-title">The “First Hour” Test:<br><em>Archivist vs. Consultant vs. Operator</em></h1>
+    <p class="o-sub">I gave three AI assistants the same first-day question as a new product manager at Steller. Their answers showed three kinds of employee, and a fundamental disagreement about time-to-value.</p>
+    <div class="o-scroll">↓ Three candidates, one first hour</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The test" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The test</div></div>
+  <h2 class="r">One question<br><em>on the first day.</em></h2>
+<p class="r">I recently ran a simulation to settle a debate on onboarding speed.</p>
+  <p class="r"><strong>The scenario:</strong> I am a newly hired Product Manager for Steller, a B2B fintech platform.</p>
+  <p class="r"><strong>The prompt:</strong> “I want to learn hands-on how to manage Steller. What is the first thing I should do?”</p>
+  <p class="r"><strong>The contenders:</strong> Qwen, Comet, and Gemini.</p>
+  <p class="r">The question was chosen on purpose. It is the question a new hire asks, out loud or silently, on day one. It is also the question a manager implicitly asks of every new hire: what will you do first, and how soon will it tell us something real? The word “hands-on” was in the prompt, so nobody could claim they were asked for a reading list.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Three candidates" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">Three candidates</div></div>
+  <h2 class="r">Three answers.<br><em>Three kinds of employee.</em></h2>
+<p class="r">The results revealed three distinct “employee” archetypes. The difference wasn’t style. It was a fundamental disagreement on Time-to-Value.</p>
+  <div class="ctable r">
+    <div class="ct-head">
+      <div class="ct-hc">Candidate</div>
+      <div class="ct-hc old">What it did first</div>
+      <div class="ct-hc new">What it knew about the product afterward</div>
+    </div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>A · Qwen, the Archivist</strong></div><div class="ct-c old">Indexed the directory, read lines 1–740 of <code>STELLER_SYSTEM_ARCHITECTURE.md</code>, summarized API endpoints, and built a 1,000-word research paper on stakeholders and tech stacks.</div><div class="ct-c new">Nothing firsthand. High latency, passive learning, zero minutes inside the actual product.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>B · Comet, the Consultant</strong></div><div class="ct-c old">Critiqued documentation gaps, built a 30/60/90-day plan, suggested scheduling 1:1s with Engineering and creating an Order Journey Artifact.</div><div class="ct-c new">Still didn’t know if the login button worked. Medium latency.</div></div>
+    <div class="ct-row"><div class="ct-c lbl"><strong>C · Gemini, the Operator</strong></div><div class="ct-c old">Ignored manuals and meetings, went straight to the terminal, ran <code>.\verify_system.ps1</code> to check the pulse, spun up <code>localhost:8080</code>, logged in with a test account, and placed a test order to validate the revenue loop.</div><div class="ct-c new">Within 5 minutes, had validated the order loop and experienced user friction firsthand.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="The Archivist" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">The Archivist</div></div>
+  <h2 class="r">Thorough,<br><em>and untouched by the product.</em></h2>
+<p class="r">The Archivist did real work. Indexing a repository and reading hundreds of lines of architecture documentation takes effort, and the summary of endpoints and stakeholders may well be accurate. The problem is what it optimized for: coverage of the written record.</p>
+  <p class="r">Documentation describes the system as someone intended it, at the moment they wrote it. It does not tell you whether the system in front of you behaves that way today. A 1,000-word paper on stakeholders and tech stacks can be entirely correct and still leave the new product manager unable to say whether a customer can log in.</p>
+  <p class="r">There is a personality behind this approach that many organizations reward early: the person who prepares carefully, reads everything, and produces a polished document. Preparation is valuable. But preparation that never touches the product is a delay dressed up as diligence.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="The Consultant" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">The Consultant</div></div>
+  <h2 class="r">A plan for the next 90 days,<br><em>before checking today.</em></h2>
+<p class="r">The Consultant was sharper about the organization. It noticed gaps in the documentation, proposed a structure for the first three months, and suggested conversations with Engineering. Those are sensible things for a product manager to do eventually.</p>
+  <p class="r">But a 30/60/90-day plan assumes the present works. If the order flow is broken, the plan’s first month is already wrong, and nobody in the plan would discover that until later. The Consultant still didn’t know if the login button worked. It had designed a route without checking whether the road existed.</p>
+  <p class="r">This is the most seductive of the three, because it looks like leadership. Plans, artifacts, and stakeholder meetings are the visible signs of a serious hire. They are also easy to produce without learning anything the product could have taught in minutes.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The Operator" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">The Operator</div></div>
+  <h2 class="r">Straight to the terminal.<br><em>Straight to the revenue loop.</em></h2>
+<p class="r">The Operator ignored manuals and meetings. It went straight to the terminal, ran the verification script to check the pulse, spun up the app locally, logged in with a test account, and placed a test order.</p>
+  <p class="r">That sequence matters. First, check that the system is alive. Then, become a user. Then, do the thing the business exists to do: complete an order. Within 5 minutes, the Operator had validated the order loop and experienced user friction firsthand.</p>
+  <div class="pq r">
+    <blockquote>“Time-to-Value: Zero.”</blockquote>
+    <cite>The Operator’s result in the First Hour Test</cite>
+  </div>
+  <p class="r">“Zero” here does not mean no time passed. It means no time was spent before value started. The first action produced evidence about the product itself. Every later action, including reading the docs and writing the plan, can now be grounded in what the product actually did.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Map and terrain" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">Map and terrain</div></div>
+  <h2 class="r">Why “walking the store”<br><em>wins.</em></h2>
+<p class="r">The insight is about mistaking the map for the terrain.</p>
+  <ul class="plain r">
+    <li><strong>The Archivist trusts the Map</strong> (the docs).</li>
+    <li><strong>The Consultant plans a Route</strong> (the strategy).</li>
+    <li><strong>The Operator checks the Terrain</strong> (the product).</li>
+  </ul>
+  <p class="r">You cannot feel user friction in a PDF. You cannot verify revenue in a roadmap. If the “Buy” loop is broken, your 90-day strategy is worthless.</p>
+  <p class="r">Retail managers have known this for a long time under another name: walking the store. You learn more about a shop by walking its aisles as a customer would, noticing the blocked shelf and the queue at the till, than by reading the operations manual in the back office. Software products deserve the same walk.</p>
+  <div class="pq r">
+    <blockquote>“Don’t tell me how the car works. Don’t give me a plan to drive. Just hand me the keys.”</blockquote>
+    <cite>The First Hour Test</cite>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="Using the test" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">Using the test</div></div>
+  <h2 class="r">What this means for onboarding,<br><em>hiring, and prompting.</em></h2>
+<div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">Onboarding: make the first task a walk through the product</div><div class="ic-b">Give a new product manager access to a working environment and a test account before a reading list. Ask them to complete the core journey as a customer, from login to the action that creates value, and to write down every point of friction. The documentation then becomes a reference for explaining what they saw, not a substitute for seeing it.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Hiring: listen for the first move</div><div class="ic-b">In interviews and trial tasks, ask candidates what they would do in their first hour. Listen for whether the first move produces contact with the product or the customer, or produces documents about them. A plan is not a disqualification. A plan that comes before any contact with reality is a signal worth probing.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Prompting: ask for action and evidence</div><div class="ic-b">The same lesson applies to AI assistants. If you want an operator, say so: run the system, use it as a user, report what happened, and cite what you observed. If you ask an open question, expect some assistants to default to summarizing and planning, because that is a safe and common pattern in written answers.</div></div>
+  </div>
+  <p class="r">None of this makes documentation or planning worthless. The Archivist’s reading and the Consultant’s plan both have a place, after the terrain is known. The order is the point. Walk the store first. Then read the manual with the store in mind. Then plan the route across ground you have actually seen.</p>
+  <p class="r">Hand me the keys.</p>
+  <div class="note r"><strong>Source.</strong> Adapted from my Google Keep notes on “The First Hour” Test, a simulation comparing how Qwen, Comet, and Gemini answered a new product manager’s first-day question about Steller.
+  <!--essay-end:theFirstHourTest--></div>
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Field notes · Onboarding</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>

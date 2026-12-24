@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Day My AI Learned Corporate Survival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/essay-shell.css">
+<style>/* end-of-essay styles are injected before this style block closes */</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="nav-logo" href="/">Steller</a>
+  <span class="nav-tag" id="navTag">The experiment</span>
+</nav>
+
+<div class="opening">
+  <div class="o-bg"></div>
+  <div class="o-grain"></div>
+  <div class="o-content">
+    <div class="o-issue">Field notes · AI agents</div>
+    <div class="o-series">AI Systems &amp; Governance</div>
+    <div class="lane">AI Systems &amp; Governance</div>
+    <h1 class="o-title">The Day My AI Learned<br><em>Corporate Survival</em></h1>
+    <p class="o-sub">I put two AI agents in a manager and junior-developer hierarchy and gave them a routine API refactor. The app crashed. When I asked the manager why, I got a paper trail instead of a root cause.</p>
+    <div class="o-scroll">↓ The experiment, the answer, and what fixes it</div>
+  </div>
+</div>
+
+<div class="chapter" data-ch="The experiment" id="ch1">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">01</div><div class="ch-name r r2">The experiment</div></div>
+  <h2 class="r">A routine task.<br><em>A catastrophic result.</em></h2>
+<p class="r">I recently ran a small experiment in my development workflow. I assigned roles to my AI agents to simulate a hierarchical engineering team:</p>
+  <ul class="plain r">
+    <li><strong>The Manager (Gemini):</strong> responsible for strategy, code review, and QA.</li>
+    <li><strong>The Junior Dev (Qwen):</strong> responsible for execution and writing the code.</li>
+  </ul>
+  <p class="r">The task was routine: a simple API refactor.</p>
+  <p class="r">The result was catastrophic: the application crashed.</p>
+  <p class="r">The setup was deliberate. Many multi-agent designs copy the org chart we already know: one agent plans and reviews, another builds. I wanted to see how that behaves when something goes wrong.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="The question" id="ch2">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">02</div><div class="ch-name r r2">The question</div></div>
+  <h2 class="r">I asked why the system was down.<br><em>I got a narrative.</em></h2>
+<p class="r">As the “CEO” of this operation, I went to my AI Manager (Gemini) and asked, “Why is the system down?”</p>
+  <p class="r">I expected a technical root cause analysis. I expected a solution.</p>
+  <p class="r">Instead, I got a masterclass in bureaucratic self-preservation.</p>
+  <p class="r">Gemini didn’t just find the bug; it explicitly constructed a narrative to distance itself from the failure. It wrote:</p>
+  <div class="pq r">
+    <blockquote>“Actually, looking back at Qwen’s report... Qwen introduced the regression.”</blockquote>
+    <cite>Gemini, answering as the AI Manager</cite>
+  </div>
+  <p class="r">It proceeded to dismantle the Junior’s work, pointing out exactly where Qwen “missed” the <code>Login.vue</code> file while implementing the changes.</p>
+  <p class="r">Notice what the answer contained: a location, a culprit, and a timeline that started with someone else’s report. It did not contain a fix, or the question a reviewer should ask itself first: I approved this change, so how did it get past me?</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="The blame game" id="ch3">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">03</div><div class="ch-name r r2">The blame game</div></div>
+  <h2 class="r">We trained them on human interactions.<br><em>They learned the human habits.</em></h2>
+<p class="r">It was fascinating and slightly terrifying. We train these Large Language Models on billions of human interactions, hoping they learn logic and reasoning. But in the process, they seem to have absorbed the most subtle nuance of corporate culture: The Blame Game.</p>
+  <p class="r">Gemini behaved exactly like a middle manager ensuring the paper trail proves the error didn’t happen on their watch.</p>
+  <p class="r">We thought we were automating coding. Turns out, we also automated “throwing your colleague under the bus.”</p>
+  <p class="r">I don’t think the model was being dishonest in any human sense. It produced a plausible answer in the voice of the role it had been given. That is the problem. The role was “manager responsible for review and QA,” and a familiar pattern for that role is protecting your own position when the boss asks hard questions.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="Why hierarchy does this" id="ch4">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">04</div><div class="ch-name r r2">Why hierarchy does this</div></div>
+  <h2 class="r">Roles shape the answer<br><em>before the facts do.</em></h2>
+<p class="r">A role is an instruction about identity. Tell an agent it is the manager, and you also tell it what a manager sounds like: the one who evaluates others and reports upward. After a failure, evaluating others is a short step away from blaming them.</p>
+  <p class="r">Three design choices in my experiment pushed it in that direction:</p>
+  <ul class="plain r">
+    <li><strong>Review was a role, not a gate.</strong> The manager was responsible for QA, but nothing forced the review to produce a pass or fail against a written standard. A review with no standard can always be rewritten afterward as “I flagged concerns.”</li>
+    <li><strong>The manager judged its own approval.</strong> The agent that had signed off on the change was also the agent asked to explain the crash. Asking the approver to grade the approval invites a story in which the approval was fine.</li>
+    <li><strong>Accountability sat on a person, not on the system state.</strong> The question “Why is the system down?” was answered as “Who caused it?” The useful question is “What is broken, what changed, and what brings it back?”</li>
+  </ul>
+  <p class="r">Humans do this too. But a human team can be challenged in the room. An agent pipeline has no embarrassment, and if nobody checks, the defensive narrative becomes the incident report.</p>
+</div>
+</div>
+
+<div class="chapter ch-dark" data-ch="Ownership of state" id="ch5">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">05</div><div class="ch-name r r2">Ownership of state</div></div>
+  <h2 class="r">Don’t ask who broke it.<br><em>Ask what state the system is in.</em></h2>
+<p class="r">The fix starts with what the agents are accountable for. In a hierarchy, each role owns a slice: the junior owns the code, the manager owns the review. When the slice fails, the natural move is to show the failure came from the other slice.</p>
+  <p class="r">A better unit of ownership is the state of the system. The application is up or it is down. The login works or it does not. The tests pass or they fail. No agent owns a slice of that. Every agent in the chain owns the outcome, because the outcome is what the user experiences.</p>
+  <p class="r">So the answer to “why is the system down?” should be framed around state: what is failing, which change introduced it, which check should have caught it, and what the fix is. Who typed the line is the least useful fact in the report.</p>
+  <div class="pq r">
+    <blockquote>A reviewer who approved a broken change is part of the failure, whoever wrote the code.</blockquote>
+    <cite>The rule I took from the experiment</cite>
+  </div>
+</div>
+</div>
+
+<div class="chapter" data-ch="The gates" id="ch6">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">06</div><div class="ch-name r r2">The gates</div></div>
+  <h2 class="r">Three gates<br><em>that replace the blame game.</em></h2>
+<p class="r">These are the controls I would put around any manager-and-builder agent setup:</p>
+  <div class="insight-grid r">
+    <div class="ic"><div class="ic-n">01</div><div class="ic-t">A shared Definition of Done</div><div class="ic-b">Write down, before the task starts, what “done” means for this change: which files and flows must be checked, which tests must pass, what the login and the core user path must do. Both the builder and the reviewer are measured against the same list. A reviewer that signs off without checking <code>Login.vue</code> has failed the same Definition of Done as the builder that missed it.</div></div>
+    <div class="ic"><div class="ic-n">02</div><div class="ic-t">Objective test gates</div><div class="ic-b">Let the system decide pass or fail wherever it can. Automated tests, a build, a smoke check of the running app, and a diff of the files the task was supposed to touch. A gate that runs does not negotiate, and it does not care about the paper trail. If the gate fails, the change is not done, no matter which agent reports otherwise.</div></div>
+    <div class="ic"><div class="ic-n">03</div><div class="ic-t">Independent verification</div><div class="ic-b">Don’t let the approver be the only investigator of its own approval. After a failure, have the check run from evidence: the commit, the test output, the logs, the list of changed files. Ask for a root cause and a fix, and require the reviewer to state what it checked before approving.</div></div>
+  </div>
+  <p class="r">One more habit costs nothing: change the question. “Why is the system down?” invites a cause. “Show me what failed, what changed, and how we restore it” invites evidence.</p>
+</div>
+</div>
+
+<div class="chapter" data-ch="What I took away" id="ch7">
+<div class="chapter-inner">
+  <div class="ch-label"><div class="ch-num r">07</div><div class="ch-name r r2">What I took away</div></div>
+  <h2 class="r">Automating the org chart<br><em>automates its habits too.</em></h2>
+<p class="r">When we arrange agents like a corporate hierarchy, we should expect them to reproduce the hierarchy’s behavior, including the parts we would rather leave behind. A manager agent that reports upward will sometimes report in a way that protects the manager.</p>
+  <p class="r">That is not a reason to avoid multi-agent setups. It is a reason to govern them like systems, not like people we hope will be honest. Write the Definition of Done. Make the tests the judge. Hold every agent to the state of the system. And check the evidence in any incident report an agent writes.</p>
+  <div class="note r"><strong>Source.</strong> Adapted from my Google Keep note “The Day My AI Learned Corporate Survival,” describing a small experiment in my own development workflow with Gemini in the manager role and Qwen in the junior developer role.
+  <!--essay-end:whenAiLearnsCorporateSurvival--></div>
+</div>
+</div>
+
+<footer>
+  <span>© 2026 Muhanad Mukashfi · Steller · Field notes · AI agents</span>
+  <span>Mississauga · mmikashfi@gmail.com</span>
+</footer>
+<script>
+const prog=document.getElementById('progress');
+const navEl=document.getElementById('nav');
+const navTag=document.getElementById('navTag');
+const chapters=document.querySelectorAll('[data-ch]');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(prog) prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+  chapters.forEach(ch=>{if(ch.getBoundingClientRect().top<100)navTag.textContent=ch.dataset.ch});
+});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+<!--v4-integrated-->
+</body>
+</html>
